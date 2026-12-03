@@ -28,10 +28,14 @@ jobs:
           mkdir -p _site
           cp -- *.html *.atom robots.txt sitemap.xml _site/
           cp -R assets juego _site/
+          # NovaQuest: juego educativo de matemáticas y programación (6-12 años)
+          cp -R novaquest _site/
           # El módulo de billetera sigue suspendido y no debe publicarse.
           rm -f _site/juego/nvra-wallet-readonly.js
           test -f _site/index.html
           test -f _site/juego/index.html
+          test -f _site/novaquest/index.html
+          test -f _site/novaquest/sw.js
           test ! -e _site/contracts
           test ! -e _site/docs
           test ! -e _site/.github
