@@ -483,6 +483,7 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
             <h2 id="cb-hi"></h2>
             <div class="cb-stats" id="cb-stats"></div>
             <button class="btn big sun shine" id="cb-play" data-i="play"></button>
+            <button class="linkbtn" id="cb-join" data-i="cl_have" style="display:block;margin:4px auto 0"></button>
             <button class="linkbtn" id="cb-new" data-i="new_player"></button>
           </div>
         </div>
@@ -1364,7 +1365,7 @@ function bindClassBox(redraw){const j=$('#cl-join');if(j)j.onclick=()=>{closeMod
  const sy=$('#cl-sync');if(sy)sy.onclick=async()=>{sy.disabled=true;const ok=await syncNow();toast(ok?tr('cl_saved'):tr('cl_err'));redraw()};
  const lv=$('#cl-leave');if(lv)lv.onclick=()=>{const tok=S.cloud&&S.cloud.token;S.cloud=null;save();if(tok)rpc('nq_student_leave',{p_token:tok}).catch(()=>{});toast(tr('cl_left'));redraw()}}
 
-$('#cv-join').onclick=()=>{SFX.click();joinClass()};
+$('#cv-join').onclick=()=>{SFX.click();joinClass()};$('#cb-join').onclick=()=>{SFX.click();joinClass()};
 /* ---------- arranque ---------- */
 setInterval(()=>{if(!document.hidden&&S.name){S.stats.secs+=15;save()}},15000);
 $('#m-spk').innerHTML=SPK;applyCfg();applyLang();renderWelcome();

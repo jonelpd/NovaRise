@@ -1,5 +1,5 @@
 /* NovaQuest · service worker: permite jugar sin conexión / lets the game run offline */
-const CACHE = 'novaquest-v5';
+const CACHE = 'novaquest-v6';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
