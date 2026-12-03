@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaQuest · Privacidad / Privacy</title>
+<meta name="theme-color" content="#2b59c3">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro y tranquilo, para familias y docentes
+   IDEA: una hoja informativa del centro, en dos idiomas
+   PICTURE: el resumen en tarjetas al principio, el detalle debajo
+   COLOUR and TYPE: azul NovaQuest, hoja blanca; Fredoka + Nunito
+   LAYOUT: una columna de lectura de 760px */
+body{margin:0;background:#2b59c3;color:#1d2b53;font:600 16px/1.6 'Nunito',system-ui,sans-serif}
+main{max-width:820px;margin:24px auto;padding:clamp(20px,4vw,40px);background:#fff;border-radius:24px;box-shadow:0 6px 0 #1f47a6}
+h1,h2{font-family:'Fredoka',sans-serif;line-height:1.15}h1{font-size:clamp(30px,5vw,42px);margin:0 0 6px}h2{font-size:22px;margin:28px 0 6px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}
+.sum div{background:#eef3ff;border-radius:14px;padding:12px}.sum b{display:block;font-family:'Fredoka',sans-serif;font-size:18px}
+nav a{color:#fff;margin-right:14px}nav{max-width:820px;margin:18px auto 0;padding:0 12px}
+.todo{background:#fff3c4;border-radius:10px;padding:2px 8px}
+hr{border:0;border-top:2px dashed #d3dcf5;margin:36px 0}
+</style>
+</head>
+<body>
+<nav><a href="./">NovaQuest</a><a href="docente.html">Panel docente / Teacher dashboard</a><a href="#en">English</a></nav>
+<main>
+<h1>Privacidad en NovaQuest</h1>
+<p>Última actualización: 3 de diciembre de 2026.</p>
+<div class="sum">
+ <div><b>Sin anuncios</b>Ni publicidad ni rastreadores de terceros.</div>
+ <div><b>Sin cuentas infantiles</b>El alumnado solo usa un alias y un código.</div>
+ <div><b>Datos mínimos</b>Solo resultados de juego, nunca nombres completos ni correos de menores.</div>
+ <div><b>Borrado automático</b>Tras 18 meses sin actividad.</div>
+</div>
+
+<h2>Jugar sin clase</h2>
+<p>Si se juega sin código de clase, el progreso se guarda <b>solo en el navegador del dispositivo</b>. NovaQuest no envía ningún dato a ningún servidor. La voz que lee en voz alta usa la síntesis de voz del propio dispositivo.</p>
+
+<h2>Jugar con un código de clase</h2>
+<p>Cuando un docente crea una clase en el panel docente, guardamos:</p>
+<ul>
+ <li><b>Del docente:</b> correo electrónico y contraseña (gestionados por el sistema de acceso), nombre y, si lo indica, el centro educativo.</li>
+ <li><b>Del alumnado:</b> el alias que elige el docente (recomendamos nombre de pila, apodo o número de lista), un código de alumno, la franja de edad y los resultados del juego: aciertos por tipo de reto, estrellas, niveles superados, logros y piezas de la nave.</li>
+ <li><b>Del dispositivo:</b> un identificador aleatorio que se guarda cifrado (solo su resumen criptográfico) para que el alumno no tenga que volver a escribir los códigos.</li>
+</ul>
+<p>No guardamos nombres completos, fotos, correos, ubicación ni datos de contacto del alumnado. El servidor descarta cualquier dato del juego que no esté en la lista cerrada anterior.</p>
+
+<h2>Quién decide y quién ve los datos</h2>
+<p>El centro educativo o el docente decide usar NovaQuest con su alumnado y es responsable de esa decisión. NovaRise Games trata los datos por cuenta del centro, solo para mostrar el progreso en el panel docente. Cada docente ve únicamente sus propias clases.</p>
+
+<h2>Dónde se guardan</h2>
+<p>La web se sirve desde GitHub Pages. Los datos de las clases se guardan en Supabase, nuestro proveedor de base de datos. Las tipografías se cargan desde Google Fonts.</p>
+
+<h2>Cuánto tiempo</h2>
+<p>El alumnado sin actividad durante 18 meses se borra automáticamente, y las clases archivadas, a los 12 meses. El docente puede borrar en cualquier momento a un alumno o una clase entera, con todo su progreso.</p>
+
+<h2>Derechos y contacto</h2>
+<p>Las familias pueden pedir al docente o al centro que borre o les entregue los datos de su hijo o hija. También pueden escribir a NovaRise Games: <span class="todo">correo de contacto pendiente de completar</span>.</p>
+
+<hr id="en">
+<h1>Privacy at NovaQuest</h1>
+<p>Last updated: 3 December 2026.</p>
+<h2>Playing without a class</h2>
+<p>Without a class code, progress is stored <b>only in the device’s browser</b>. Nothing is sent to any server. The read-aloud voice uses the device’s own speech synthesis.</p>
+<h2>Playing with a class code</h2>
+<ul>
+ <li><b>Teachers:</b> email and password (handled by the sign-in system), name and, optionally, school.</li>
+ <li><b>Students:</b> an alias chosen by the teacher (we recommend a first name, nickname or class number), a student code, an age band and game results: accuracy per challenge, stars, levels, achievements and ship pieces.</li>
+ <li><b>Device:</b> a random identifier, stored only as a cryptographic hash, so students don’t have to retype their codes.</li>
+</ul>
+<p>We never store students’ full names, photos, emails, location or contact details. The server discards any game data outside that closed list.</p>
+<h2>Who decides and who sees the data</h2>
+<p>The school or teacher decides to use NovaQuest and is responsible for that decision. NovaRise Games processes the data on the school’s behalf, only to show progress in the teacher dashboard. Each teacher sees only their own classes.</p>
+<h2>Where and how long</h2>
+<p>The site is served by GitHub Pages; class data is stored with Supabase; fonts load from Google Fonts. Students inactive for 18 months are deleted automatically, archived classes after 12 months, and teachers can delete a student or class at any time.</p>
+<h2>Rights and contact</h2>
+<p>Families can ask the teacher or school to delete or export their child’s data, or contact NovaRise Games: <span class="todo">contact email to be added</span>.</p>
+</main>
+</body>
+</html>

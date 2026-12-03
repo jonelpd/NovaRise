@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaQuest · Panel docente</title>
+<meta name="description" content="Panel docente de NovaQuest: crea clases, da códigos a tu alumnado y sigue su progreso en matemáticas y programación por estándares.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b59c3">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de aula clara y tranquila, con el sello de NovaQuest
+   IDEA: el cuaderno de la profe: lista de clase, códigos y un informe por áreas
+   PICTURE: la tabla de alumnado con su progreso es la imagen principal
+   COLOUR and TYPE: azul NovaQuest de fondo, fichas blancas, amarillo para la acción principal; Fredoka + Nunito
+   LAYOUT: barra superior, columna de clases a la izquierda y detalle a la derecha; se apila bajo 900px */
+:root{color-scheme:light;--sky:#2b59c3;--sky2:#1f47a6;--card:#fff;--card2:#eef3ff;--ink:#1d2b53;--mute:#56658f;--line:#d3dcf5;--sun:#ffd23f;--coral:#ff5d73;--mint:#2fcf8b;--blue:#4c7dff;--fd:'Fredoka','Trebuchet MS',system-ui,sans-serif;--fb:'Nunito','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font:600 16px/1.5 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px) 28px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0;color:#fff;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 24px var(--fd);color:#fff;text-decoration:none}
+.brand small{display:block;font:700 13px var(--fb);opacity:.85}
+.top .sp{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pillb{border:0;border-radius:99px;background:#0003;color:#fff;padding:9px 16px;min-height:44px;cursor:pointer;font:600 15px var(--fd);text-decoration:none;display:inline-flex;align-items:center}
+.card{background:var(--card);border-radius:22px;box-shadow:0 6px 0 var(--sky2),0 14px 30px #0002}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:10px 16px;min-height:46px;background:var(--card2);color:var(--ink);box-shadow:0 3px 0 var(--line);cursor:pointer;font:600 16px var(--fd)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.btn.sun{background:var(--sun);color:#3a2a00;box-shadow:0 4px 0 #d6a400}.btn.coral{background:var(--coral);color:#fff;box-shadow:0 4px 0 #c43a50}.btn.small{min-height:38px;padding:6px 12px;font-size:14px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+label{display:block;font:600 15px var(--fd);margin:12px 0 6px}
+input[type=text],input[type=email],input[type=password],select,textarea{width:100%;border:3px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;font-size:16px;min-height:48px}
+textarea{min-height:160px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font:600 14px var(--fb);margin:14px 0}.check input{width:22px;height:22px;flex:none;margin-top:2px}
+.msg{min-height:24px;margin:10px 0 0;font-weight:800;color:var(--mute)}.msg.err{color:#c2334a}.msg.ok{color:#15965f}
+/* acceso */
+#auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:28px;align-items:center;min-height:calc(100vh - 90px)}
+.pitch{color:#fff}.pitch h1{font-size:clamp(34px,5vw,52px);margin-bottom:14px}.pitch p{font-size:18px;max-width:560px;opacity:.95}
+.pitch ul{padding-left:20px;max-width:560px}.pitch li{margin:6px 0}
+.authcard{padding:26px}
+.tabs{display:flex;gap:6px;background:var(--card2);padding:5px;border-radius:14px;margin-bottom:6px}
+.tabs button{flex:1;border:0;background:none;border-radius:10px;padding:10px;min-height:44px;cursor:pointer;font:600 16px var(--fd);color:var(--mute)}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.linkb{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;padding:8px 0;font:700 14px var(--fb)}
+/* app */
+#app{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}
+.side{padding:18px}.side h2{font-size:22px;margin-bottom:10px}
+.clist{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.clist button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:3px solid transparent;background:var(--card2);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:52px;font:600 16px var(--fd)}
+.clist button.on{border-color:var(--blue);background:#dfe8ff}.clist small{font:700 12px var(--fb);color:var(--mute)}
+.clist .arch{opacity:.6}
+.main{padding:20px;min-height:420px}
+.chead{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}
+.chead h2{font-size:clamp(26px,3vw,34px)}
+.codechip{display:inline-flex;flex-direction:column;align-items:center;background:var(--sun);border-radius:14px;padding:6px 14px;box-shadow:0 3px 0 #d6a400}
+.codechip small{font:800 11px var(--fb)}.codechip b{font:700 26px var(--fd);letter-spacing:.12em}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--card2);border-radius:14px;padding:12px}.kpi b{display:block;font:700 28px var(--fd)}.kpi span{font-size:13px;color:var(--mute)}
+.vt{display:flex;gap:6px;margin-bottom:10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}
+th{font:600 14px var(--fd);color:var(--mute)}td.num,th.num{text-align:right}
+.wrapt th,.wrapt td{white-space:normal}
+td .code{font:700 16px var(--fd);letter-spacing:.08em;background:var(--card2);border-radius:8px;padding:3px 8px}
+.meter{display:inline-block;width:70px;height:10px;border-radius:99px;background:var(--card2);vertical-align:middle;margin-right:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--blue)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#c9d2ea}.dot.on{background:var(--mint)}.dot.mid{background:var(--sun)}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}.empty h3{color:var(--ink);font-size:24px;margin-bottom:8px}
+.note{background:#fff8dc;border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
+/* modal */
+.modal{position:fixed;inset:0;background:#0b1640aa;display:none;place-items:center;padding:16px;z-index:20}.modal.on{display:grid}
+.modal .card{width:min(620px,100%);max-height:92vh;overflow:auto;padding:24px}
+.mrow{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.bars .row{display:grid;grid-template-columns:170px minmax(0,1fr) 90px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bars .bar{height:14px;background:var(--card2);border-radius:99px;overflow:hidden}.bars .bar i{display:block;height:100%;background:var(--blue)}
+.bars em{font-style:normal;color:var(--mute);text-align:right;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;z-index:30;font:600 15px var(--fd)}
+/* tarjetas para imprimir */
+#print{display:none}
+@media print{body{background:#fff}.wrap,.modal,.toast{display:none!important}#print{display:grid;grid-template-columns:1fr 1fr;gap:10mm;padding:8mm}
+ .pc{border:2px dashed #1d2b53;border-radius:6mm;padding:6mm;break-inside:avoid;font-family:var(--fb);color:#1d2b53}
+ .pc h3{font-size:20pt;margin-bottom:2mm}.pc .k{display:flex;gap:6mm;margin:3mm 0}.pc .k div{flex:1;border-radius:3mm;background:#eef3ff;padding:2mm 3mm}.pc .k small{display:block;font-size:8pt}.pc .k b{font:700 18pt var(--fd);letter-spacing:.1em}.pc p{font-size:9pt;margin:1mm 0}}
+@media(max-width:900px){#auth,#app{grid-template-columns:minmax(0,1fr)}#auth{min-height:0;padding-top:10px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bars .row{grid-template-columns:110px minmax(0,1fr) 70px}th,td{padding:8px 6px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="16" fill="#ffd23f"/><path d="M20 4l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="#fff" opacity=".9"/></svg><span>NovaQuest<small data-t="panel"></small></span></a>
+    <div class="sp">
+      <a class="pillb" href="./" data-t="open_game"></a>
+      <button class="pillb" id="lang"></button>
+      <span id="who" class="pillb" hidden></span>
+      <button class="pillb" id="logout" hidden data-t="logout"></button>
+    </div>
+  </header>
+
+  <section id="auth" hidden>
+    <div class="pitch">
+      <h1 data-t="pitch_h"></h1>
+      <p data-t="pitch_p"></p>
+      <ul><li data-t="pitch_1"></li><li data-t="pitch_2"></li><li data-t="pitch_3"></li><li data-t="pitch_4"></li></ul>
+    </div>
+    <div class="card authcard">
+      <div class="tabs" role="tablist"><button id="t-login" class="on" data-t="login"></button><button id="t-signup" data-t="signup"></button></div>
+      <form id="f-login">
+        <label for="l-email" data-t="email"></label><input type="email" id="l-email" autocomplete="email" required>
+        <label for="l-pass" data-t="password"></label><input type="password" id="l-pass" autocomplete="current-password" required minlength="8">
+        <div class="mrow" style="justify-content:space-between;align-items:center"><button type="button" class="linkb" id="forgot" data-t="forgot"></button><button class="btn sun" type="submit" data-t="enter"></button></div>
+      </form>
+      <form id="f-signup" hidden>
+        <label for="s-name" data-t="your_name"></label><input type="text" id="s-name" maxlength="80" required autocomplete="name">
+        <label for="s-email" data-t="email"></label><input type="email" id="s-email" autocomplete="email" required>
+        <label for="s-pass" data-t="password_new"></label><input type="password" id="s-pass" autocomplete="new-password" required minlength="8">
+        <div class="check"><input type="checkbox" id="s-terms" required><label for="s-terms" style="margin:0;font:600 14px var(--fb)" id="s-terms-l"></label></div>
+        <div class="mrow"><button class="btn sun" type="submit" data-t="create"></button></div>
+      </form>
+      <p class="msg" id="auth-msg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="app" hidden>
+    <aside class="card side">
+      <h2 data-t="classes"></h2>
+      <div class="clist" id="clist"></div>
+      <form id="f-class">
+        <label for="c-name" data-t="new_class"></label><input type="text" id="c-name" maxlength="60" required>
+        <label for="c-lang" data-t="game_lang"></label><select id="c-lang"><option value="es">Español</option><option value="en">English</option></select>
+        <div class="mrow"><button class="btn sun" type="submit" data-t="create_class"></button></div>
+      </form>
+    </aside>
+    <main class="card main" id="main"></main>
+  </section>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="mcard"></div></div>
+<div id="print"></div>
+
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.58.0';
+const SUPABASE_URL='https://spaafpqczvqahhwjxxrz.supabase.co',SUPABASE_KEY='sb_publishable_U3x_STcgAUkwqmU23WZb1w_M8dBoFMz';
+const GAME_URL=new URL('./',location.href).href;
+const db=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(()=>{try{return localStorage.getItem('nq-panel-lang')||((navigator.language||'es').startsWith('es')?'es':'en')}catch(e){return 'es'}})();
+const T={
+es:{panel:'Panel docente',open_game:'Abrir el juego',logout:'Salir',pitch_h:'Tu clase en NovaQuest',pitch_p:'Crea una clase, entrega un código a cada alumno y sigue su progreso en matemáticas y programación, área por área.',pitch_1:'Sin correos ni contraseñas para el alumnado: solo un alias y un código.',pitch_2:'Informe por sentidos matemáticos (LOMLOE), Common Core y pensamiento computacional.',pitch_3:'Exporta a CSV e imprime tarjetas de acceso para el aula.',pitch_4:'Gratis, sin anuncios y con borrado automático de datos inactivos.',
+ login:'Entrar',signup:'Crear cuenta',email:'Correo electrónico',password:'Contraseña',password_new:'Contraseña (mínimo 8 caracteres)',forgot:'He olvidado mi contraseña',enter:'Entrar',your_name:'Tu nombre',create:'Crear cuenta',
+ terms:'He leído la <a href="privacidad.html" target="_blank" rel="noopener">información de privacidad</a> y confirmo que uso NovaQuest como docente o responsable educativo.',
+ checking:'Comprobando…',bad_login:'No se ha podido entrar. Revisa el correo y la contraseña.',signed:'¡Cuenta creada! Revisa tu correo para confirmarla y después entra.',reset_sent:'Si el correo existe, te hemos enviado un enlace para cambiar la contraseña.',need_email:'Escribe tu correo arriba y vuelve a pulsar.',
+ classes:'Tus clases',new_class:'Nueva clase',game_lang:'Idioma del juego',create_class:'Crear clase',students_n:n=>`${n} alumnos`,archived:'Archivada',
+ empty_h:'Crea tu primera clase',empty_p:'Ponle un nombre (por ejemplo «3.º A») y después añade a tu alumnado.',
+ code:'Código de clase',add:'Añadir alumnos',cards:'Imprimir tarjetas',csv:'Exportar CSV',copy_link:'Copiar enlace del juego',archive:'Archivar',unarchive:'Reactivar',del_class:'Eliminar clase',
+ k_students:'Alumnos',k_active:'Activos (7 días)',k_acc:'Aciertos medios',k_code:'Niveles de código (media)',
+ tab_students:'Alumnado',tab_std:'Informe por estándares',
+ th_alias:'Alias',th_code:'Código',th_age:'Edad',th_last:'Última actividad',th_stars:'Estrellas',th_acc:'Aciertos',th_lv:'Niveles',th_ai:'IA',th_ship:'Nave',
+ never:'Aún no ha entrado',view:'Ver',del:'Borrar',no_students:'Todavía no hay alumnos en esta clase.',
+ add_h:'Añadir alumnos',add_p:'Escribe un alias por línea (máximo 40). Usa solo el nombre de pila, un apodo o un número de lista: no hace falta nada más.',age_band:'Edad (ajusta la dificultad)',save:'Guardar',cancel:'Cancelar',close:'Cerrar',added:n=>`${n} alumnos añadidos`,
+ std_area:'Área',std_cc:'Common Core',std_students:'Alumnos que la han practicado',std_acc:'Aciertos de la clase',std_code:'Pensamiento computacional · Algoritmos y programación (CSTA)',std_ai:'Inteligencia artificial (CSTA 2026)',levels:'niveles',done:'completado',
+ confirm_del_s:a=>`¿Borrar a «${a}» y todo su progreso? No se puede deshacer.`,confirm_del_c:n=>`¿Eliminar la clase «${n}», su alumnado y todo el progreso? No se puede deshacer.`,yes_del:'Sí, borrar',
+ copied:'Copiado',profile_h:'Completa tu perfil',profile_p:'Solo una vez. Tu nombre aparece en este panel; el centro es opcional.',school:'Centro educativo (opcional)',
+ card_h:'Tu acceso a NovaQuest',card_cls:'Código de clase',card_st:'Tu código',card_how:'Abre el juego, pulsa «Tengo un código de clase» y escribe los dos códigos.',
+ detail_h:a=>`Progreso de ${a}`,review:'Preguntas falladas en cola de repaso',time:'Tiempo de juego',ach:'Logros',lang_btn:'EN',
+ note_codes:'Reparte a cada alumno su tarjeta. Si un código se pierde, borra al alumno y vuelve a añadirlo: tendrá un código nuevo.',err:'Algo ha fallado. Inténtalo de nuevo.',areas:'Áreas'},
+en:{panel:'Teacher dashboard',open_game:'Open the game',logout:'Log out',pitch_h:'Your class on NovaQuest',pitch_p:'Create a class, give each student a code and follow their progress in math and coding, area by area.',pitch_1:'No emails or passwords for students: just an alias and a code.',pitch_2:'Reports by math area (Spain’s LOMLOE), Common Core and computational thinking.',pitch_3:'Export to CSV and print access cards for the classroom.',pitch_4:'Free, no ads, and inactive data is deleted automatically.',
+ login:'Log in',signup:'Create account',email:'Email',password:'Password',password_new:'Password (at least 8 characters)',forgot:'I forgot my password',enter:'Log in',your_name:'Your name',create:'Create account',
+ terms:'I have read the <a href="privacidad.html" target="_blank" rel="noopener">privacy information</a> and confirm I use NovaQuest as a teacher or educator.',
+ checking:'Checking…',bad_login:'Could not log in. Check your email and password.',signed:'Account created! Check your email to confirm it, then log in.',reset_sent:'If that email exists, we have sent you a link to change your password.',need_email:'Type your email above and tap again.',
+ classes:'Your classes',new_class:'New class',game_lang:'Game language',create_class:'Create class',students_n:n=>`${n} students`,archived:'Archived',
+ empty_h:'Create your first class',empty_p:'Give it a name (for example “Grade 3A”) and then add your students.',
+ code:'Class code',add:'Add students',cards:'Print cards',csv:'Export CSV',copy_link:'Copy game link',archive:'Archive',unarchive:'Reactivate',del_class:'Delete class',
+ k_students:'Students',k_active:'Active (7 days)',k_acc:'Average accuracy',k_code:'Code levels (average)',
+ tab_students:'Students',tab_std:'Standards report',
+ th_alias:'Alias',th_code:'Code',th_age:'Age',th_last:'Last activity',th_stars:'Stars',th_acc:'Accuracy',th_lv:'Levels',th_ai:'AI',th_ship:'Ship',
+ never:'Not joined yet',view:'View',del:'Delete',no_students:'No students in this class yet.',
+ add_h:'Add students',add_p:'Type one alias per line (up to 40). Use only a first name, a nickname or a class number: nothing else is needed.',age_band:'Age (sets the difficulty)',save:'Save',cancel:'Cancel',close:'Close',added:n=>`${n} students added`,
+ std_area:'Area',std_cc:'Common Core',std_students:'Students who practised it',std_acc:'Class accuracy',std_code:'Computational thinking · Algorithms and programming (CSTA)',std_ai:'Artificial intelligence (CSTA 2026)',levels:'levels',done:'completed',
+ confirm_del_s:a=>`Delete “${a}” and all their progress? This cannot be undone.`,confirm_del_c:n=>`Delete the class “${n}”, its students and all progress? This cannot be undone.`,yes_del:'Yes, delete',
+ copied:'Copied',profile_h:'Complete your profile',profile_p:'Just once. Your name appears in this dashboard; the school is optional.',school:'School (optional)',
+ card_h:'Your NovaQuest access',card_cls:'Class code',card_st:'Your code',card_how:'Open the game, tap “I have a class code” and type both codes.',
+ detail_h:a=>`${a}’s progress`,review:'Missed questions in the review queue',time:'Play time',ach:'Achievements',lang_btn:'ES',
+ note_codes:'Give each student their card. If a code is lost, delete the student and add them again: they will get a new code.',err:'Something went wrong. Please try again.',areas:'Areas'}};
+const t=(k,...a)=>{const v=T[lang][k]??T.es[k];return typeof v==='function'?v(...a):v};
+const AGES={es:{'6-7':'6–7 años','8-9':'8–9 años','10-12':'10–12 años'},en:{'6-7':'Ages 6–7','8-9':'Ages 8–9','10-12':'Ages 10–12'}};
+const STD=[
+ {a:{es:'Sentido numérico',en:'Number sense'},cc:'K.CC · 1.OA · 2.NBT · 3.OA.7 · 3.NF',ops:['contar','suma','resta','multi','divi','comparar','frac','recta']},
+ {a:{es:'Sentido algebraico',en:'Algebraic thinking'},cc:'1.OA.8 · 3.OA.9 · 4.OA.5',ops:['escondido','patrones']},
+ {a:{es:'Sentido de la medida',en:'Measurement'},cc:'1.MD.3 · 2.MD.7 · 2.MD.8 · 3.MD.1',ops:['clock','dinero']},
+ {a:{es:'Sentido espacial',en:'Geometry'},cc:'2.G.1 · 3.MD.7 · 3.MD.8',ops:['geometria']},
+ {a:{es:'Sentido estocástico',en:'Data'},cc:'2.MD.10 · 3.MD.3',ops:['graficos']},
+ {a:{es:'Resolución de problemas',en:'Problem solving'},cc:'2.OA.1 · 3.OA.8',ops:['problemas']}];
+const TOTAL_LV=24;
+let user=null,classes=[],cur=null,students=[],view='students';
+
+function applyT(){document.documentElement.lang=lang;$$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#lang').textContent=t('lang_btn');$('#s-terms-l').innerHTML=t('terms');document.title='NovaQuest · '+t('panel')}
+$('#lang').onclick=()=>{lang=lang==='es'?'en':'es';try{localStorage.setItem('nq-panel-lang',lang)}catch(e){}applyT();if(user){renderClasses();renderMain()}};
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+function modal(h){$('#mcard').innerHTML=h;$('#modal').classList.add('on');const f=$('#mcard').querySelector('input,textarea,button');if(f)setTimeout(()=>f.focus(),40)}
+const closeModal=()=>$('#modal').classList.remove('on');
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+const say=(m,k='')=>{const el=$('#auth-msg');el.className='msg '+k;el.textContent=m};
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast(t('copied'))}catch(e){prompt('',txt)}}
+
+/* ---------- acceso ---------- */
+$('#t-login').onclick=()=>{$('#t-login').classList.add('on');$('#t-signup').classList.remove('on');$('#f-login').hidden=false;$('#f-signup').hidden=true;say('')};
+$('#t-signup').onclick=()=>{$('#t-signup').classList.add('on');$('#t-login').classList.remove('on');$('#f-login').hidden=true;$('#f-signup').hidden=false;say('')};
+$('#f-login').onsubmit=async e=>{e.preventDefault();say(t('checking'));const{error}=await db.auth.signInWithPassword({email:$('#l-email').value.trim(),password:$('#l-pass').value});if(error)say(t('bad_login'),'err');else{say('');await enter()}};
+$('#f-signup').onsubmit=async e=>{e.preventDefault();if(!$('#s-terms').checked)return;say(t('checking'));const{error}=await db.auth.signUp({email:$('#s-email').value.trim(),password:$('#s-pass').value,options:{emailRedirectTo:location.href.split('#')[0],data:{display_name:$('#s-name').value.trim(),nq_terms:new Date().toISOString()}}});if(error)say(error.message||t('err'),'err');else{say(t('signed'),'ok');$('#t-login').click();say(t('signed'),'ok')}};
+$('#forgot').onclick=async()=>{const em=$('#l-email').value.trim();if(!em){say(t('need_email'),'err');return}await db.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});say(t('reset_sent'),'ok')};
+$('#logout').onclick=async()=>{await db.auth.signOut();user=null;showAuth()};
+function showAuth(){$('#auth').hidden=false;$('#app').hidden=true;$('#who').hidden=true;$('#logout').hidden=true}
+async function enter(){const{data:{user:u}}=await db.auth.getUser();if(!u){showAuth();return}user=u;
+ const{data:prof}=await db.from('nq_teachers').select('display_name,school').eq('user_id',u.id).maybeSingle();
+ if(!prof){await askProfile(u);return}
+ $('#who').textContent=prof.display_name;$('#who').hidden=false;$('#logout').hidden=false;$('#auth').hidden=true;$('#app').hidden=false;await loadClasses()}
+function askProfile(u){return new Promise(res=>{modal(`<h2>${t('profile_h')}</h2><p>${t('profile_p')}</p><form id="f-prof"><label for="p-name">${t('your_name')}</label><input type="text" id="p-name" maxlength="80" required value="${esc(u.user_metadata?.display_name||'')}"><label for="p-school">${t('school')}</label><input type="text" id="p-school" maxlength="120"><div class="check"><input type="checkbox" id="p-terms" required ${u.user_metadata?.nq_terms?'checked':''}><label for="p-terms" style="margin:0;font:600 14px var(--fb)">${t('terms')}</label></div><p class="msg" id="p-msg"></p><div class="mrow"><button class="btn sun" type="submit">${t('save')}</button></div></form>`);
+ $('#f-prof').onsubmit=async e=>{e.preventDefault();const{error}=await db.from('nq_teachers').insert({user_id:u.id,display_name:$('#p-name').value.trim(),school:$('#p-school').value.trim()||null});if(error){$('#p-msg').textContent=t('err');$('#p-msg').className='msg err';return}closeModal();await enter();res()}})}
+
+/* ---------- clases ---------- */
+async function loadClasses(keep){const{data,error}=await db.from('nq_classes').select('id,name,code,lang,archived_at,created_at,nq_students(count)').order('created_at');if(error){toast(t('err'));return}
+ classes=data||[];if(!keep||!classes.find(c=>c.id===cur?.id))cur=classes.find(c=>!c.archived_at)||classes[0]||null;else cur=classes.find(c=>c.id===cur.id);renderClasses();await loadStudents()}
+const nStu=c=>c.nq_students?.[0]?.count??0;
+function renderClasses(){$('#clist').innerHTML=classes.map(c=>`<button class="${c.id===cur?.id?'on':''} ${c.archived_at?'arch':''}" data-c="${c.id}"><span>${esc(c.name)}<br><small>${c.archived_at?t('archived'):t('students_n',nStu(c))}</small></span><small>${esc(c.code)}</small></button>`).join('')}
+$('#clist').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;cur=classes.find(c=>c.id===b.dataset.c);view='students';renderClasses();await loadStudents()};
+$('#f-class').onsubmit=async e=>{e.preventDefault();const name=$('#c-name').value.trim();if(!name)return;const{data,error}=await db.from('nq_classes').insert({name,lang:$('#c-lang').value}).select('id').single();if(error){toast(t('err'));return}$('#c-name').value='';cur={id:data.id};await loadClasses(true)};
+async function loadStudents(){if(!cur){students=[];renderMain();return}const{data,error}=await db.from('nq_students').select('id,alias,student_code,age_band,last_seen_at,created_at,nq_progress(data,updated_at)').eq('class_id',cur.id).order('alias');if(error){toast(t('err'));return}students=(data||[]).map(s=>{const p=Array.isArray(s.nq_progress)?s.nq_progress[0]:s.nq_progress;return {...s,p:p?.data||{}}});renderMain()}
+
+/* ---------- métricas ---------- */
+const accOf=p=>{const s=p.stats||{};return s.total?s.ok/s.total:null};
+const starsOf=p=>Object.values(p.mathBest||{}).reduce((a,b)=>a+(+b||0),0)+Object.values(p.code||{}).reduce((a,b)=>a+(+b||0),0);
+const lvOf=p=>Object.values(p.code||{}).filter(v=>v>0).length;
+const pct=v=>v==null?'—':Math.round(v*100)+'%';
+const ago=d=>{if(!d)return t('never');const dt=new Date(d);return dt.toLocaleDateString(lang==='es'?'es-ES':'en-GB',{day:'numeric',month:'short'})+' '+dt.toLocaleTimeString(lang==='es'?'es-ES':'en-GB',{hour:'2-digit',minute:'2-digit'})};
+function areaStats(list){return STD.map(r=>{let ok=0,tot=0,n=0;list.forEach(s=>{let any=false;r.ops.forEach(o=>{const v=s.p.stats?.byOp?.[o];if(v&&v.total){ok+=v.ok;tot+=v.total;any=true}});if(any)n++});return {r,ok,tot,n}})}
+
+/* ---------- vista principal ---------- */
+function renderMain(){const m=$('#main');if(!cur){m.innerHTML=`<div class="empty"><h3>${t('empty_h')}</h3><p>${t('empty_p')}</p></div>`;return}
+ const week=Date.now()-7*864e5,act=students.filter(s=>s.last_seen_at&&new Date(s.last_seen_at)>week).length,accs=students.map(s=>accOf(s.p)).filter(v=>v!=null),avg=accs.length?accs.reduce((a,b)=>a+b,0)/accs.length:null,lvAvg=students.length?students.reduce((a,s)=>a+lvOf(s.p),0)/students.length:0;
+ m.innerHTML=`<div class="chead"><h2>${esc(cur.name)}</h2><div class="codechip"><small>${t('code')}</small><b>${esc(cur.code)}</b></div></div>
+ <div class="actions"><button class="btn sun" id="a-add">${t('add')}</button><button class="btn" id="a-print" ${students.length?'':'disabled'}>${t('cards')}</button><button class="btn" id="a-csv" ${students.length?'':'disabled'}>${t('csv')}</button><button class="btn" id="a-link">${t('copy_link')}</button><button class="btn" id="a-arch">${cur.archived_at?t('unarchive'):t('archive')}</button><button class="btn coral" id="a-del">${t('del_class')}</button></div>
+ <div class="kpis"><div class="kpi"><b>${students.length}</b><span>${t('k_students')}</span></div><div class="kpi"><b>${act}</b><span>${t('k_active')}</span></div><div class="kpi"><b>${pct(avg)}</b><span>${t('k_acc')}</span></div><div class="kpi"><b>${lvAvg.toFixed(1)}/${TOTAL_LV}</b><span>${t('k_code')}</span></div></div>
+ <div class="vt"><button class="btn small ${view==='students'?'sun':''}" data-v="students">${t('tab_students')}</button><button class="btn small ${view==='std'?'sun':''}" data-v="std">${t('tab_std')}</button></div>
+ <div id="vbody"></div>`;
+ $('#vbody').innerHTML=view==='std'?stdView():stuView();
+ m.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;renderMain()});
+ $('#a-add').onclick=addStudents;$('#a-print').onclick=printCards;$('#a-csv').onclick=exportCSV;$('#a-link').onclick=()=>copy(GAME_URL+'?lang='+cur.lang);
+ $('#a-arch').onclick=async()=>{await db.from('nq_classes').update({archived_at:cur.archived_at?null:new Date().toISOString()}).eq('id',cur.id);await loadClasses(true)};
+ $('#a-del').onclick=()=>confirmBox(t('confirm_del_c',cur.name),async()=>{await db.from('nq_classes').delete().eq('id',cur.id);cur=null;await loadClasses()});
+ const tb=$('#vbody');tb.onclick=e=>{const v=e.target.closest('[data-view]'),d=e.target.closest('[data-del]');if(v)detail(students.find(s=>s.id===v.dataset.view));if(d){const s=students.find(x=>x.id===d.dataset.del);confirmBox(t('confirm_del_s',s.alias),async()=>{await db.from('nq_students').delete().eq('id',s.id);await loadClasses(true)})}}}
+function stuView(){if(!students.length)return `<div class="empty"><p>${t('no_students')}</p></div>`;
+ return `<p class="note">${t('note_codes')}</p><div class="scroll"><table><thead><tr><th>${t('th_alias')}</th><th>${t('th_code')}</th><th>${t('th_age')}</th><th>${t('th_last')}</th><th class="num">${t('th_stars')}</th><th>${t('th_acc')}</th><th class="num">${t('th_lv')}</th><th>${t('th_ai')}</th><th class="num">${t('th_ship')}</th><th></th></tr></thead><tbody>${students.map(s=>{const a=accOf(s.p),seen=s.last_seen_at&&new Date(s.last_seen_at)>Date.now()-7*864e5;return `<tr><td><span class="dot ${seen?'on':s.last_seen_at?'mid':''}"></span>${esc(s.alias)}</td><td><span class="code">${esc(s.student_code)}</span></td><td>${AGES[lang][s.age_band]||''}</td><td>${ago(s.last_seen_at)}</td><td class="num">${starsOf(s.p)}</td><td><span class="meter"><i style="width:${a==null?0:Math.round(a*100)}%"></i></span>${pct(a)}</td><td class="num">${lvOf(s.p)}/${TOTAL_LV}</td><td>${s.p.flags?.ai?'✓':'—'}</td><td class="num">${(s.p.parts||[]).length}/6</td><td><button class="btn small" data-view="${s.id}">${t('view')}</button> <button class="btn small" data-del="${s.id}" aria-label="${t('del')} ${esc(s.alias)}">✕</button></td></tr>`}).join('')}</tbody></table></div>`}
+function stdView(){const rows=areaStats(students),solvedAvg=students.length?students.reduce((a,s)=>a+lvOf(s.p),0)/students.length:0,ai=students.filter(s=>s.p.flags?.ai).length;
+ return `<div class="scroll"><table class="wrapt"><thead><tr><th>${t('std_area')}</th><th>${t('std_cc')}</th><th class="num">${t('std_students')}</th><th>${t('std_acc')}</th></tr></thead><tbody>${rows.map(({r,ok,tot,n})=>`<tr><td>${r.a[lang]}</td><td>${r.cc}</td><td class="num">${n}/${students.length}</td><td><span class="meter"><i style="width:${tot?Math.round(ok/tot*100):0}%"></i></span>${tot?Math.round(ok/tot*100)+'% ('+ok+'/'+tot+')':'—'}</td></tr>`).join('')}<tr><td>${t('std_code')}</td><td>—</td><td class="num">${students.filter(s=>lvOf(s.p)>0).length}/${students.length}</td><td>${solvedAvg.toFixed(1)}/${TOTAL_LV} ${t('levels')}</td></tr><tr><td>${t('std_ai')}</td><td>—</td><td class="num">${ai}/${students.length}</td><td>${ai} ${t('done')}</td></tr></tbody></table></div>`}
+function detail(s){const p=s.p,rows=areaStats([s]);modal(`<h2>${t('detail_h',esc(s.alias))}</h2><div class="kpis" style="margin-top:12px"><div class="kpi"><b>${starsOf(p)}</b><span>${t('th_stars')}</span></div><div class="kpi"><b>${pct(accOf(p))}</b><span>${t('th_acc')}</span></div><div class="kpi"><b>${lvOf(p)}/${TOTAL_LV}</b><span>${t('th_lv')}</span></div><div class="kpi"><b>${Math.round((p.stats?.secs||0)/60)} min</b><span>${t('time')}</span></div></div>
+ <h3>${t('areas')}</h3><div class="bars">${rows.map(({r,ok,tot})=>`<div class="row"><span>${r.a[lang]}</span><div class="bar"><i style="width:${tot?Math.round(ok/tot*100):0}%"></i></div><em>${tot?Math.round(ok/tot*100)+'% · '+tot:'—'}</em></div>`).join('')}</div>
+ <p>${t('review')}: <b>${p.reviewDue||0}</b> · ${t('ach')}: <b>${(p.ach||[]).length}</b> · ${t('th_ai')}: <b>${p.flags?.ai?'✓':'—'}</b> · ${t('th_ship')}: <b>${(p.parts||[]).length}/6</b></p><div class="mrow"><button class="btn sun" id="m-x">${t('close')}</button></div>`);$('#m-x').onclick=closeModal}
+function confirmBox(text,fn){modal(`<p style="font:600 18px var(--fd)">${esc(text)}</p><div class="mrow"><button class="btn" id="cb-n">${t('cancel')}</button><button class="btn coral" id="cb-y">${t('yes_del')}</button></div>`);$('#cb-n').onclick=closeModal;$('#cb-y').onclick=async()=>{$('#cb-y').disabled=true;await fn();closeModal()}}
+function addStudents(){modal(`<h2>${t('add_h')}</h2><p>${t('add_p')}</p><form id="f-add"><label for="a-list">${t('th_alias')}</label><textarea id="a-list" required></textarea><label for="a-age">${t('age_band')}</label><select id="a-age">${Object.entries(AGES[lang]).map(([k,v])=>`<option value="${k}" ${k==='8-9'?'selected':''}>${v}</option>`).join('')}</select><p class="msg" id="a-msg"></p><div class="mrow"><button type="button" class="btn" id="a-c">${t('cancel')}</button><button class="btn sun" type="submit">${t('save')}</button></div></form>`);
+ $('#a-c').onclick=closeModal;$('#f-add').onsubmit=async e=>{e.preventDefault();const names=[...new Set($('#a-list').value.split(/\n/).map(x=>x.trim().slice(0,24)).filter(Boolean))].slice(0,40);if(!names.length)return;const age=$('#a-age').value;const{error}=await db.from('nq_students').insert(names.map(alias=>({class_id:cur.id,alias,age_band:age})));if(error){$('#a-msg').textContent=t('err');$('#a-msg').className='msg err';return}closeModal();toast(t('added',names.length));await loadClasses(true)}}
+function printCards(){$('#print').innerHTML=students.map(s=>`<div class="pc"><h3>${t('card_h')}</h3><p><b>${esc(s.alias)}</b> · ${esc(cur.name)}</p><div class="k"><div><small>${t('card_cls')}</small><b>${esc(cur.code)}</b></div><div><small>${t('card_st')}</small><b>${esc(s.student_code)}</b></div></div><p>${t('card_how')}</p><p>${esc(GAME_URL)}</p></div>`).join('');setTimeout(()=>window.print(),50)}
+function exportCSV(){const head=[t('th_alias'),t('th_code'),t('th_age'),t('th_last'),t('th_stars'),t('th_acc'),t('th_lv'),...STD.map(r=>r.a[lang]),t('th_ai'),t('th_ship')];
+ const rows=students.map(s=>{const per=areaStats([s]).map(({ok,tot})=>tot?Math.round(ok/tot*100)+'%':'');return [s.alias,s.student_code,s.age_band,s.last_seen_at||'',starsOf(s.p),pct(accOf(s.p)),lvOf(s.p),...per,s.p.flags?.ai?'1':'0',(s.p.parts||[]).length]});
+ const csv='﻿'+[head,...rows].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='novaquest-'+cur.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'.csv';document.body.appendChild(a);a.click();a.remove()}
+
+applyT();
+db.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){modal(`<h2>${t('password_new')}</h2><form id="f-np"><input type="password" id="np" minlength="8" required autocomplete="new-password"><div class="mrow"><button class="btn sun" type="submit">${t('save')}</button></div></form>`);$('#f-np').onsubmit=async e=>{e.preventDefault();await db.auth.updateUser({password:$('#np').value});closeModal();enter()}}});
+enter();
+</script>
+</body>
+</html>
