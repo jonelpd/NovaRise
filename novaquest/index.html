@@ -405,6 +405,10 @@ p.good{color:#15965f;font-weight:800}p.bad{color:light-dark(#c2334a,#ff8b9b);fon
 .modal .card.wide input[type=text]{font-size:14px;margin:6px 0}
 .modal .card.wide h3{margin-top:18px}
 /* accesibilidad */
+.codein{text-transform:uppercase;letter-spacing:.25em;font:700 26px var(--fd)!important;text-align:center}
+.jmsg{min-height:24px;font-weight:800;color:#c2334a}
+.clbox{background:var(--card2);border-radius:16px;padding:14px;margin-top:16px;text-align:left;display:flex;flex-direction:column;gap:6px}.clbox b{font:600 18px var(--fd)}.clbox span{color:var(--mute);font-size:14px}.clbox .btn{align-self:flex-start}
+.clchip{display:inline-block;font:700 14px var(--fb);background:var(--sun);color:#3a2a00;border-radius:99px;padding:3px 12px;vertical-align:middle;margin-left:6px}
 html.legible{--fd:'Atkinson Hyperlegible','Verdana',sans-serif;--fb:'Atkinson Hyperlegible','Verdana',sans-serif}
 html.legible body{letter-spacing:.01em}
 html.contrast{--mute:light-dark(#1d2b53,#ffffff);--line:light-dark(#1d2b53,#e8edff)}
@@ -459,6 +463,7 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
             <div class="lbl" data-i="lbl_color"></div>
             <div class="colr" id="col-chips"></div>
             <button class="btn big sun shine" id="go" data-i="go"></button>
+            <button class="linkbtn" id="cv-join" data-i="cl_have" style="display:block;margin:10px auto 0"></button>
           </div>
           <div id="cv-back">
             <div class="cb-av" id="cb-bot"></div>
@@ -753,7 +758,7 @@ const ACH=[
  {id:'review',n:{es:'Memoria de elefante',en:'Elephant memory'},d:{es:'Completa un repaso',en:'Finish a review'},c:'#4c7dff',t:()=>!!S.flags.review},
  {id:'ship',n:{es:'Nave reparada',en:'Ship repaired'},d:{es:'Recupera las 6 piezas de la nave',en:'Recover all 6 ship pieces'},c:'#e0a800',t:()=>!!S.flags.ship}];
 function medal(c){return `<svg viewBox="0 0 48 48"><path d="M15 2h8l4 14h-8zM33 2h-8l-4 14h8z" fill="#4c7dff"/><circle cx="24" cy="30" r="15" fill="${c}" stroke="#0002" stroke-width="2"/><circle cx="24" cy="30" r="10" fill="#fff" opacity=".35"/><path d="M24 22l2.5 5.2 5.5.6-4.1 3.7 1.2 5.5-5.1-2.9-5.1 2.9 1.2-5.5-4.1-3.7 5.5-.6z" fill="#fff"/></svg>`}
-function checkAch(){const got=[];for(const a of ACH){if(!S.ach.includes(a.id)&&a.t()){S.ach.push(a.id);S.coins+=10;got.push(a)}}save();updTop();got.forEach((a,i)=>setTimeout(()=>{toast(medal(a.c).replace('<svg','<svg width="34" height="34"')+`<span>${tr('unl',L2(a.n))}</span>`);SFX.coin()},500+i*1400))}
+function checkAch(){scheduleSync(2500);const got=[];for(const a of ACH){if(!S.ach.includes(a.id)&&a.t()){S.ach.push(a.id);S.coins+=10;got.push(a)}}save();updTop();got.forEach((a,i)=>setTimeout(()=>{toast(medal(a.c).replace('<svg','<svg width="34" height="34"')+`<span>${tr('unl',L2(a.n))}</span>`);SFX.coin()},500+i*1400))}
 
 /* ---------- idioma ---------- */
 function applyLang(){document.documentElement.lang=S.lang;document.title=tr('title');$$('[data-i]').forEach(el=>el.textContent=tr(el.dataset.i));$('#in-name').placeholder=tr('ph_name');$('#lng').textContent=S.lang==='es'?'EN':'ES';$$('#lang-chips [data-lang]').forEach(b=>b.classList.toggle('sel',b.dataset.lang===S.lang));$('#speed').textContent=`${tr('speed')}: ${tr('sp')[sp]}`;$('#run').textContent=C.running?tr('stop'):tr('run')}
@@ -763,7 +768,7 @@ $('#lang-chips').onclick=e=>{const b=e.target.closest('[data-lang]');if(b){SFX.c
 
 /* ---------- navegación ---------- */
 let cur='';
-function go(n){if(C.running)C.stop=true;hush();cur=n;$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+n));$('#top').classList.toggle('on',n!=='welcome');({welcome:renderWelcome,ai:()=>{if(!AI.train.length||AI.round===undefined)aiRound(0);else renderAI()},workshop:renderWS,hub:renderHub,mathmenu:renderMathMenu,codemenu:renderCodeMenu,shop:renderShop,ach:renderAch})[n]?.();updTop();window.scrollTo(0,0)}
+function go(n){if(C.running)C.stop=true;hush();cur=n;if(n==='hub')scheduleSync(1500);$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+n));$('#top').classList.toggle('on',n!=='welcome');({welcome:renderWelcome,ai:()=>{if(!AI.train.length||AI.round===undefined)aiRound(0);else renderAI()},workshop:renderWS,hub:renderHub,mathmenu:renderMathMenu,codemenu:renderCodeMenu,shop:renderShop,ach:renderAch})[n]?.();updTop();window.scrollTo(0,0)}
 function updTop(){$('#t-stars').textContent=totalStars();$('#t-coins').textContent=S.coins;$('#snd').innerHTML=S.sound?SND_ON:SND_OFF;$('#me-bot').innerHTML=bot();$('#me-name').textContent=S.name||tr('profile')}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){SFX.click();go(g.dataset.go)}});
 $('#snd').onclick=()=>{S.sound=!S.sound;save();updTop();SFX.click()};
@@ -793,7 +798,7 @@ const GIFT='<svg viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="26" r
 function renderDaily(){const m=daily(),el=$('#daily');el.classList.toggle('done',m.done);el.innerHTML=`<div class="dh">${GIFT}<div><b>${tr('m_t')}</b><span>${m.done?tr('m_back'):tr('m_d')}</span></div></div><div class="bar"><i style="width:${Math.min(100,m.n*10)}%"></i></div><small>${m.done?tr('m_done'):`${Math.min(10,m.n)} / 10`}</small>`}
 /* ---------- mapa ---------- */
 function renderHub(){
- checkParts(); $('#hub-bot').innerHTML=bot();const n=esc(S.name);$('#g-hi').innerHTML=tr('hello',n);renderDaily();
+ checkParts(); $('#hub-bot').innerHTML=bot();const n=esc(S.name);$('#g-hi').innerHTML=tr('hello',n)+(S.cloud?`<span class="clchip">${esc(S.cloud.cls||'')}</span>`:'');renderDaily();
  const tips=tr('tips',n,totalStars());
  $('#tip').innerHTML=(solved()===0&&!S.stats.total?tr('hi_first',n):tips[rnd(0,tips.length-1)]).replace(/^¡Hola, [^!]*! |^Hi, [^!]*! /,'');
  const ms=Object.values(S.mathBest).reduce((a,b)=>a+b,0),mx=OPS.filter(o=>o.id!=='repaso').length*3;
@@ -1111,7 +1116,8 @@ function parents(){const st=S.stats,acc=st.total?Math.round(st.ok/st.total*100):
  <h3>${tr('by_op')}</h3>${bars}
  <div class="pgrid"><div><h3>${tr('pn_t')}</h3><ul>${tr('num_l').map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>${tr('pc_t')}</h3><ul>${tr('code_l').map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
  ${stdHTML()}
- <p style="margin-top:16px">${tr('privacy')}</p>
+ <div class="clbox"><b>${tr('teach_t')}</b><span>${tr('teach_p')}</span><a class="btn" href="docente.html" target="_blank" rel="noopener" style="align-self:flex-start;text-decoration:none">${tr('teach_btn')}</a></div>
+ <p style="margin-top:16px">${tr('privacy')} <a href="privacidad.html" target="_blank" rel="noopener">${tr('priv_more')}</a></p>
  <div class="mrow" style="justify-content:space-between"><button class="btn coral" id="p-reset">${tr('reset')}</button><button class="btn sun" id="p-x">${tr('close')}</button></div>`,true);
  bindStd();$('#p-x').onclick=closeModal;$('#p-reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){const lang=S.lang;S=clone(DEF);S.lang=lang;save();closeModal();wAge=S.age;wCol=S.color;$('#in-name').value='';renderWelcome();go('welcome')}else{b.dataset.c='1';b.textContent=tr('reset2')}}}
 
@@ -1197,8 +1203,9 @@ function hush(){try{if(VO.ok)speechSynthesis.cancel()}catch(e){}}
 /* ---------- ajustes y accesibilidad ---------- */
 function applyCfg(){const r=document.documentElement.classList;r.toggle('legible',!!S.font);r.toggle('contrast',!!S.contrast);r.toggle('still',!!S.still)}
 const CFG=[['voice','cfg_voice'],['sound','cfg_sound'],['font','cfg_font'],['contrast','cfg_contrast'],['still','cfg_still'],['calm','cfg_calm']];
-$('#cfg').onclick=()=>{SFX.click();const draw=()=>`<h2>${tr('cfg_t')}</h2><div class="cfgl">${CFG.map(([k,l])=>`<label class="sw"><input type="checkbox" data-k="${k}" ${S[k]?'checked':''} ${k==='voice'&&!VO.ok?'disabled':''}><span class="tgl"></span><span>${tr(l)}${k==='voice'&&!VO.ok?`<small>${tr('cfg_voice_no')}</small>`:''}</span></label>`).join('')}</div><div class="mrow"><button class="btn sun" id="cfg-x">${tr('close')}</button></div>`;
- modal(draw());$('#mcard .cfgl').onchange=e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;if(k==='voice'&&!S.voice)hush();if(k==='voice'&&S.voice)say(tr('cfg_voice'),true);save();applyCfg();updTop()};$('#cfg-x').onclick=closeModal};
+$('#cfg').onclick=()=>{SFX.click();const draw=()=>`<h2>${tr('cfg_t')}</h2><div class="cfgl">${CFG.map(([k,l])=>`<label class="sw"><input type="checkbox" data-k="${k}" ${S[k]?'checked':''} ${k==='voice'&&!VO.ok?'disabled':''}><span class="tgl"></span><span>${tr(l)}${k==='voice'&&!VO.ok?`<small>${tr('cfg_voice_no')}</small>`:''}</span></label>`).join('')}</div>${classBox()}<div class="mrow"><button class="btn sun" id="cfg-x">${tr('close')}</button></div>`;
+ const redraw=()=>{modal(draw());bind()};const bind=()=>{bindClassBox(redraw);$('#cfg-x').onclick=closeModal;$('#mcard .cfgl').onchange=onCfg};
+ modal(draw());const onCfg=e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;if(k==='voice'&&!S.voice)hush();if(k==='voice'&&S.voice)say(tr('cfg_voice'),true);save();applyCfg();updTop()};bind()};
 
 /* ---------- historia y nave ---------- */
 const rangeDone=(a,b)=>{for(let i=a;i<b;i++)if(!(S.code[i]>0))return false;return true};
@@ -1300,10 +1307,54 @@ function bindStd(){const code='NQP-'+btoa(unescape(encodeURIComponent(JSON.strin
 /* ---------- app instalable (PWA, solo en vuestra web) ---------- */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic|usercontent/.test(location.hostname)&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
+Object.assign(I.es,{teach_t:'¿Eres docente?',teach_p:'Crea una clase gratis, reparte códigos a tu alumnado y sigue su progreso por áreas y estándares.',teach_btn:'Abrir el panel docente',priv_more:'Más información',cl_have:'Tengo un código de clase',cl_join_h:'Unirme a mi clase',cl_join_p:'Escribe los dos códigos que te ha dado tu profe.',cl_class:'Código de clase (6 letras)',cl_student:'Tu código (5 letras)',cl_join:'Unirme',cl_checking:'Comprobando…',cl_e_format:'Revisa los códigos: el de la clase tiene 6 caracteres y el tuyo, 5.',cl_e_nf:'No encontramos esos códigos. Revísalos con tu profe.',cl_e_locked:'Demasiados intentos. Espera 15 minutos y vuelve a probar.',cl_e_net:'No hay conexión. Inténtalo más tarde.',cl_joined:c=>`¡Ya estás en la clase ${c}!`,cl_section:'Mi clase',cl_none:'Juegas por tu cuenta: tu progreso se guarda solo en este dispositivo.',cl_in:c=>`Clase: ${c}`,cl_as:a=>`Juegas como ${a}`,cl_last:t=>`guardado a las ${t}`,cl_never:'pendiente de guardar',cl_err:'sin conexión, se guardará más tarde',cl_sync:'Guardar ahora',cl_leave:'Salir de la clase',cl_left:'Has salido de la clase. Tu progreso sigue en este dispositivo.',cl_lost:c=>`Este dispositivo ya no está unido a la clase ${c}. Pide tus códigos a tu profe.`,cl_archived:c=>`La clase ${c} está archivada.`,cl_saved:'¡Guardado en tu clase!'});
+Object.assign(I.en,{teach_t:'Are you a teacher?',teach_p:'Create a free class, hand out codes to your students and follow their progress by area and standard.',teach_btn:'Open the teacher dashboard',priv_more:'More information',cl_have:'I have a class code',cl_join_h:'Join my class',cl_join_p:'Type the two codes your teacher gave you.',cl_class:'Class code (6 characters)',cl_student:'Your code (5 characters)',cl_join:'Join',cl_checking:'Checking…',cl_e_format:'Check the codes: the class code has 6 characters and yours has 5.',cl_e_nf:'We couldn’t find those codes. Check them with your teacher.',cl_e_locked:'Too many tries. Wait 15 minutes and try again.',cl_e_net:'No connection. Try again later.',cl_joined:c=>`You’re in class ${c}!`,cl_section:'My class',cl_none:'You play on your own: progress is saved only on this device.',cl_in:c=>`Class: ${c}`,cl_as:a=>`Playing as ${a}`,cl_last:t=>`saved at ${t}`,cl_never:'not saved yet',cl_err:'offline, will save later',cl_sync:'Save now',cl_leave:'Leave class',cl_left:'You left the class. Your progress stays on this device.',cl_lost:c=>`This device is no longer linked to class ${c}. Ask your teacher for your codes.`,cl_archived:c=>`Class ${c} is archived.`,cl_saved:'Saved to your class!'});
+
+/* ---------- mi clase (Fase 2: progreso sincronizado con el panel docente) ---------- */
+const NQ_CLOUD={url:'https://spaafpqczvqahhwjxxrz.supabase.co',key:'sb_publishable_U3x_STcgAUkwqmU23WZb1w_M8dBoFMz'};
+async function rpc(fn,args,keep){const r=await fetch(NQ_CLOUD.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'content-type':'application/json',apikey:NQ_CLOUD.key},body:JSON.stringify(args),keepalive:!!keep});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+function cloudPayload(){const st=S.stats;return {v:1,stats:{ok:st.ok,total:st.total,byOp:st.byOp,bestStreak:st.bestStreak,secs:st.secs,games:st.games},mathBest:S.mathBest,mathLvl:S.mathLvl,code:S.code,ach:S.ach,parts:S.parts,flags:Object.fromEntries(Object.entries(S.flags||{}).filter(([,v])=>v===true)),coins:S.coins,age:S.age,lang:S.lang,reviewDue:(S.review||[]).length,lastActivity:new Date().toISOString()}}
+function mergeProg(r){if(!r||typeof r!=='object')return;const mx=(a,b)=>{a=a||{};for(const k in (b||{}))if(typeof b[k]==='number')a[k]=Math.max(a[k]||0,b[k]);return a};
+ S.mathBest=mx(S.mathBest,r.mathBest);S.mathLvl=mx(S.mathLvl,r.mathLvl);S.code=mx(S.code,r.code);
+ if(Array.isArray(r.ach))S.ach=[...new Set([...(S.ach||[]),...r.ach.filter(x=>typeof x==='string'&&ACH.some(a=>a.id===x))])];
+ if(Array.isArray(r.parts))S.parts=[...new Set([...(S.parts||[]),...r.parts.filter(x=>PARTS.some(p=>p.id===x))])];
+ if(r.flags&&typeof r.flags==='object')for(const k in r.flags)if(r.flags[k]===true)S.flags[k]=true;
+ if(typeof r.coins==='number')S.coins=Math.max(S.coins,r.coins);
+ if(r.stats&&typeof r.stats.total==='number'&&r.stats.total>S.stats.total)S.stats=Object.assign(clone(DEF.stats),r.stats,{byOp:Object.assign({},r.stats.byOp||{})})}
+let syncT=0,syncing=false;
+function scheduleSync(ms=4000){if(!S.cloud)return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),ms)}
+function cloudLost(err){const cls=S.cloud&&S.cloud.cls;S.cloud=null;save();toast(tr(err==='archived'?'cl_archived':'cl_lost',esc(cls||'')))}
+async function syncNow(keep){if(!S.cloud||syncing)return false;syncing=true;let ok=false;
+ try{if(!keep){const r=await rpc('nq_student_pull',{p_token:S.cloud.token});if(!r.ok){cloudLost(r.error);return false}mergeProg(r.progress);S.cloud.cls=r.class_name;S.cloud.alias=r.alias}
+  const w=await rpc('nq_student_sync',{p_token:S.cloud.token,p_data:cloudPayload()},keep);if(!w.ok){cloudLost(w.error);return false}
+  S.cloud.last=Date.now();S.cloud.err=false;ok=true}catch(e){if(S.cloud)S.cloud.err=true}finally{syncing=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+ return ok}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.cloud)syncNow(true)});
+function joinClass(){
+ modal(`<h2>${tr('cl_join_h')}</h2><p>${tr('cl_join_p')}</p><label for="jc">${tr('cl_class')}</label><input type="text" id="jc" class="codein" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"><label for="jst">${tr('cl_student')}</label><input type="text" id="jst" class="codein" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"><p id="jm" class="jmsg" aria-live="polite"></p><div class="mrow"><button class="btn" id="jx">${tr('cancel')}</button><button class="btn sun" id="jok">${tr('cl_join')}</button></div>`);
+ const jm=t=>{$('#jm').textContent=t};$('#jx').onclick=closeModal;
+ const doJoin=async()=>{const c=$('#jc').value.trim().toUpperCase(),s=$('#jst').value.trim().toUpperCase();if(c.length!==6||s.length!==5){jm(tr('cl_e_format'));SFX.bad();return}
+  $('#jok').disabled=true;jm(tr('cl_checking'));
+  try{const r=await rpc('nq_student_join',{p_class_code:c,p_student_code:s});
+   if(!r.ok){jm(tr(r.error==='locked'?'cl_e_locked':r.error==='format'?'cl_e_format':'cl_e_nf'));$('#jok').disabled=false;SFX.bad();return}
+   if(S.name&&S.name!==r.alias){const keep={};['lang','voice','sound','font','contrast','still','calm'].forEach(k=>keep[k]=S[k]);S=Object.assign(clone(DEF),keep)}
+   const fresh=!S.name;S.cloud={token:r.token,alias:r.alias,cls:r.class_name,last:0};S.name=r.alias;if(r.age_band)S.age=r.age_band;if(fresh&&r.lang)S.lang=r.lang;S.flags.intro=S.flags.intro||false;
+   mergeProg(r.progress);save();closeModal();applyLang();applyCfg();SFX.win();confetti(90);toast(tr('cl_joined',esc(r.class_name)));syncNow();go('hub')}
+  catch(e){jm(tr('cl_e_net'));$('#jok').disabled=false}};
+ $('#jok').onclick=doJoin;['#jc','#jst'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')doJoin()}))}
+function classBox(){if(!S.cloud)return `<div class="clbox"><b>${tr('cl_section')}</b><span>${tr('cl_none')}</span><button class="btn" id="cl-join">${tr('cl_have')}</button></div>`;
+ const tm=S.cloud.last?new Date(S.cloud.last).toLocaleTimeString(S.lang==='es'?'es-ES':'en-GB',{hour:'2-digit',minute:'2-digit'}):'';
+ return `<div class="clbox"><b>${tr('cl_in',esc(S.cloud.cls))}</b><span>${tr('cl_as',esc(S.cloud.alias))} · ${S.cloud.err?tr('cl_err'):tm?tr('cl_last',tm):tr('cl_never')}</span><div class="mrow" style="justify-content:flex-start"><button class="btn" id="cl-sync">${tr('cl_sync')}</button><button class="btn" id="cl-leave">${tr('cl_leave')}</button></div></div>`}
+function bindClassBox(redraw){const j=$('#cl-join');if(j)j.onclick=()=>{closeModal();joinClass()};
+ const sy=$('#cl-sync');if(sy)sy.onclick=async()=>{sy.disabled=true;const ok=await syncNow();toast(ok?tr('cl_saved'):tr('cl_err'));redraw()};
+ const lv=$('#cl-leave');if(lv)lv.onclick=()=>{const tok=S.cloud&&S.cloud.token;S.cloud=null;save();if(tok)rpc('nq_student_leave',{p_token:tok}).catch(()=>{});toast(tr('cl_left'));redraw()}}
+
+$('#cv-join').onclick=()=>{SFX.click();joinClass()};
 /* ---------- arranque ---------- */
 setInterval(()=>{if(!document.hidden&&S.name){S.stats.secs+=15;save()}},15000);
 $('#m-spk').innerHTML=SPK;applyCfg();applyLang();renderWelcome();
 go('welcome');
+if(S.cloud)scheduleSync(2500);
 }
 </script>
 </body>

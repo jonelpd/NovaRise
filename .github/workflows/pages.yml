@@ -36,6 +36,8 @@ jobs:
           test -f _site/juego/index.html
           test -f _site/novaquest/index.html
           test -f _site/novaquest/sw.js
+          test -f _site/novaquest/docente.html
+          test -f _site/novaquest/privacidad.html
           test ! -e _site/contracts
           test ! -e _site/docs
           test ! -e _site/.github
