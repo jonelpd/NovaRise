@@ -12,6 +12,8 @@ Juego educativo gratuito para niños y niñas de 6 a 12 años, en español e ing
 - Planeta Código: 30 niveles de programación por bloques (secuencias, bucles, puertas con
   preguntas, sensores, funciones, bucles dobles y depuración), con 5 jefes, un Laboratorio de IA y un taller
   para crear y compartir mapas propios.
+- Planeta Enigma: retos de lógica con series de figuras, «¿cuál no encaja?», balanzas,
+  balanzas encadenadas y sudokus de 4×4 y 6×6, con la Esfinge como jefa final.
 - Motivación: duelos contra criaturas y jefes con escudo, 9 mascotas que evolucionan, eventos
   semanales, estrellas, monedas, tienda para el robot, 20 logros, misión diaria y la historia
   de la nave de Nova.
