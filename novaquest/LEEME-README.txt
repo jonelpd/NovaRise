@@ -1,4 +1,4 @@
-Planeta Nova: Mates y Código · Math & Code — v5 (diciembre 2026)
+Planeta Nova: Mates y Código · Math & Code — v6 (diciembre 2026)
 Un juego de NovaRise Games · A NovaRise Games title
 Juego en línea: https://jonelpd.github.io/NovaRise/novaquest/
 
@@ -26,6 +26,7 @@ CONTENIDO DEL KIT
 - manifest.webmanifest .... Permite instalar el juego como app en móvil, tablet u ordenador.
 - sw.js ................... Service worker: el juego funciona sin conexión tras la primera visita.
 - icon-192.png, icon-512.png  Iconos de la app.
+- portada-*.webp/.jpg ..... Ilustración de la portada (español y, con «-en-», inglés).
 - og-image.png ............ Imagen para compartir en redes (1200×630).
 
 CÓMO PUBLICARLO
@@ -70,7 +71,7 @@ rewards and a free teacher dashboard with class codes, standards reports and CSV
 KIT CONTENTS
 index.html (game), docente.html (teacher dashboard, needs internet), privacidad.html (privacy
 notice), manifest.webmanifest + sw.js (install as app, offline play), icon-192.png,
-icon-512.png, og-image.png (social preview 1200×630).
+icon-512.png, portada-* (cover art in Spanish and English), og-image.png (social preview 1200×630).
 
 HOW TO PUBLISH
 Upload all files to one folder and serve over HTTPS. Direct links: index.html?lang=en or
