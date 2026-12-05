@@ -147,7 +147,18 @@ input[type=text],input[type=number]{width:100%;font:700 20px var(--fb);padding:1
 .fb.good{color:#15965f}.fb.no{color:light-dark(#c2334a,#ff8b9b)}
 .fb .btn{margin-top:10px}
 /* code */
-.codegrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+.codegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:stretch}
+.app:has(#s-code.on){max-width:1560px}
+.boardcard{display:flex;flex-direction:column}
+.boardcard .boardwrap{flex:1;align-items:flex-start;padding-top:6px}
+.editor{display:flex;flex-direction:column}
+.editor>.prog{height:clamp(320px,calc(100vh - 360px),640px);max-height:none}
+.editor .prog{padding:14px;gap:10px;flex-direction:row;flex-wrap:wrap;align-content:flex-start;align-items:flex-start}
+.editor .repbody{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+.editor .blk{flex:0 0 auto}
+.editor .blk.rep,.editor .blk.until,.editor .blk.if{flex:1 1 100%}
+.editor .prog>.ph,.editor .repbody>.ph{flex:1 1 100%}
+.editor>.prog>.ph{font-size:17px;padding:30px 20px}
 .boardcard,.editor{padding:18px}
 .mission{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:16px;padding:12px 14px;font:600 16px/1.35 var(--fd);margin-bottom:14px;min-height:56px}
 .mission.no{background:light-dark(#ffe3e7,#5a2232);color:light-dark(#9a1e33,#ffd0d7)}
@@ -225,7 +236,7 @@ input[type=text],input[type=number]{width:100%;font:700 20px var(--fb);padding:1
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
 .pgrid h3{font-size:20px;margin-bottom:6px}.pgrid ul{margin:0;padding-left:20px;color:var(--mute)}
 footer{position:relative;z-index:1;text-align:center;font-size:14px;padding:10px 16px 26px;color:#eef2ff}footer a{color:#fff;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:860px){.codegrid,.shop{grid-template-columns:minmax(0,1fr)}.welcome{grid-template-columns:minmax(0,1fr);min-height:0}.wl-art{max-width:260px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.codegrid,.shop{grid-template-columns:minmax(0,1fr)}.editor>.prog{height:auto;min-height:260px;max-height:62vh}.welcome{grid-template-columns:minmax(0,1fr);min-height:0}.wl-art{max-width:260px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.planets,.mini{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.brand small{display:none}.hello .bot{width:70px}.bubble{font-size:17px}.obar{grid-template-columns:90px minmax(0,1fr) 60px}.pdots i{width:11px;height:11px}.planet svg.art{max-height:170px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-size:.72em;vertical-align:middle;margin:0 .06em}
@@ -1196,7 +1207,7 @@ function cellHTML(c,x,y){const alt=(x+y)%2?' alt':'';if(c==='#')return `<div cla
 function drawCells(){const g=C.grid;$('#cells').style.setProperty('--cols',g[0].length);$('#cells').innerHTML=g.map((r,y)=>r.map((c,x)=>cellHTML(c,x,y)).join('')).join('');$('#rbbot').innerHTML=bot()}
 function setCell(x,y){const el=$(`[data-xy="${x},${y}"]`);if(el)el.innerHTML=(C.grid[y][x]==='O'?DOOROPEN:C.grid[y][x]==='S'?GOAL:'')+'<span class="sp"></span>'}
 function placeRb(now){const rb=$('#rb');rb.classList.toggle('nt',!!now);rb.style.transform=`translate(${C.x*C.cell}px,${C.y*C.cell}px)`;$('#rbdir').style.transform=`rotate(${C.d*90}deg)`;if(now)void rb.offsetWidth}
-function fit(){if(cur!=='code')return;const g=LVC().map,w=$('#bw').clientWidth-24,maxH=Math.max(220,innerHeight*.5);C.cell=Math.max(30,Math.min(78,Math.floor(w/g[0].length),Math.floor(maxH/g.length)));$('#board').style.setProperty('--c',C.cell+'px');placeRb(true)}
+function fit(){if(cur!=='code')return;const g=LVC().map,w=$('#bw').clientWidth-24,maxH=Math.max(240,innerHeight-330);C.cell=Math.max(30,Math.min(104,Math.floor(w/g[0].length),Math.floor(maxH/g.length)));$('#board').style.setProperty('--c',C.cell+'px');placeRb(true)}
 const ro=new ResizeObserver(()=>fit());ro.observe($('#bw'));
 function msg(t,kind=''){const m=$('#c-msg');m.className='mission '+kind;m.innerHTML=bot()+`<span>${t}</span><button class="spk mini" aria-label="${tr('listen')}">${SPK}</button>`;m.dataset.t=t;say(t)}
 $('#c-msg').addEventListener('click',e=>{if(e.target.closest('.spk'))say($('#c-msg').dataset.t,true)});
