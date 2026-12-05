@@ -1,8 +1,8 @@
-// Planeta Nova · comprueba que los 24 niveles de programación tienen solución
+// Planeta Nova · comprueba que los 30 niveles de programación tienen solución
 // con el número de bloques que se pide para conseguir 3 estrellas.
 const test=require('node:test'),assert=require('node:assert'),fs=require('node:fs'),path=require('node:path');
 const src=fs.readFileSync(path.join(__dirname,'..','novaquest','index.html'),'utf8');
-const LV=new Function(src.slice(src.indexOf('const ALL='),src.indexOf('[5,11,17,23]'))+';return LV')();
+const LV=new Function(src.slice(src.indexOf('const ALL='),src.indexOf('[5,11,17,23'))+';return LV')();
 const DX=[0,1,0,-1],DY=[-1,0,1,0];
 const B=a=>a.map(x=>typeof x==='string'?{t:x}:x[0]==='rep'?{t:'rep',n:x[1],body:B(x[2])}:x[0]==='if'?{t:'if',c:x[1],body:B(x[2])}:{t:x[0],body:B(x[1]||[])});
 const cnt=l=>l.reduce((s,b)=>s+1+(b.body?cnt(b.body):0),0);
@@ -28,7 +28,13 @@ const SOL=[[['F','F','F','F']],[['F','F','R','F','F']],[['F','F','R','F','F']],[
  [[['rep',4,[['rep',4,['F']],'R']]]],[[['rep',8,['F']]]],
  [[['rep',3,['F']],'R',['rep',2,['F']],'R',['rep',3,['F']],'L',['rep',2,['F']],'L',['rep',3,['F']]]],
  [['F',['rep',4,['R','F','L','F']]]],[[['rep',2,[['rep',4,['F']],'R']]]],[SPIRAL],[AUTO],[AUTO],
- [[['call'],'F',['call'],'F'],['L','F','R','F','F','R','F','L']],[['F',['rep',3,['R','F','L','F']]]],[RIVER],[AUTO]];
+ [[['call'],'F',['call'],'F'],['L','F','R','F','F','R','F','L']],[['F',['rep',3,['R','F','L','F']]]],[RIVER],[AUTO],
+ [[['rep',2,[['rep',3,['F']],'L',['rep',3,['F']],'R']]]],
+ [[['rep',2,[['rep',4,['F']],'R','F','R',['rep',4,['F']],'L','F','L']]]],
+ [[['rep',2,[['rep',4,['F']],'L',['rep',4,['F']],'R']]]],
+ [[['rep',3,[['rep',5,['F']],'R','F','R',['rep',5,['F']],'L','F','L']]]],
+ [[['rep',2,[['rep',5,['F']],'R','F','R',['rep',5,['F']],'L','F','L']]]],
+ [[['rep',3,[['rep',3,['F']],'R',['rep',3,['F']],'L']]]]];
 test('hay una solución de referencia por nivel',()=>assert.strictEqual(SOL.length,LV.length));
 LV.forEach((l,i)=>test(`nivel ${i+1} (${l.n.es}) se resuelve con ${l.opt} bloques o menos`,()=>{
  const [p,f=[]]=SOL[i],P=B(p),F=B(f);

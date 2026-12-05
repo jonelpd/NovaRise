@@ -9,14 +9,16 @@ Juego educativo gratuito para niños y niñas de 6 a 12 años, en español e ing
 - Planeta Números: 16 temas de matemáticas con dificultad adaptativa (contar, sumas, restas,
   multiplicar, dividir, comparar, recta numérica, fracciones, número escondido, patrones, la hora,
   dinero, geometría, gráficos, problemas y gran mezcla) y un repaso con los fallos.
-- Planeta Código: 24 niveles de programación por bloques (secuencias, bucles, puertas con
-  preguntas, sensores, funciones y depuración), con 4 jefes, un Laboratorio de IA y un taller
+- Planeta Código: 30 niveles de programación por bloques (secuencias, bucles, puertas con
+  preguntas, sensores, funciones, bucles dobles y depuración), con 5 jefes, un Laboratorio de IA y un taller
   para crear y compartir mapas propios.
-- Motivación: estrellas, monedas, tienda para personalizar al robot, 20 logros, misión diaria
-  y la historia de la nave de Nova.
+- Motivación: duelos contra criaturas y jefes con escudo, 9 mascotas que evolucionan, eventos
+  semanales, estrellas, monedas, tienda para el robot, 20 logros, misión diaria y la historia
+  de la nave de Nova.
 - Accesibilidad: voz que lee en voz alta, letra de fácil lectura, alto contraste, menos
   movimiento, modo sin prisa y atajos de teclado (1–4 para responder).
-- Panel docente gratuito: clases con código, progreso por alumno y por estándares, tarjetas
+- Panel docente gratuito: clases con código, tareas con fecha límite, informe semanal para
+  familias, duelo de clase en el proyector, progreso por alumno y por estándares, tarjetas
   imprimibles y exportación a CSV.
 
 CONTENIDO DEL KIT
@@ -65,7 +67,7 @@ ALINEACIÓN CURRICULAR (resumen)
 
 WHAT IT IS
 A free educational game for children aged 6–12, in Spanish and English: adaptive math
-(16 topics plus review), 24 block-coding levels with bosses, an AI lab and a map workshop,
+(16 topics plus review), 30 block-coding levels with bosses, an AI lab and a map workshop,
 rewards and a free teacher dashboard with class codes, standards reports and CSV export.
 
 KIT CONTENTS
