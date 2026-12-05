@@ -1,4 +1,4 @@
-NovaQuest: Mates y Código · Math & Code — v4
+Planeta Nova: Mates y Código · Math & Code — v4
 Un juego de NovaRise Games · A NovaRise Games title
 
 === ESPAÑOL ===
@@ -16,7 +16,7 @@ CÓMO PUBLICARLO
 
 INSERTARLO EN OTRA PÁGINA O PORTAL
 <iframe src="https://novarisegames.com/novaquest/index.html" width="100%" height="900"
-        style="border:0;max-width:1200px" allow="fullscreen" title="NovaQuest"></iframe>
+        style="border:0;max-width:1200px" allow="fullscreen" title="Planeta Nova"></iframe>
 (Dentro de un iframe el juego funciona igual; la instalación como app solo se ofrece al abrirlo directamente.)
 
 PRIVACIDAD
@@ -55,7 +55,7 @@ HOW TO PUBLISH
 
 EMBED
 <iframe src="https://novarisegames.com/novaquest/index.html?lang=en" width="100%" height="900"
-        style="border:0;max-width:1200px" allow="fullscreen" title="NovaQuest"></iframe>
+        style="border:0;max-width:1200px" allow="fullscreen" title="Planeta Nova"></iframe>
 
 PRIVACY
 No sign-up, no ads, no data sent anywhere. Progress stays in the child's browser (localStorage).

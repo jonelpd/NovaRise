@@ -1,6 +1,6 @@
 {
-  "name": "NovaQuest: Mates y Código",
-  "short_name": "NovaQuest",
+  "name": "Planeta Nova: Mates y Código",
+  "short_name": "Planeta Nova",
   "description": "Juego educativo de matemáticas y programación por bloques para 6–12 años. Educational math and block-coding game for ages 6–12.",
   "start_url": "./index.html",
   "scope": "./",
