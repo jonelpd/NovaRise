@@ -476,7 +476,7 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
       <div class="cv-in">
         <div class="cv-left">
           <h1 class="sr">Planeta Nova: Mates y Código</h1>
-          <picture><source type="image/webp" srcset="portada-760.webp 760w, portada-1200.webp 1200w" sizes="(max-width:860px) 92vw, 720px"><img class="cv-art" src="portada-1200.jpg" width="1200" height="697" fetchpriority="high" alt="" data-ia="art_alt"></picture>
+          <picture><source id="cv-src" type="image/webp" srcset="portada-760.webp 760w, portada-1200.webp 1200w" sizes="(max-width:860px) 92vw, 720px"><img class="cv-art" src="portada-1200.jpg" width="1200" height="697" fetchpriority="high" alt="" data-ia="art_alt"></picture>
           <p class="cv-slogan" data-i="slogan"></p>
           <span id="wl-bot" hidden></span>
         </div>
@@ -801,7 +801,7 @@ function medal(c){return `<svg viewBox="0 0 48 48"><path d="M15 2h8l4 14h-8zM33 
 function checkAch(){scheduleSync(2500);const got=[];for(const a of ACH){if(!S.ach.includes(a.id)&&a.t()){S.ach.push(a.id);S.coins+=10;got.push(a)}}save();updTop();got.forEach((a,i)=>setTimeout(()=>{toast(medal(a.c).replace('<svg','<svg width="34" height="34"')+`<span>${tr('unl',L2(a.n))}</span>`);SFX.coin()},500+i*1400))}
 
 /* ---------- idioma ---------- */
-function applyLang(){document.documentElement.lang=S.lang;document.title=tr('title');$$('[data-i]').forEach(el=>el.textContent=tr(el.dataset.i));$$('[data-ia]').forEach(el=>el.alt=tr(el.dataset.ia));$('#in-name').placeholder=tr('ph_name');$('#lng').textContent=S.lang==='es'?'EN':'ES';$('#lng').setAttribute('aria-label',S.lang==='es'?'EN · English':'ES · Español');$('footer').innerHTML=tr('foot');$$('#lang-chips [data-lang]').forEach(b=>b.classList.toggle('sel',b.dataset.lang===S.lang));$('#speed').textContent=`${tr('speed')}: ${tr('sp')[sp]}`;$('#run').textContent=C.running?tr('stop'):tr('run')}
+function applyLang(){document.documentElement.lang=S.lang;document.title=tr('title');$$('[data-i]').forEach(el=>el.textContent=tr(el.dataset.i));$$('[data-ia]').forEach(el=>el.alt=tr(el.dataset.ia));{const pre=S.lang==='en'?'portada-en-':'portada-';$('#cv-src').srcset=`${pre}760.webp 760w, ${pre}1200.webp 1200w`;$('.cv-art').src=pre+'1200.jpg'}$('#in-name').placeholder=tr('ph_name');$('#lng').textContent=S.lang==='es'?'EN':'ES';$('#lng').setAttribute('aria-label',S.lang==='es'?'EN · English':'ES · Español');$('footer').innerHTML=tr('foot');$$('#lang-chips [data-lang]').forEach(b=>b.classList.toggle('sel',b.dataset.lang===S.lang));$('#speed').textContent=`${tr('speed')}: ${tr('sp')[sp]}`;$('#run').textContent=C.running?tr('stop'):tr('run')}
 function setLang(l){S.lang=l;save();applyLang();renderWelcome();if(cur==='code'&&!C.running){refreshCode()}else if(cur&&cur!=='math')go(cur);updTop()}
 $('#lng').onclick=()=>{SFX.click();setLang(S.lang==='es'?'en':'es')};
 $('#lang-chips').onclick=e=>{const b=e.target.closest('[data-lang]');if(b){SFX.click();setLang(b.dataset.lang)}};
