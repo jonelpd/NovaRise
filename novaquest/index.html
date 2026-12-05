@@ -612,6 +612,12 @@ html.contrast .opt{outline:3px solid #000}
 @keyframes streak{0%{opacity:0;transform:translateX(-80px)}30%{opacity:1}to{opacity:0;transform:translateX(120px)}}
 
 .foe-res{font:700 18px var(--fd);margin:-4px 0 6px;color:var(--ink)}
+/* ===== Fondo del mapa del universo ===== */
+.spacebg{position:fixed;inset:-3%;z-index:0;pointer-events:none;opacity:0;background:#1a0f5c center/cover no-repeat;transition:opacity .7s ease;animation:drift 70s ease-in-out infinite alternate}
+body:has(#s-hub.on) .spacebg{opacity:1;background-image:image-set(url(mapa-fondo-1600.webp) type("image/webp"),url(mapa-fondo-1600.jpg) type("image/jpeg"))}
+@media(max-width:700px){body:has(#s-hub.on) .spacebg{background-image:image-set(url(mapa-fondo-960.webp) type("image/webp"),url(mapa-fondo-1600.jpg) type("image/jpeg"))}}
+@keyframes drift{to{transform:translate(-2%,-1.5%) scale(1.05)}}
+html.contrast .spacebg{display:none}
 html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
 @media(max-width:600px){.spk{width:40px;height:40px;top:10px;right:10px}.qop{max-width:calc(100% - 96px)}}
 @media(max-width:700px){.top{flex-wrap:nowrap}.stats{flex-wrap:nowrap}#me-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.me{padding:3px}}
@@ -620,6 +626,7 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 </style>
 </head>
 <body>
+<div class="spacebg" aria-hidden="true"></div>
 <div class="app">
   <header class="top" id="top">
     <h1 class="sr">Planeta Nova</h1><button class="brand" data-go="hub">
