@@ -99,7 +99,7 @@ input[type=text],input[type=number]{width:100%;font:700 20px var(--fb);padding:1
 .planet .pl-p{display:block;margin:4px 0 12px;opacity:.95}
 .bar{display:block;height:14px;background:#0003;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .6s}
 .planet small{margin-top:6px;font-weight:800}
-.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
 .mini button{display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:14px 18px;background:var(--card);color:var(--ink);cursor:pointer;font:600 19px var(--fd);box-shadow:0 6px 0 var(--sky2);text-align:left;min-height:72px}
 .mini button svg{width:42px;height:42px;flex:none}
 .mini button span small{display:block;font:600 13px var(--fb);color:var(--mute)}
@@ -237,7 +237,7 @@ input[type=text],input[type=number]{width:100%;font:700 20px var(--fb);padding:1
 .pgrid h3{font-size:20px;margin-bottom:6px}.pgrid ul{margin:0;padding-left:20px;color:var(--mute)}
 footer{position:relative;z-index:1;text-align:center;font-size:14px;padding:10px 16px 26px;color:#eef2ff}footer a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:860px){.codegrid,.shop{grid-template-columns:minmax(0,1fr)}.editor>.prog{height:auto;min-height:260px;max-height:62vh}.welcome{grid-template-columns:minmax(0,1fr);min-height:0}.wl-art{max-width:260px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.planets,.mini{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.brand small{display:none}.hello .bot{width:70px}.bubble{font-size:17px}.obar{grid-template-columns:90px minmax(0,1fr) 60px}.pdots i{width:11px;height:11px}.planet svg.art{max-height:170px}}
+@media(max-width:600px){.planets{grid-template-columns:minmax(0,1fr)}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.brand small{display:none}.hello .bot{width:70px}.bubble{font-size:17px}.obar{grid-template-columns:90px minmax(0,1fr) 60px}.pdots i{width:11px;height:11px}.planet svg.art{max-height:170px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-size:.72em;vertical-align:middle;margin:0 .06em}
 .fr b{padding:0 .12em}.fr b:first-child{border-bottom:.09em solid currentColor;padding-bottom:.06em;margin-bottom:.06em}
@@ -578,6 +578,39 @@ html.contrast .opt{outline:3px solid #000}
 @keyframes dmg{from{transform:translateY(10px) scale(.6);opacity:0}25%{transform:translateY(0) scale(1.15);opacity:1}to{transform:translateY(-42px);opacity:0}}
 @media(max-width:600px){.arena{height:150px;padding:8px 14px 12px;margin-bottom:10px;border-radius:22px}.fighter .who{width:82px;height:82px}.hp{height:11px}.nm{font-size:13px}.vs{font-size:22px}.dmg{font-size:24px}}
 
+/* ===== Mascotas ===== */
+.pet{width:100%;height:100%;overflow:visible}
+.pets-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:22px 26px;margin-bottom:18px}
+.petshow{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0,var(--card2) 70%);display:grid;place-items:center;box-shadow:0 0 0 6px var(--sun);padding:14px;animation:bob 2.6s ease-in-out infinite}
+.petshow.empty .bot{width:96px}
+.pets-top h3{font:700 32px var(--fd);margin:0 0 4px}.pets-top p{margin:0 0 8px;color:var(--mute)}.pets-top .ptip{font-size:14px;margin-top:10px}
+.pbar{height:12px;border-radius:7px;background:var(--line);overflow:hidden;width:100%;max-width:260px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff9f1c);border-radius:7px}
+.petsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.petcard{background:var(--card);color:var(--ink);border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:0 6px 0 var(--sky2);border:4px solid transparent}
+.petcard.on{border-color:var(--sun)}
+.petcard .pa{width:110px;height:110px;border-radius:50%;background:color-mix(in srgb,var(--pc) 18%,var(--card));padding:8px}
+.petcard.lock .pa{background:var(--card2)}.petcard.lock .pet{filter:brightness(0);opacity:.28}
+.petcard h3{font:700 22px var(--fd);margin:4px 0 0}.petcard small{color:var(--mute);font-size:14px;min-height:2.4em}
+.petcard .btn{margin-top:6px}.pcur{margin-top:6px;font:700 15px var(--fd);color:#0c6b43;background:#d7f7e8;border-radius:99px;padding:6px 14px}
+.petnew{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#fff6cf,#ffe3ea);color:#1d2b53;border-radius:18px;padding:10px 16px;margin:8px 0 12px;text-align:left}
+.petnew svg{width:76px;height:76px;flex:none;animation:pop 1.2s ease-in-out infinite}
+.petnew b{display:block;font:700 20px var(--fd)}.petnew span{font-size:15px}
+.f-me .who{position:relative}
+.f-me .buddy{position:absolute;z-index:2;left:calc(50% - 108px);bottom:26px;width:60px;height:60px;animation:bob 2s ease-in-out infinite;animation-delay:-.6s}
+.f-me .buddy.hop{animation:hop .5s ease}
+@keyframes hop{40%{transform:translateY(-22px) rotate(-8deg)}}
+.gav{position:relative}.gav .buddy{position:absolute;right:-18px;bottom:-8px;width:52px;height:52px}
+@media(max-width:600px){.pets-top{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.pets-top .pbar{margin:0 auto}.petsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.petcard .pa{width:90px;height:90px}.f-me .buddy{left:calc(50% - 78px);bottom:22px;width:44px;height:44px}.gav .buddy{width:40px;height:40px;right:-12px}}
+/* ===== Pulido ===== */
+.flycoin{position:fixed;z-index:60;width:28px;height:28px;pointer-events:none;transition:transform .7s cubic-bezier(.5,-.3,.6,1),opacity .7s;will-change:transform}
+.pill.bump{animation:pop .4s}
+.travel{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
+.travel::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-28deg,transparent 0 46px,#ffffff2e 46px 48px);animation:streak .8s linear forwards}
+.travel svg{position:absolute;width:130px;height:130px;left:-140px;top:70%;animation:fly2 .8s cubic-bezier(.45,0,.3,1) forwards;filter:drop-shadow(0 8px 0 #0003)}
+@keyframes fly2{to{left:calc(100% + 20px);top:8%;transform:rotate(-8deg)}}
+@keyframes streak{0%{opacity:0;transform:translateX(-80px)}30%{opacity:1}to{opacity:0;transform:translateX(120px)}}
+
 .foe-res{font:700 18px var(--fd);margin:-4px 0 6px;color:var(--ink)}
 html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
 @media(max-width:600px){.spk{width:40px;height:40px;top:10px;right:10px}.qop{max-width:calc(100% - 96px)}}
@@ -669,6 +702,7 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
     <div class="mini">
       <button data-go="shop"><span class="mi" style="background:#fff1dc"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="16" width="36" height="26" rx="8" fill="#ff9f1c"/><path d="M16 16v-4a8 8 0 0 1 16 0v4" stroke="#1d2b53" stroke-width="4" fill="none"/><circle cx="24" cy="29" r="6" fill="#ffd23f"/></svg></span><span><span data-i="shop_t"></span><small data-i="shop_d"></small></span></button>
       <button data-go="ach"><span class="mi" style="background:#ffe3ea"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 4h16l-4 14h-8z" fill="#ff5d73"/><circle cx="24" cy="30" r="14" fill="#ffd23f"/><path d="M24 22l2.5 5.2 5.5.6-4.1 3.7 1.2 5.5-5.1-2.9-5.1 2.9 1.2-5.5-4.1-3.7 5.5-.6z" fill="#fff"/></svg></span><span><span data-i="ach_t"></span><small id="ach-sub"></small></span></button>
+      <button data-go="pets"><span class="mi" style="background:#ddfbee"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="31" rx="10" ry="8.5" fill="#2fcf8b"/><circle cx="12" cy="20" r="4.5" fill="#2fcf8b"/><circle cx="20" cy="12" r="4.5" fill="#2fcf8b"/><circle cx="29" cy="12" r="4.5" fill="#2fcf8b"/><circle cx="37" cy="20" r="4.5" fill="#2fcf8b"/></svg></span><span><span data-i="pet_t"></span><small data-i="pet_d"></small></span></button>
       <button id="btn-parents"><span class="mi" style="background:#e3ebff"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="15" r="7" fill="#4c7dff"/><circle cx="33" cy="19" r="5" fill="#3ddc97"/><path d="M5 40c0-8 5-14 12-14s12 6 12 14z" fill="#4c7dff"/><path d="M25 40c0-6 3-11 8-11s8 5 8 11z" fill="#3ddc97"/></svg></span><span><span data-i="par_t"></span><small data-i="par_d"></small></span></button>
     </div>
   </section>
@@ -735,6 +769,12 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
     <div class="shop"><div class="card preview"><span id="shop-bot"></span><h3 id="shop-name"></h3></div><div class="card items" id="shop-items"></div></div>
   </section>
 
+  <section class="scr" id="s-pets">
+    <div class="head"><button class="btn ghost" data-go="hub" data-i="back_map"></button><h2 data-i="pet_t"></h2><p data-i="pet_p"></p></div>
+    <div class="card pets-top" id="pets-show"></div>
+    <div class="petsgrid" id="pets-grid"></div>
+  </section>
+
   <section class="scr" id="s-ach">
     <div class="head"><button class="btn ghost" data-go="hub" data-i="back_map"></button><h2 data-i="ach_h"></h2><p data-i="ach_p"></p></div>
     <div class="grid" id="ach-grid"></div>
@@ -766,7 +806,7 @@ es:{title:'Planeta Nova: Mates y Código',slogan:'Aprende, programa y conquista 
  pt_math:(a,b)=>`${a} de ${b} estrellas`,pt_code:(a,b)=>`${a} de ${b} niveles superados`,ach_sub:(a,b)=>`${a} de ${b}`,
  hi_first:n=>`¡Hola, ${n}! Soy Nova. Empieza por el planeta que más te apetezca.`,
  tips:(n,s)=>[`¡Hola, ${n}! ¿Qué planeta exploramos hoy?`,`${n}, los mejores programadores se equivocan mucho: ¡así es como se aprende!`,'Truco: multiplicar es sumar el mismo número varias veces.','En el Planeta Código hay puertas mágicas que solo se abren con matemáticas.','Gana monedas y cambia el look de tu robot en la tienda.',`¡Llevas ${s} estrellas, ${n}! ¿Vamos a por más?`,'¿Sabías que media hora son 30 minutos? ¡Pruébalo en «La hora»!'],
- crit:'¡Crítico!',foe_ko:n=>`¡Has vencido a ${n}! +3 monedas`,foe_won:n=>`¡Has vencido a ${n}!`,foe_run:n=>`¡${n} se ha escapado! La próxima vez lo vences.`,qx_new:'¡Nuevo!',qx_lock:n=>`Supera el nivel ${n} para desbloquearlo`,qx_blocks:'Bloques de este nivel',qx_best:'Tu mejor resultado',qx_opt:n=>`Usa ${n} bloques o menos para ganar 3 estrellas`,qx_play:'¡Jugar!',qx_rev:'Vuelve a practicar las preguntas que fallaste. ¡Cada repaso las hace más fáciles!',qx_diff:'Dificultad',qx_10q:'10 preguntas · ¡a por las 3 estrellas!',qx_locked:'bloqueado',qx_of:(a,b)=>`Nivel ${a} de ${b}`,qx_topic:(a,b)=>`Tema ${a} de ${b}`,qx_done:n=>`${n} superados`,qx_prev:'Anterior',qx_next:'Siguiente',qx_levels:'Niveles',qx_topics:'Temas',qx_hint:'Usa las flechas, desliza la tarjeta o toca un círculo del camino',recm:'Recomendado',lvl:'Nivel',qn:(i,o)=>`Pregunta ${i} de 10 · ${o}`,lvlup:(l,o)=>`¡Subes al nivel ${l} en ${o}!`,praise:['¡Genial!','¡Muy bien!','¡Fantástico!','¡Eres una estrella!','¡Bravo!','¡Correcto!','¡Increíble!'],coin1:'moneda',coinN:'monedas',fast:'¡Rápido!',streakN:n=>`¡Racha de ${n}!`,almost:'Casi…',next:'Siguiente →',
+ pet_t:'Mis mascotas',pet_d:'Colecciona compañeros',pet_p:'Vence a las criaturas de Planeta Números y a los jefes de Planeta Código para conseguir mascotas. Tu compañero gana experiencia contigo y evoluciona.',pet_new:'¡Nueva mascota!',pet_join:n=>`${n} se une a tu equipo`,pet_evo:(n,s)=>`¡${n} ha evolucionado! Ahora es ${s}`,pet_st1:'Bebé',pet_st2:'Joven',pet_st3:'Estrella',pet_xp:n=>`${n} puntos de experiencia`,pet_how:'Gana experiencia con cada acierto (+1) y cada nivel de código superado (+3). Evoluciona a los 20 y a los 60 puntos.',pet_none_t:'Aún no tienes mascotas',pet_none:'Vence a una criatura en un duelo de Planeta Números para conseguir tu primera mascota.',pet_cur:'Tu compañero',pet_pick:'Elegir',pet_hint:n=>`Vence a ${n} en un duelo`,pet_hint_code:n=>`Vence al jefe del nivel ${n} de Planeta Código`,cfg_music:'Música de fondo',crit:'¡Crítico!',foe_ko:n=>`¡Has vencido a ${n}! +3 monedas`,foe_won:n=>`¡Has vencido a ${n}!`,foe_run:n=>`¡${n} se ha escapado! La próxima vez lo vences.`,qx_new:'¡Nuevo!',qx_lock:n=>`Supera el nivel ${n} para desbloquearlo`,qx_blocks:'Bloques de este nivel',qx_best:'Tu mejor resultado',qx_opt:n=>`Usa ${n} bloques o menos para ganar 3 estrellas`,qx_play:'¡Jugar!',qx_rev:'Vuelve a practicar las preguntas que fallaste. ¡Cada repaso las hace más fáciles!',qx_diff:'Dificultad',qx_10q:'10 preguntas · ¡a por las 3 estrellas!',qx_locked:'bloqueado',qx_of:(a,b)=>`Nivel ${a} de ${b}`,qx_topic:(a,b)=>`Tema ${a} de ${b}`,qx_done:n=>`${n} superados`,qx_prev:'Anterior',qx_next:'Siguiente',qx_levels:'Niveles',qx_topics:'Temas',qx_hint:'Usa las flechas, desliza la tarjeta o toca un círculo del camino',recm:'Recomendado',lvl:'Nivel',qn:(i,o)=>`Pregunta ${i} de 10 · ${o}`,lvlup:(l,o)=>`¡Subes al nivel ${l} en ${o}!`,praise:['¡Genial!','¡Muy bien!','¡Fantástico!','¡Eres una estrella!','¡Bravo!','¡Correcto!','¡Increíble!'],coin1:'moneda',coinN:'monedas',fast:'¡Rápido!',streakN:n=>`¡Racha de ${n}!`,almost:'Casi…',next:'Siguiente →',
  r3:'¡Eres una superestrella!',r2:'¡Muy buen trabajo!',r1:'¡Bien! Sigue practicando y conseguirás más estrellas.',r0:'Cada intento te hace más fuerte. ¡Prueba otra vez!',r_ok:n=>`<b>${n} de 10</b> respuestas correctas`,r_coins:c=>`<b>+${c}</b> monedas`,r_bonus:' (¡incluye 5 de bonus por partida perfecta!)',r_rec:'¡Nuevo récord!',r_menu:'Elegir otro reto',r_again:'Jugar otra vez',
  q_count:'¿Cuántas estrellas hay?',e_count:n=>`Hay ${n} estrellas. Truco: señala cada una mientras cuentas.`,e_add:(a,b)=>`${a} + ${b} = ${a+b}. Truco: empieza por el número mayor y cuenta hacia delante.`,e_sub:(a,b)=>`${a} − ${b} = ${a-b}. Compruébalo: ${a-b} + ${b} = ${a}.`,e_mul:(a,b)=>`${a} × ${b} son ${b} grupos de ${a}: ${Array(b).fill(a).join(' + ')} = ${a*b}.`,e_div:(d,r)=>`Piensa en la tabla del ${d}: ${d} × ${r} = ${d*r}. Por eso ${d*r} ÷ ${d} = ${r}.`,e_hm:(a,b)=>`${a} × ${b} = ${a*b}, así que el número escondido es ${b}.`,e_ha:(a,b)=>`Haz la resta: ${a+b} − ${a} = ${b}.`,e_hs:(c,b)=>`Haz la suma: ${c} + ${b} = ${b+c}.`,e_cmp:s=>`${s}. La parte abierta del símbolo mira hacia el número mayor.`,
  q_frac:'¿Qué fracción está coloreada?',e_frac:(n,d)=>`La figura tiene ${d} partes iguales y ${n} están coloreadas.`,of:'de',e_fof:(n,d,x)=>`Divide ${x} entre ${d}: ${x/d}. Después multiplica por ${n}: ${x/d*n}.`,q_clock:'¿Qué hora marca el reloj?',e_clock:s=>`La aguja corta (azul) marca la hora y la larga (roja) los minutos: son las ${s}.`,
@@ -790,7 +830,7 @@ en:{title:'Planeta Nova: Math & Code',slogan:'Learn, code and conquer the univer
  pt_math:(a,b)=>`${a} of ${b} stars`,pt_code:(a,b)=>`${a} of ${b} levels completed`,ach_sub:(a,b)=>`${a} of ${b}`,
  hi_first:n=>`Hi, ${n}! I'm Nova. Start with whichever planet you like.`,
  tips:(n,s)=>[`Hi, ${n}! Which planet shall we explore today?`,`${n}, the best programmers make lots of mistakes: that's how you learn!`,'Tip: multiplying means adding the same number several times.','On Code Planet there are magic doors that only open with math.','Earn coins and change your robot’s look in the shop.',`You have ${s} stars, ${n}! Shall we get more?`,'Did you know half an hour is 30 minutes? Try “Telling time”!'],
- crit:'Critical!',foe_ko:n=>`You beat ${n}! +3 coins`,foe_won:n=>`You beat ${n}!`,foe_run:n=>`${n} got away! You’ll beat it next time.`,qx_new:'New!',qx_lock:n=>`Beat level ${n} to unlock it`,qx_blocks:'Blocks in this level',qx_best:'Your best result',qx_opt:n=>`Use ${n} blocks or fewer to earn 3 stars`,qx_play:'Play!',qx_rev:'Practice again the questions you missed. Every review makes them easier!',qx_diff:'Difficulty',qx_10q:'10 questions · go for 3 stars!',qx_locked:'locked',qx_of:(a,b)=>`Level ${a} of ${b}`,qx_topic:(a,b)=>`Topic ${a} of ${b}`,qx_done:n=>`${n} completed`,qx_prev:'Previous',qx_next:'Next',qx_levels:'Levels',qx_topics:'Topics',qx_hint:'Use the arrows, swipe the card or tap a circle on the path',recm:'Recommended',lvl:'Level',qn:(i,o)=>`Question ${i} of 10 · ${o}`,lvlup:(l,o)=>`You reached level ${l} in ${o}!`,praise:['Great!','Well done!','Fantastic!','You’re a star!','Bravo!','Correct!','Amazing!'],coin1:'coin',coinN:'coins',fast:'Speedy!',streakN:n=>`${n} in a row!`,almost:'Almost…',next:'Next →',
+ pet_t:'My pets',pet_d:'Collect companions',pet_p:'Beat the creatures on Planet Numbers and the bosses on Planet Code to get pets. Your companion gains experience with you and evolves.',pet_new:'New pet!',pet_join:n=>`${n} joins your team`,pet_evo:(n,s)=>`${n} evolved! Now it’s ${s}`,pet_st1:'Baby',pet_st2:'Young',pet_st3:'Star',pet_xp:n=>`${n} experience points`,pet_how:'Earn experience with each correct answer (+1) and each coding level you beat (+3). It evolves at 20 and 60 points.',pet_none_t:'No pets yet',pet_none:'Beat a creature in a Planet Numbers duel to get your first pet.',pet_cur:'Your companion',pet_pick:'Choose',pet_hint:n=>`Beat ${n} in a duel`,pet_hint_code:n=>`Beat the level ${n} boss on Planet Code`,cfg_music:'Background music',crit:'Critical!',foe_ko:n=>`You beat ${n}! +3 coins`,foe_won:n=>`You beat ${n}!`,foe_run:n=>`${n} got away! You’ll beat it next time.`,qx_new:'New!',qx_lock:n=>`Beat level ${n} to unlock it`,qx_blocks:'Blocks in this level',qx_best:'Your best result',qx_opt:n=>`Use ${n} blocks or fewer to earn 3 stars`,qx_play:'Play!',qx_rev:'Practice again the questions you missed. Every review makes them easier!',qx_diff:'Difficulty',qx_10q:'10 questions · go for 3 stars!',qx_locked:'locked',qx_of:(a,b)=>`Level ${a} of ${b}`,qx_topic:(a,b)=>`Topic ${a} of ${b}`,qx_done:n=>`${n} completed`,qx_prev:'Previous',qx_next:'Next',qx_levels:'Levels',qx_topics:'Topics',qx_hint:'Use the arrows, swipe the card or tap a circle on the path',recm:'Recommended',lvl:'Level',qn:(i,o)=>`Question ${i} of 10 · ${o}`,lvlup:(l,o)=>`You reached level ${l} in ${o}!`,praise:['Great!','Well done!','Fantastic!','You’re a star!','Bravo!','Correct!','Amazing!'],coin1:'coin',coinN:'coins',fast:'Speedy!',streakN:n=>`${n} in a row!`,almost:'Almost…',next:'Next →',
  r3:'You’re a superstar!',r2:'Great job!',r1:'Good! Keep practicing to earn more stars.',r0:'Every try makes you stronger. Have another go!',r_ok:n=>`<b>${n} of 10</b> correct answers`,r_coins:c=>`<b>+${c}</b> coins`,r_bonus:' (includes a 5-coin perfect-game bonus!)',r_rec:'New record!',r_menu:'Pick another challenge',r_again:'Play again',
  q_count:'How many stars are there?',e_count:n=>`There are ${n} stars. Tip: point at each one as you count.`,e_add:(a,b)=>`${a} + ${b} = ${a+b}. Tip: start from the bigger number and count on.`,e_sub:(a,b)=>`${a} − ${b} = ${a-b}. Check it: ${a-b} + ${b} = ${a}.`,e_mul:(a,b)=>`${a} × ${b} means ${b} groups of ${a}: ${Array(b).fill(a).join(' + ')} = ${a*b}.`,e_div:(d,r)=>`Think of the ${d} times table: ${d} × ${r} = ${d*r}. So ${d*r} ÷ ${d} = ${r}.`,e_hm:(a,b)=>`${a} × ${b} = ${a*b}, so the hidden number is ${b}.`,e_ha:(a,b)=>`Subtract: ${a+b} − ${a} = ${b}.`,e_hs:(c,b)=>`Add: ${c} + ${b} = ${b+c}.`,e_cmp:s=>`${s}. The open side of the symbol faces the bigger number.`,
  q_frac:'What fraction is shaded?',e_frac:(n,d)=>`The shape has ${d} equal parts and ${n} ${n===1?'is':'are'} shaded.`,of:'of',e_fof:(n,d,x)=>`Divide ${x} by ${d}: ${x/d}. Then multiply by ${n}: ${x/d*n}.`,q_clock:'What time does the clock show?',e_clock:s=>`The short (blue) hand shows the hour and the long (red) hand the minutes: it’s ${s}.`,
@@ -809,7 +849,7 @@ const L2=o=>typeof o==='string'?o:(o[S.lang]||o.es);
 
 /* ---------- guardado ---------- */
 const KEY='novaquest-save-v1';
-const DEF={name:'',lang:(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en',age:'8-9',color:'#ffd23f',acc:'none',voice:true,font:false,contrast:false,still:false,calm:false,review:[],parts:[],newParts:[],coins:0,owned:['#ffd23f','#3ddc97','#ff5d73','none'],mathBest:{},mathLvl:{},code:{},ach:[],flags:{},sound:true,stats:{ok:0,total:0,byOp:{},bestStreak:0,secs:0,games:0}};
+const DEF={music:true,pets:{own:{},act:null},name:'',lang:(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en',age:'8-9',color:'#ffd23f',acc:'none',voice:true,font:false,contrast:false,still:false,calm:false,review:[],parts:[],newParts:[],coins:0,owned:['#ffd23f','#3ddc97','#ff5d73','none'],mathBest:{},mathLvl:{},code:{},ach:[],flags:{},sound:true,stats:{ok:0,total:0,byOp:{},bestStreak:0,secs:0,games:0}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let S=clone(DEF);
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S=Object.assign(clone(DEF),d);S.stats=Object.assign(clone(DEF.stats),d.stats||{})}}catch(e){}
@@ -954,10 +994,10 @@ $('#lang-chips').onclick=e=>{const b=e.target.closest('[data-lang]');if(b){SFX.c
 
 /* ---------- navegación ---------- */
 let cur='';
-function go(n){if(C.running)C.stop=true;hush();cur=n;if(n==='hub')scheduleSync(1500);$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+n));$('#top').classList.toggle('on',n!=='welcome');({welcome:renderWelcome,ai:()=>{if(!AI.train.length||AI.round===undefined)aiRound(0);else renderAI()},workshop:renderWS,hub:renderHub,mathmenu:renderMathMenu,codemenu:renderCodeMenu,shop:renderShop,ach:renderAch})[n]?.();updTop();window.scrollTo(0,0)}
+function go(n){const prev=cur;if(C.running)C.stop=true;hush();cur=n;if(n==='hub')scheduleSync(1500);$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+n));$('#top').classList.toggle('on',n!=='welcome');({welcome:renderWelcome,ai:()=>{if(!AI.train.length||AI.round===undefined)aiRound(0);else renderAI()},workshop:renderWS,hub:renderHub,pets:renderPets,mathmenu:renderMathMenu,codemenu:renderCodeMenu,shop:renderShop,ach:renderAch})[n]?.();updTop();window.scrollTo(0,0);music(n);if(prev==='hub'&&(n==='mathmenu'||n==='codemenu'))travel()}
 function updTop(){$('#t-stars').textContent=totalStars();$('#t-coins').textContent=S.coins;$('#snd').innerHTML=S.sound?SND_ON:SND_OFF;$('#me-bot').innerHTML=bot();$('#me-name').textContent=S.name||tr('profile')}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){SFX.click();go(g.dataset.go)}});
-$('#snd').onclick=()=>{S.sound=!S.sound;save();updTop();SFX.click()};
+$('#snd').onclick=()=>{S.sound=!S.sound;save();updTop();SFX.click();music(cur)};
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!$('#modal').dataset.lock)closeModal()});
 
 /* ---------- bienvenida / perfil ---------- */
@@ -984,7 +1024,7 @@ const GIFT='<svg viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="26" r
 function renderDaily(){const m=daily(),el=$('#daily');el.classList.toggle('done',m.done);el.innerHTML=`<div class="dh">${GIFT}<div><b>${tr('m_t')}</b><span>${m.done?tr('m_back'):tr('m_d')}</span></div></div><div class="bar"><i style="width:${Math.min(100,m.n*10)}%"></i></div><small>${m.done?tr('m_done'):`${Math.min(10,m.n)} / 10`}</small>`}
 /* ---------- mapa ---------- */
 function renderHub(){
- checkParts(); $('#hub-bot').innerHTML=bot();const n=esc(S.name);$('#g-hi').innerHTML=tr('hello',n)+(S.cloud?`<span class="clchip">${esc(S.cloud.cls||'')}</span>`:'');renderDaily();
+ checkParts(); {const ap=actPet();$('#hub-bot').innerHTML=bot()+(ap?`<span class="buddy">${petSVG(ap,S.pets.own[ap.id])}</span>`:'')}const n=esc(S.name);$('#g-hi').innerHTML=tr('hello',n)+(S.cloud?`<span class="clchip">${esc(S.cloud.cls||'')}</span>`:'');renderDaily();
  const tips=tr('tips',n,totalStars());
  $('#tip').innerHTML=(solved()===0&&!S.stats.total?tr('hi_first',n):tips[rnd(0,tips.length-1)]).replace(/^¡Hola, [^!]*! |^Hi, [^!]*! /,'');
  const ms=Object.values(S.mathBest).reduce((a,b)=>a+b,0),mx=OPS.filter(o=>o.id!=='repaso').length*3;
@@ -1110,19 +1150,67 @@ const FOES={
  mix:{n:{es:'Caos',en:'Chaos'},c:'#e8487a',svg:`<path d="M60 10l14 27 29 4-21 21 5 29-27-14-27 14 5-29-21-21 29-4z" fill="#ff5d9e" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round"/>${FE}<circle cx="50" cy="56" r="8.5" fill="#fff" stroke="#1d2b53" stroke-width="2.5"/><circle cx="70" cy="56" r="8.5" fill="#fff" stroke="#1d2b53" stroke-width="2.5"/><circle cx="51" cy="58" r="3.8" fill="#1d2b53"/><circle cx="69" cy="58" r="3.8" fill="#1d2b53"/>${FEE}<path d="M49 70q11 10 22 0z" fill="#1d2b53"/><path d="M53 71h14" stroke="#fff" stroke-width="2.4"/>`}};
 const foeSVG=f=>`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="34" ry="6" fill="#000" opacity=".2"/>${f.svg}</svg>`;
 const foeOf=op=>{const o=OPS.find(x=>x.id===op);return FOES[o&&o.g]||FOES.mix};
-function arenaStart(){const f=foeOf(M.op);M.foe=f;M.hp=100;M.me=100;M.ko=false;M.hit=Math.ceil(100/Math.max(1,Math.ceil(M.total*.7)));
+function arenaStart(){const f=foeOf(M.op);M.foe=f;M.fg=(OPS.find(o=>o.id===M.op)||{}).g||'mix';M.newPet=null;const ap=actPet();M.hp=100;M.me=100;M.ko=false;M.hit=Math.ceil(100/Math.max(1,Math.ceil(M.total*.7)));
  const a=$('#arena');a.style.setProperty('--ac',f.c);a.classList.remove('won');
- a.innerHTML=`<div class="fighter f-me"><div class="hp"><i id="hp-me" style="width:100%"></i></div><div class="who" id="ar-me">${bot(S.color,S.acc,'think')}</div><span class="nm">${esc(S.name||'Nova')}</span></div><div class="vs">VS</div><div class="fighter f-foe"><div class="hp foe"><i id="hp-foe" style="width:100%"></i></div><div class="who" id="ar-foe">${foeSVG(f)}</div><span class="nm">${esc(L2(f.n))}</span></div>`}
+ a.innerHTML=`<div class="fighter f-me"><div class="hp"><i id="hp-me" style="width:100%"></i></div>${ap?`<span class="buddy" id="ar-pet">${petSVG(ap,S.pets.own[ap.id])}</span>`:''}<div class="who" id="ar-me">${bot(S.color,S.acc,'think')}</div><span class="nm">${esc(S.name||'Nova')}</span></div><div class="vs">VS</div><div class="fighter f-foe"><div class="hp foe"><i id="hp-foe" style="width:100%"></i></div><div class="who" id="ar-foe">${foeSVG(f)}</div><span class="nm">${esc(L2(f.n))}</span></div>`}
 function meMood(m){const w=$('#ar-me');if(w)w.innerHTML=bot(S.color,S.acc,m)}
 function fx(cls,html,ms=1000){const a=$('#arena');if(!a||motionOff())return;const e=document.createElement('span');e.className=cls;e.innerHTML=html||'';a.appendChild(e);setTimeout(()=>e.remove(),ms)}
 function pulseCls(el,c,ms=600){if(!el||motionOff())return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),ms)}
 function arenaHit(ok,crit){if(!M.foe)return;const me=$('#ar-me'),foe=$('#ar-foe');
- if(ok){meMood('happy');if(M.ko){fx('dmg cheer','★',900);return}
+ if(ok){meMood('happy');petXP(1);pulseCls($('#ar-pet'),'hop',500);if(M.ko){fx('dmg cheer','★',900);return}
   const d=M.hit+(crit?Math.round(M.hit*.5):0);M.hp=Math.max(0,M.hp-d);pulseCls(me,'atk',500);fx('bolt r','',520);
   setTimeout(()=>{pulseCls(foe,'hit',520);fx('dmg',`−${d}${crit?` <small>${tr('crit')}</small>`:''}`,1000);$('#hp-foe').style.width=M.hp+'%';SFX.hit();
-   if(M.hp<=0&&!M.ko){M.ko=true;S.coins+=3;M.earned+=3;updTop();setTimeout(()=>{foe&&foe.classList.add('ko');$('#arena').classList.add('won');toast(tr('foe_ko',L2(M.foe.n)));confetti(60);SFX.win()},350)}},motionOff()?0:330)}
+   if(M.hp<=0&&!M.ko){M.ko=true;S.coins+=3;M.earned+=3;updTop();{const pp=PETS.find(x=>x.from===M.fg);if(pp)M.newPet=gainPet(pp.id)}setTimeout(()=>{foe&&foe.classList.add('ko');$('#arena').classList.add('won');toast(tr('foe_ko',L2(M.foe.n)));confetti(60);SFX.win()},350)}},motionOff()?0:330)}
  else{meMood('sad');pulseCls(foe,'atk',500);fx('bolt l','',520);M.me=Math.max(10,M.me-12);
   setTimeout(()=>{pulseCls(me,'hit',520);$('#hp-me').style.width=M.me+'%'},motionOff()?0:330)}}
+
+/* ===== Mascotas coleccionables ===== */
+const PE=(c)=>`<g class="pe"><circle cx="41" cy="50" r="6" fill="#fff" stroke="#1d2b53" stroke-width="2"/><circle cx="59" cy="50" r="6" fill="#fff" stroke="#1d2b53" stroke-width="2"/><circle cx="42" cy="51.5" r="3" fill="#1d2b53"/><circle cx="58" cy="51.5" r="3" fill="#1d2b53"/></g><path d="M45 60q5 4 10 0" stroke="#1d2b53" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="34" cy="58" r="3" fill="${c}" opacity=".7"/><circle cx="66" cy="58" r="3" fill="${c}" opacity=".7"/>`;
+const PETS=[
+ {id:'chispa',from:'num',n:{es:'Chispa',en:'Sparky'},c:'#ffd23f',svg:`<path d="M50 12l11 22 24 3-17 17 4 24-22-12-22 12 4-24-17-17 24-3z" fill="#ffd23f" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round"/>${PE('#ff8fa3')}`},
+ {id:'bit',from:'alg',n:{es:'Bit',en:'Bit'},c:'#4c7dff',svg:`<path d="M24 30l6-14 10 12M76 30l-6-14-10 12" fill="#4c7dff" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round"/><rect x="20" y="26" width="60" height="50" rx="22" fill="#4c7dff" stroke="#1d2b53" stroke-width="3"/><rect x="30" y="38" width="40" height="28" rx="12" fill="#cfe0ff"/>${PE('#ff8fa3')}<path d="M80 62q12-4 10-16" stroke="#1d2b53" stroke-width="4" fill="none" stroke-linecap="round"/>`},
+ {id:'lumi',from:'med',n:{es:'Lumi',en:'Lumi'},c:'#ff5d9e',svg:`<path d="M32 66q-4 14 2 22M44 68q-2 14 2 22M56 68q2 14-2 22M68 66q4 14-2 22" stroke="#ff9fc6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M18 62c0-24 14-40 32-40s32 16 32 40c-8 6-56 6-64 0z" fill="#ff5d9e" stroke="#1d2b53" stroke-width="3"/><ellipse cx="40" cy="34" rx="8" ry="5" fill="#fff" opacity=".45"/>${PE('#fff')}`},
+ {id:'pixel',from:'esp',n:{es:'Píxel',en:'Pixel'},c:'#8a6cff',svg:`<path d="M22 40l4-24 16 12M78 40l-4-24-16 12" fill="#8a6cff" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="54" rx="32" ry="28" fill="#8a6cff" stroke="#1d2b53" stroke-width="3"/><circle cx="30" cy="34" r="2" fill="#fff"/><circle cx="70" cy="70" r="2" fill="#fff"/><circle cx="64" cy="30" r="1.6" fill="#fff"/>${PE('#ff8fa3')}<path d="M40 63l-14 2M60 63l14 2" stroke="#1d2b53" stroke-width="1.6"/>`},
+ {id:'rocky',from:'est',n:{es:'Rocky',en:'Rocky'},c:'#a68a6d',svg:`<path d="M18 56l8-22 20-12 24 6 12 20-6 22-22 10-26-6z" fill="#b8987a" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="40" r="4" fill="#8d7257"/><circle cx="70" cy="70" r="5" fill="#8d7257"/><circle cx="66" cy="34" r="3" fill="#8d7257"/>${PE('#ff8fa3')}`},
+ {id:'glim',from:'mix',n:{es:'Glim',en:'Glim'},c:'#1fb5c9',svg:`<path d="M26 26l10 10M74 26l-10 10" stroke="#1d2b53" stroke-width="4" stroke-linecap="round"/><path d="M50 18c22 0 32 18 32 38s-14 30-32 30-32-10-32-30 10-38 32-38z" fill="#1fb5c9" stroke="#1d2b53" stroke-width="3"/><path d="M36 70q14 10 28 0" fill="#9cf0f8"/><circle cx="41" cy="50" r="10" fill="#9cf0f8"/><circle cx="59" cy="50" r="10" fill="#9cf0f8"/>${PE('#ffd23f')}<path d="M47 58l3 4 3-4z" fill="#ff9f1c"/>`},
+ {id:'chip',from:'code12',n:{es:'Chip',en:'Chip'},c:'#2fcf8b',svg:`<path d="M38 22l-6-10M62 22l6-10" stroke="#1d2b53" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="12" r="4" fill="#ffd23f" stroke="#1d2b53" stroke-width="2"/><circle cx="68" cy="12" r="4" fill="#ffd23f" stroke="#1d2b53" stroke-width="2"/><path d="M22 60l-10 6M22 72l-10 4M78 60l10 6M78 72l10 4" stroke="#1d2b53" stroke-width="3" stroke-linecap="round"/><ellipse cx="50" cy="56" rx="30" ry="32" fill="#2fcf8b" stroke="#1d2b53" stroke-width="3"/><path d="M50 26v60" stroke="#1d2b53" stroke-width="2" opacity=".35"/>${PE('#ff8fa3')}`},
+ {id:'nebu',from:'code24',n:{es:'Nebu',en:'Nebu'},c:'#7b61ff',svg:`<path d="M20 50l-10-12 16 2M80 50l10-12-16 2" fill="#c7b8ff" stroke="#1d2b53" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 22l4 10M66 22l-4 10" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/><path d="M50 26c20 0 32 14 32 32 0 16-12 26-32 26S18 74 18 58c0-18 12-32 32-32z" fill="#7b61ff" stroke="#1d2b53" stroke-width="3"/><ellipse cx="50" cy="72" rx="16" ry="9" fill="#b3a6ff"/>${PE('#ff8fa3')}<circle cx="27" cy="40" r="2" fill="#fff"/><circle cx="74" cy="44" r="1.6" fill="#fff"/>`}];
+const PET_STAGE=xp=>xp>=60?3:xp>=20?2:1;
+function petSVG(p,xp=0,big){const st=PET_STAGE(xp),sc=[0,.9,1,1.06][st];
+ return `<svg class="pet st${st}" viewBox="-6 -10 112 112" aria-hidden="true">${st===3?'<circle cx="50" cy="52" r="48" fill="#ffd23f" opacity=".22"/><path d="M8 18l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1zM90 10l2 4 4 .5-3 3 .8 4-3.8-2-3.6 2 .8-4-3-3 4-.5z" fill="#ffd23f"/>':''}<ellipse cx="50" cy="98" rx="24" ry="4" fill="#000" opacity=".18"/><g transform="translate(50 92) scale(${sc}) translate(-50 -92)">${p.svg}</g>${st>=2?`<path d="M38 ${st===3?6:12}l4 8 8-10 8 10 4-8 2 14H36z" fill="#ffd23f" stroke="#1d2b53" stroke-width="2" stroke-linejoin="round" transform="translate(0 ${st===3?0:6}) scale(1)"/>`:''}</svg>`}
+const petById=id=>PETS.find(p=>p.id===id);
+const actPet=()=>{const a=S.pets&&S.pets.act;return a&&S.pets.own[a]!=null?petById(a):null};
+function gainPet(id){if(!S.pets)S.pets={own:{},act:null};if(S.pets.own[id]!=null)return null;S.pets.own[id]=0;if(!S.pets.act)S.pets.act=id;save();return petById(id)}
+function petXP(n){const p=actPet();if(!p)return;const before=PET_STAGE(S.pets.own[p.id]);S.pets.own[p.id]+=n;const after=PET_STAGE(S.pets.own[p.id]);
+ if(after>before){setTimeout(()=>{toast(tr('pet_evo',L2(p.n),tr('pet_st'+after)));SFX.win();confetti(50)},900)}save()}
+const petBanner=p=>`<div class="petnew">${petSVG(p,0)}<div><b>${tr('pet_new')}</b><span>${tr('pet_join',L2(p.n))}</span></div></div>`;
+function renderPets(){const own=(S.pets&&S.pets.own)||{},a=actPet();
+ $('#pets-show').innerHTML=a?`<div class="petshow">${petSVG(a,own[a.id])}</div><div><h3>${esc(L2(a.n))}</h3><p>${tr('pet_st'+PET_STAGE(own[a.id]))} · ${tr('pet_xp',own[a.id])}</p>${petBar(own[a.id])}<p class="ptip">${tr('pet_how')}</p></div>`:`<div class="petshow empty">${bot(S.color,S.acc,'wow')}</div><div><h3>${tr('pet_none_t')}</h3><p>${tr('pet_none')}</p></div>`;
+ $('#pets-grid').innerHTML=PETS.map(p=>{const has=own[p.id]!=null,xp=own[p.id]||0;
+  return `<div class="petcard${has?'':' lock'}${a&&a.id===p.id?' on':''}" style="--pc:${p.c}"><div class="pa">${petSVG(p,xp)}</div><h3>${has?esc(L2(p.n)):'?'}</h3>${has?`<small>${tr('pet_st'+PET_STAGE(xp))}</small>${petBar(xp)}${a&&a.id===p.id?`<span class="pcur">${tr('pet_cur')}</span>`:`<button class="btn sun" data-pet="${p.id}">${tr('pet_pick')}</button>`}`:`<small>${tr(p.from.startsWith('code')?'pet_hint_code':'pet_hint',p.from.startsWith('code')?p.from.slice(4):L2(FOES[p.from].n))}</small>`}</div>`}).join('')}
+const petBar=xp=>{const st=PET_STAGE(xp),lo=[0,0,20,60][st],hi=[0,20,60,60][st],pct=st===3?100:Math.round((xp-lo)/(hi-lo)*100);return `<div class="pbar" role="img" aria-label="${pct}%"><i style="width:${pct}%"></i></div>`};
+$('#pets-grid').onclick=e=>{const b=e.target.closest('[data-pet]');if(!b)return;S.pets.act=b.dataset.pet;save();SFX.ok();renderPets();updTop()};
+
+/* ===== Pulido: monedas que vuelan, viaje en cohete y música ===== */
+const COINSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ff9f1c" stroke="#1d2b53" stroke-width="1.4"/><circle cx="12" cy="12" r="6.5" fill="#ffd23f"/></svg>';
+function flyCoins(from,n){if(motionOff()||!from||!n)return;const t=$('#t-coins');if(!t||!t.offsetParent)return;const a=from.getBoundingClientRect(),b=t.getBoundingClientRect(),p=t.closest('.pill');
+ for(let i=0;i<Math.min(n,6);i++){const c=document.createElement('span');c.className='flycoin';c.innerHTML=COINSVG;const x=a.left+a.width/2-14+rnd(-24,24),y=a.top+a.height/2-14+rnd(-12,12);c.style.left=x+'px';c.style.top=y+'px';document.body.appendChild(c);
+  setTimeout(()=>{c.style.transform=`translate(${b.left-x-4}px,${b.top-y-6}px) scale(.75)`;c.style.opacity='.5'},40+i*90);
+  setTimeout(()=>{c.remove();if(p){p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}},780+i*90)}}
+const ROCKET='<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 92q-12 12-18 22 10-6 22-18z" fill="#ff9f1c"/><path d="M26 88q-6 8-10 16 8-4 16-10z" fill="#ffd23f"/><path d="M30 64l-14 4 10 14zM56 90l-4 14-14-10z" fill="#ff5d73" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round"/><path d="M34 86c-8-24 10-58 62-74-16 52-50 70-74 62z" fill="#fff" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round" transform="translate(4 2)"/><circle cx="66" cy="52" r="10" fill="#7ef9ff" stroke="#1d2b53" stroke-width="3"/><path d="M84 18c6 2 10 6 12 12" stroke="#ff5d73" stroke-width="6" stroke-linecap="round"/></svg>';
+function travel(){if(motionOff())return;const d=document.createElement('div');d.className='travel';d.setAttribute('aria-hidden','true');d.innerHTML=ROCKET;document.body.appendChild(d);setTimeout(()=>d.remove(),900);tone(196,.5,'sine',0,.04);tone(392,.45,'triangle',.12,.025)}
+const MUS={t:null,th:null,i:0,k:3};
+const THEMES={hub:{bpm:96,root:261.63,sc:[0,2,4,7,9,12,14,16],ch:[0,9,5,7]},math:{bpm:108,root:293.66,sc:[0,2,4,7,9,12,14,16],ch:[0,5,9,7]},code:{bpm:90,root:220,sc:[0,3,5,7,10,12,15,17],ch:[0,8,3,10]}};
+const themeFor=n=>['math','mathmenu'].includes(n)?'math':['code','codemenu','ai','workshop'].includes(n)?'code':n==='welcome'?null:'hub';
+const semi=x=>Math.pow(2,x/12);
+function music(n){const th=S.music&&S.sound&&!document.hidden?themeFor(n):null;if(th===MUS.th)return;clearInterval(MUS.t);MUS.t=null;MUS.th=th;if(!th)return;
+ const T=THEMES[th],e=60/T.bpm/2;MUS.i=0;
+ MUS.t=setInterval(()=>{if(!S.music||!S.sound){music(cur);return}const i=MUS.i++,bar=Math.floor(i/8)%4,ch=T.ch[bar];
+  if(i%4===0)tone(T.root/2*semi(ch),e*3.6,'sine',0,.045);
+  if(i%8===4)tone(T.root*semi(ch+7)/2,e*2,'sine',0,.025);
+  if(Math.random()<.62){MUS.k=Math.max(0,Math.min(T.sc.length-1,MUS.k+rnd(-2,2)));tone(T.root*semi(T.sc[MUS.k]+(i%8===0?0:0)),e*1.6,'triangle',0,.022)}
+ },e*1000)}
+document.addEventListener('visibilitychange',()=>music(cur));
 
 let M={};
 function startMath(op){{const k=MATH_ORDER().findIndex(o=>o.id===op);if(k>=0)QX.math=k}M={op,i:0,ok:0,streak:0,up:0,down:0,res:[],earned:0,total:10};
@@ -1155,7 +1243,7 @@ function answer(b){
  $$('#m-opts .opt').forEach(x=>{if(x!==b&&x.dataset.v!==String(q.ans))x.classList.add('dim')});
  if(ok){
   M.ok++;M.streak++;M.down=0;S.stats.bestStreak=Math.max(S.stats.bestStreak,M.streak);b.classList.add('ok');SFX.ok();
-  const fast=Date.now()-M.t0<6000&&!S.calm,c=1+(fast?1:0)+(M.streak%5===0?3:0);M.earned+=c;S.coins+=c;arenaHit(true,fast||M.streak%3===0);
+  const fast=Date.now()-M.t0<6000&&!S.calm,c=1+(fast?1:0)+(M.streak%5===0?3:0);M.earned+=c;S.coins+=c;arenaHit(true,fast||M.streak%3===0);flyCoins(b,c);
   const P=tr('praise'),pr=P[rnd(0,P.length-1)];$('#m-fb').className='fb good';$('#m-fb').innerHTML=`${pr} +${c} ${c>1?tr('coinN'):tr('coin1')}${fast?' · '+tr('fast'):''}${M.streak%5===0?' · '+tr('streakN',M.streak):''}`;say(pr);
   if(M.op!=='repaso'&&++M.up>=3){M.up=0;const l=S.mathLvl[q.op]||1;if(l<5){S.mathLvl[q.op]=l+1;toast(tr('lvlup',l+1,opName(q.op)))}}
   M.res[M.i]=true;M.i++;save();updTop();setTimeout(nextQ,1300);
@@ -1173,7 +1261,7 @@ function endMath(){
  if(rv)S.flags.review=true;
  save();updTop();if(s>=2||rv&&pct>=.7){SFX.win();confetti()}
  const title=rv?tr('rev_done'):tr('r'+s);
- modal(`${bot(S.color,S.acc,s>=2||M.ko?'happy':s===0&&!rv?'sad':'')}<h2>${title}</h2>${M.foe?`<p class="foe-res">${M.ko?tr('foe_won',L2(M.foe.n)):tr('foe_run',L2(M.foe.n))}</p>`:''}${rv?'':`<div class="bigstars">${[0,1,2].map(i=>STAR(i<s?'#ffd23f':'#c9d2ea')).join('')}</div>`}<p>${tr('r_ok',M.ok,M.total)} · ${tr('r_coins',M.earned)}${bonus?tr('r_bonus'):''}${s>prev&&prev?'<br>'+tr('r_rec'):''}</p><div class="mrow"><button class="btn" id="r-menu">${tr('r_menu')}</button>${rv?'':`<button class="btn sun" id="r-again">${tr('r_again')}</button>`}</div>`);
+ modal(`${bot(S.color,S.acc,s>=2||M.ko?'happy':s===0&&!rv?'sad':'')}<h2>${title}</h2>${M.newPet?petBanner(M.newPet):''}${M.foe?`<p class="foe-res">${M.ko?tr('foe_won',L2(M.foe.n)):tr('foe_run',L2(M.foe.n))}</p>`:''}${rv?'':`<div class="bigstars">${[0,1,2].map(i=>STAR(i<s?'#ffd23f':'#c9d2ea')).join('')}</div>`}<p>${tr('r_ok',M.ok,M.total)} · ${tr('r_coins',M.earned)}${bonus?tr('r_bonus'):''}${s>prev&&prev?'<br>'+tr('r_rec'):''}</p><div class="mrow"><button class="btn" id="r-menu">${tr('r_menu')}</button>${rv?'':`<button class="btn sun" id="r-again">${tr('r_again')}</button>`}</div>`);
  say(title);
  $('#mcard .bot').style.width='110px';
  $('#r-menu').onclick=()=>{closeModal();go('mathmenu')};if(!rv)$('#r-again').onclick=()=>{closeModal();startMath(M.op)};
@@ -1359,12 +1447,13 @@ function winLevel(){
   modal(`${bot()}<h2>${tr('ws_win')}</h2><p>${tr('ws_win_p')}</p><div class="mrow"><button class="btn" id="w-retry">${tr('w_retry')}</button><button class="btn sun" id="w-ws">${tr('ws_back')}</button></div>`);
   $('#mcard .bot').style.width='110px';$('#w-retry').onclick=()=>{closeModal();resetBoard()};$('#w-ws').onclick=()=>{closeModal();go('workshop')};return}
  const s=n<=l.opt?3:n<=l.opt+3?2:1,prev=S.code[C.li]||0;
- let coins=prev?0:10+(l.boss?15:0);if(s>prev){coins+=5*(s-prev);S.code[C.li]=s}S.coins+=coins;save();updTop();
+ let coins=prev?0:10+(l.boss?15:0);if(s>prev){coins+=5*(s-prev);S.code[C.li]=s}S.coins+=coins;petXP(3);const np=!prev&&C.li===11?gainPet('chip'):!prev&&C.li===23?gainPet('nebu'):null;save();updTop();
  const last=C.li>=LV.length-1;
- modal(`${bot()}<h2>${l.boss&&!prev?tr('boss_win'):s===3?tr('w_perfect'):tr('w_pass')}</h2><div class="bigstars">${[0,1,2].map(i=>STAR(i<s?'#ffd23f':'#c9d2ea')).join('')}</div><p>${tr('w_used',n)}${s<3?tr('w_try',l.opt):tr('w_best')}${coins?'<br>'+tr('r_coins',coins):''}${last?'<br><b>'+tr('w_all')+'</b>':''}</p><div class="mrow"><button class="btn" id="w-retry">${tr('w_retry')}</button><button class="btn" id="w-menu">${tr('w_menu')}</button>${last?'':`<button class="btn sun" id="w-next">${tr('w_next')}</button>`}</div>`);
+ modal(`${bot(S.color,S.acc,'happy')}<h2>${l.boss&&!prev?tr('boss_win'):s===3?tr('w_perfect'):tr('w_pass')}</h2>${np?petBanner(np):''}<div class="bigstars">${[0,1,2].map(i=>STAR(i<s?'#ffd23f':'#c9d2ea')).join('')}</div><p>${tr('w_used',n)}${s<3?tr('w_try',l.opt):tr('w_best')}${coins?'<br>'+tr('r_coins',coins):''}${last?'<br><b>'+tr('w_all')+'</b>':''}</p><div class="mrow"><button class="btn" id="w-retry">${tr('w_retry')}</button><button class="btn" id="w-menu">${tr('w_menu')}</button>${last?'':`<button class="btn sun" id="w-next">${tr('w_next')}</button>`}</div>`);
  $('#mcard .bot').style.width='110px';
  $('#w-retry').onclick=()=>{closeModal();resetBoard();msg(L2(l.tip))};$('#w-menu').onclick=()=>{closeModal();go('codemenu')};
  if(!last)$('#w-next').onclick=()=>{closeModal();startLevel(C.li+1)};
+ if(coins)setTimeout(()=>flyCoins($('#mcard .bigstars'),Math.min(6,Math.ceil(coins/5))),350);
  checkParts();checkAch();
 }
 
@@ -1479,10 +1568,10 @@ function hush(){try{if(VO.ok)speechSynthesis.cancel()}catch(e){}}
 
 /* ---------- ajustes y accesibilidad ---------- */
 function applyCfg(){const r=document.documentElement.classList;r.toggle('legible',!!S.font);r.toggle('contrast',!!S.contrast);r.toggle('still',!!S.still)}
-const CFG=[['voice','cfg_voice'],['sound','cfg_sound'],['font','cfg_font'],['contrast','cfg_contrast'],['still','cfg_still'],['calm','cfg_calm']];
+const CFG=[['voice','cfg_voice'],['sound','cfg_sound'],['music','cfg_music'],['font','cfg_font'],['contrast','cfg_contrast'],['still','cfg_still'],['calm','cfg_calm']];
 $('#cfg').onclick=()=>{SFX.click();const draw=()=>`<h2>${tr('cfg_t')}</h2><div class="cfgl">${CFG.map(([k,l])=>`<label class="sw"><input type="checkbox" data-k="${k}" ${S[k]?'checked':''} ${k==='voice'&&!VO.ok?'disabled':''}><span class="tgl"></span><span>${tr(l)}${k==='voice'&&!VO.ok?`<small>${tr('cfg_voice_no')}</small>`:''}</span></label>`).join('')}</div>${classBox()}<div class="mrow"><button class="btn sun" id="cfg-x">${tr('close')}</button></div>`;
  const redraw=()=>{modal(draw());bind()};const bind=()=>{bindClassBox(redraw);$('#cfg-x').onclick=closeModal;$('#mcard .cfgl').onchange=onCfg};
- modal(draw());const onCfg=e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;if(k==='voice'&&!S.voice)hush();if(k==='voice'&&S.voice)say(tr('cfg_voice'),true);save();applyCfg();updTop()};bind()};
+ modal(draw());const onCfg=e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;if(k==='voice'&&!S.voice)hush();if(k==='voice'&&S.voice)say(tr('cfg_voice'),true);save();applyCfg();updTop();music(cur)};bind()};
 
 /* ---------- historia y nave ---------- */
 const rangeDone=(a,b)=>{for(let i=a;i<b;i++)if(!(S.code[i]>0))return false;return true};
