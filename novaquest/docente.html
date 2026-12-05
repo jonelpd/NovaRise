@@ -33,7 +33,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .card{background:var(--card);border-radius:22px;box-shadow:0 6px 0 var(--sky2),0 14px 30px #0002}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:10px 16px;min-height:46px;background:var(--card2);color:var(--ink);box-shadow:0 3px 0 var(--line);cursor:pointer;font:600 16px var(--fd)}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
-.btn.sun{background:var(--sun);color:#3a2a00;box-shadow:0 4px 0 #d6a400}.btn.coral{background:var(--coral);color:#fff;box-shadow:0 4px 0 #c43a50}.btn.small{min-height:38px;padding:6px 12px;font-size:14px}
+.btn.sun{background:var(--sun);color:#3a2a00;box-shadow:0 4px 0 #d6a400}.btn.coral{background:#c9495a;color:#fff;box-shadow:0 4px 0 #8f2d3c}.btn.small{min-height:38px;padding:6px 12px;font-size:14px}
 .btn[disabled]{opacity:.5;pointer-events:none}
 label{display:block;font:600 15px var(--fd);margin:12px 0 6px}
 input[type=text],input[type=email],input[type=password],select,textarea{width:100%;border:3px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;font-size:16px;min-height:48px}
@@ -48,7 +48,8 @@ textarea{min-height:160px;resize:vertical}
 .tabs{display:flex;gap:6px;background:var(--card2);padding:5px;border-radius:14px;margin-bottom:6px}
 .tabs button{flex:1;border:0;background:none;border-radius:10px;padding:10px;min-height:44px;cursor:pointer;font:600 16px var(--fd);color:var(--mute)}
 .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 0 var(--line)}
-.linkb{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;padding:8px 0;font:700 14px var(--fb)}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.linkb{background:none;border:0;color:#2f5bd3;text-decoration:underline;cursor:pointer;padding:8px 0;font:700 14px var(--fb)}
 /* app */
 #app{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}
 .side{padding:18px}.side h2{font-size:22px;margin-bottom:10px}
@@ -112,7 +113,7 @@ td .code{font:700 16px var(--fd);letter-spacing:.08em;background:var(--card2);bo
       <button class="pillb" id="logout" hidden data-t="logout"></button>
     </div>
   </header>
-
+  <main>
   <section id="auth" hidden>
     <div class="pitch">
       <h1 data-t="pitch_h"></h1>
@@ -120,7 +121,7 @@ td .code{font:700 16px var(--fd);letter-spacing:.08em;background:var(--card2);bo
       <ul><li data-t="pitch_1"></li><li data-t="pitch_2"></li><li data-t="pitch_3"></li><li data-t="pitch_4"></li></ul>
     </div>
     <div class="card authcard">
-      <div class="tabs" role="tablist"><button id="t-login" class="on" data-t="login"></button><button id="t-signup" data-t="signup"></button></div>
+      <div class="tabs"><button type="button" id="t-login" class="on" aria-pressed="true" data-t="login"></button><button type="button" id="t-signup" aria-pressed="false" data-t="signup"></button></div>
       <form id="f-login">
         <label for="l-email" data-t="email"></label><input type="email" id="l-email" autocomplete="email" required>
         <label for="l-pass" data-t="password"></label><input type="password" id="l-pass" autocomplete="current-password" required minlength="8">
@@ -138,6 +139,7 @@ td .code{font:700 16px var(--fd);letter-spacing:.08em;background:var(--card2);bo
   </section>
 
   <section id="app" hidden>
+    <h1 class="sr" data-t="panel"></h1>
     <aside class="card side">
       <h2 data-t="classes"></h2>
       <div class="clist" id="clist"></div>
@@ -147,8 +149,9 @@ td .code{font:700 16px var(--fd);letter-spacing:.08em;background:var(--card2);bo
         <div class="mrow"><button class="btn sun" type="submit" data-t="create_class"></button></div>
       </form>
     </aside>
-    <main class="card main" id="main"></main>
+    <div class="card main" id="main" role="region" aria-live="polite"></div>
   </section>
+  </main>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="mcard"></div></div>
 <div id="print"></div>
@@ -179,7 +182,7 @@ es:{panel:'Panel docente',open_game:'Abrir el juego',logout:'Salir',pitch_h:'Tu 
  copied:'Copiado',profile_h:'Completa tu perfil',profile_p:'Solo una vez. Tu nombre aparece en este panel; el centro es opcional.',school:'Centro educativo (opcional)',
  card_h:'Tu acceso a Planeta Nova',card_cls:'Código de clase',card_st:'Tu código',card_how:'Abre el juego, pulsa «Tengo un código de clase» y escribe los dos códigos.',
  detail_h:a=>`Progreso de ${a}`,review:'Preguntas falladas en cola de repaso',time:'Tiempo de juego',ach:'Logros',lang_btn:'EN',
- codes_btn:'Códigos',codes_h:a=>`Códigos de ${a}`,codes_st:a=>`Código de ${a}`,codes_s1:'Abre el juego:',codes_s2:'Pulsa «Tengo un código de clase».',codes_s3:'Escribe primero el código de clase (1) y después el del alumno (2).',codes_close:'Cerrar',codes_copy:'Copiar',codes_shr:'Compartir',codes_copied:'Códigos copiados',codes_share:(a,c,s,u)=>`Planeta Nova · acceso de ${a}\n1. Abre el juego: ${u}\n2. Pulsa «Tengo un código de clase»\nCódigo de clase: ${c}\nCódigo de ${a}: ${s}`,note_codes:'Pulsa «🔑 Códigos» junto a cada alumno para ver sus dos códigos, o imprime las tarjetas. Si un código se pierde, borra al alumno y vuelve a añadirlo: tendrá un código nuevo.',err:'Algo ha fallado. Inténtalo de nuevo.',areas:'Áreas'},
+ codes_btn:'Códigos',codes_h:a=>`Códigos de ${a}`,codes_st:a=>`Código de ${a}`,codes_s1:'Abre el juego:',codes_s2:'Pulsa «Tengo un código de clase».',codes_s3:'Escribe primero el código de clase (1) y después el del alumno (2).',codes_close:'Cerrar',codes_copy:'Copiar',codes_shr:'Compartir',codes_copied:'Códigos copiados',codes_share:(a,c,s,u)=>`Planeta Nova · acceso de ${a}\n1. Abre el juego: ${u}\n2. Pulsa «Tengo un código de clase»\nCódigo de clase: ${c}\nCódigo de ${a}: ${s}`,actions:'Acciones',note_codes:'Pulsa «🔑 Códigos» junto a cada alumno para ver sus dos códigos, o imprime las tarjetas. Si un código se pierde, borra al alumno y vuelve a añadirlo: tendrá un código nuevo.',err:'Algo ha fallado. Inténtalo de nuevo.',areas:'Áreas'},
 en:{panel:'Teacher dashboard',open_game:'Open the game',logout:'Log out',pitch_h:'Your class on Planeta Nova',pitch_p:'Create a class, give each student a code and follow their progress in math and coding, area by area.',pitch_1:'No emails or passwords for students: just an alias and a code.',pitch_2:'Reports by math area (Spain’s LOMLOE), Common Core and computational thinking.',pitch_3:'Export to CSV and print access cards for the classroom.',pitch_4:'Free, no ads, and inactive data is deleted automatically.',
  login:'Log in',signup:'Create account',email:'Email',password:'Password',password_new:'Password (at least 8 characters)',forgot:'I forgot my password',enter:'Log in',your_name:'Your name',create:'Create account',
  terms:'I have read the <a href="privacidad.html" target="_blank" rel="noopener">privacy information</a> and confirm I use Planeta Nova as a teacher or educator.',
@@ -197,7 +200,7 @@ en:{panel:'Teacher dashboard',open_game:'Open the game',logout:'Log out',pitch_h
  copied:'Copied',profile_h:'Complete your profile',profile_p:'Just once. Your name appears in this dashboard; the school is optional.',school:'School (optional)',
  card_h:'Your Planeta Nova access',card_cls:'Class code',card_st:'Your code',card_how:'Open the game, tap “I have a class code” and type both codes.',
  detail_h:a=>`${a}’s progress`,review:'Missed questions in the review queue',time:'Play time',ach:'Achievements',lang_btn:'ES',
- codes_btn:'Codes',codes_h:a=>`${a}’s codes`,codes_st:a=>`${a}’s code`,codes_s1:'Open the game:',codes_s2:'Tap “I have a class code”.',codes_s3:'Type the class code (1) first, then the student code (2).',codes_close:'Close',codes_copy:'Copy',codes_shr:'Share',codes_copied:'Codes copied',codes_share:(a,c,s,u)=>`Planeta Nova · ${a}’s access\n1. Open the game: ${u}\n2. Tap “I have a class code”\nClass code: ${c}\n${a}’s code: ${s}`,note_codes:'Tap “🔑 Codes” next to each student to see both codes, or print the cards. If a code is lost, delete the student and add them again: they will get a new code.',err:'Something went wrong. Please try again.',areas:'Areas'}};
+ codes_btn:'Codes',codes_h:a=>`${a}’s codes`,codes_st:a=>`${a}’s code`,codes_s1:'Open the game:',codes_s2:'Tap “I have a class code”.',codes_s3:'Type the class code (1) first, then the student code (2).',codes_close:'Close',codes_copy:'Copy',codes_shr:'Share',codes_copied:'Codes copied',codes_share:(a,c,s,u)=>`Planeta Nova · ${a}’s access\n1. Open the game: ${u}\n2. Tap “I have a class code”\nClass code: ${c}\n${a}’s code: ${s}`,actions:'Actions',note_codes:'Tap “🔑 Codes” next to each student to see both codes, or print the cards. If a code is lost, delete the student and add them again: they will get a new code.',err:'Something went wrong. Please try again.',areas:'Areas'}};
 const t=(k,...a)=>{const v=T[lang][k]??T.es[k];return typeof v==='function'?v(...a):v};
 const AGES={es:{'6-7':'6–7 años','8-9':'8–9 años','10-12':'10–12 años'},en:{'6-7':'Ages 6–7','8-9':'Ages 8–9','10-12':'Ages 10–12'}};
 const STD=[
@@ -213,16 +216,16 @@ let user=null,classes=[],cur=null,students=[],view='students';
 function applyT(){document.documentElement.lang=lang;$$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#lang').textContent=t('lang_btn');$('#s-terms-l').innerHTML=t('terms');document.title='Planeta Nova · '+t('panel')}
 $('#lang').onclick=()=>{lang=lang==='es'?'en':'es';try{localStorage.setItem('nq-panel-lang',lang)}catch(e){}applyT();if(user){renderClasses();renderMain()}};
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
-function modal(h){$('#mcard').innerHTML=h;$('#modal').classList.add('on');const f=$('#mcard').querySelector('input,textarea,button');if(f)setTimeout(()=>f.focus(),40)}
-const closeModal=()=>$('#modal').classList.remove('on');
+let mPrev=null;function modal(h){const m=$('#modal');if(!m.classList.contains('on'))mPrev=document.activeElement;$('#mcard').innerHTML=h;const hd=$('#mcard').querySelector('h2,h3');if(hd){hd.id='m-title';m.setAttribute('aria-labelledby','m-title')}else m.removeAttribute('aria-labelledby');m.classList.add('on');const f=$('#mcard').querySelector('input,textarea,button');if(f)setTimeout(()=>f.focus(),40)}
+const closeModal=()=>{$('#modal').classList.remove('on');if(mPrev&&document.contains(mPrev))try{mPrev.focus()}catch(e){}mPrev=null};
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 const say=(m,k='')=>{const el=$('#auth-msg');el.className='msg '+k;el.textContent=m};
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast(t('copied'))}catch(e){prompt('',txt)}}
 
 /* ---------- acceso ---------- */
-$('#t-login').onclick=()=>{$('#t-login').classList.add('on');$('#t-signup').classList.remove('on');$('#f-login').hidden=false;$('#f-signup').hidden=true;say('')};
-$('#t-signup').onclick=()=>{$('#t-signup').classList.add('on');$('#t-login').classList.remove('on');$('#f-login').hidden=true;$('#f-signup').hidden=false;say('')};
+$('#t-login').onclick=()=>{$('#t-login').classList.add('on');$('#t-signup').classList.remove('on');$('#t-login').setAttribute('aria-pressed','true');$('#t-signup').setAttribute('aria-pressed','false');$('#f-login').hidden=false;$('#f-signup').hidden=true;say('')};
+$('#t-signup').onclick=()=>{$('#t-signup').classList.add('on');$('#t-login').classList.remove('on');$('#t-signup').setAttribute('aria-pressed','true');$('#t-login').setAttribute('aria-pressed','false');$('#f-login').hidden=true;$('#f-signup').hidden=false;say('')};
 $('#f-login').onsubmit=async e=>{e.preventDefault();say(t('checking'));const{error}=await db.auth.signInWithPassword({email:$('#l-email').value.trim(),password:$('#l-pass').value});if(error)say(t('bad_login'),'err');else{say('');await enter()}};
 $('#f-signup').onsubmit=async e=>{e.preventDefault();if(!$('#s-terms').checked)return;say(t('checking'));const{error}=await db.auth.signUp({email:$('#s-email').value.trim(),password:$('#s-pass').value,options:{emailRedirectTo:location.href.split('#')[0],data:{display_name:$('#s-name').value.trim(),nq_terms:new Date().toISOString()}}});if(error)say(error.message||t('err'),'err');else{say(t('signed'),'ok');$('#t-login').click();say(t('signed'),'ok')}};
 $('#forgot').onclick=async()=>{const em=$('#l-email').value.trim();if(!em){say(t('need_email'),'err');return}await db.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});say(t('reset_sent'),'ok')};
@@ -267,7 +270,7 @@ function renderMain(){const m=$('#main');if(!cur){m.innerHTML=`<div class="empty
  $('#a-del').onclick=()=>confirmBox(t('confirm_del_c',cur.name),async()=>{await db.from('nq_classes').delete().eq('id',cur.id);cur=null;await loadClasses()});
  const tb=$('#vbody');tb.onclick=e=>{const k=e.target.closest('[data-codes]');if(k){showCodes(students.find(s=>s.id===k.dataset.codes));return}const v=e.target.closest('[data-view]'),d=e.target.closest('[data-del]');if(v)detail(students.find(s=>s.id===v.dataset.view));if(d){const s=students.find(x=>x.id===d.dataset.del);confirmBox(t('confirm_del_s',s.alias),async()=>{await db.from('nq_students').delete().eq('id',s.id);await loadClasses(true)})}}}
 function stuView(){if(!students.length)return `<div class="empty"><p>${t('no_students')}</p></div>`;
- return `<p class="note">${t('note_codes')}</p><div class="scroll"><table><thead><tr><th>${t('th_alias')}</th><th>${t('th_code')}</th><th>${t('th_age')}</th><th>${t('th_last')}</th><th class="num">${t('th_stars')}</th><th>${t('th_acc')}</th><th class="num">${t('th_lv')}</th><th>${t('th_ai')}</th><th class="num">${t('th_ship')}</th><th></th></tr></thead><tbody>${students.map(s=>{const a=accOf(s.p),seen=s.last_seen_at&&new Date(s.last_seen_at)>Date.now()-7*864e5;return `<tr><td class="who"><span class="dot ${seen?'on':s.last_seen_at?'mid':''}"></span>${esc(s.alias)}<button class="btn small keyb" data-codes="${s.id}">🔑 ${t('codes_btn')}</button></td><td><span class="code">${esc(s.student_code)}</span></td><td>${AGES[lang][s.age_band]||''}</td><td>${ago(s.last_seen_at)}</td><td class="num">${starsOf(s.p)}</td><td><span class="meter"><i style="width:${a==null?0:Math.round(a*100)}%"></i></span>${pct(a)}</td><td class="num">${lvOf(s.p)}/${TOTAL_LV}</td><td>${s.p.flags?.ai?'✓':'—'}</td><td class="num">${(s.p.parts||[]).length}/6</td><td><button class="btn small" data-view="${s.id}">${t('view')}</button> <button class="btn small" data-del="${s.id}" aria-label="${t('del')} ${esc(s.alias)}">✕</button></td></tr>`}).join('')}</tbody></table></div>`}
+ return `<p class="note">${t('note_codes')}</p><div class="scroll"><table><thead><tr><th>${t('th_alias')}</th><th>${t('th_code')}</th><th>${t('th_age')}</th><th>${t('th_last')}</th><th class="num">${t('th_stars')}</th><th>${t('th_acc')}</th><th class="num">${t('th_lv')}</th><th>${t('th_ai')}</th><th class="num">${t('th_ship')}</th><th><span class="sr">${t('actions')}</span></th></tr></thead><tbody>${students.map(s=>{const a=accOf(s.p),seen=s.last_seen_at&&new Date(s.last_seen_at)>Date.now()-7*864e5;return `<tr><td class="who"><span class="dot ${seen?'on':s.last_seen_at?'mid':''}"></span>${esc(s.alias)}<button class="btn small keyb" data-codes="${s.id}">🔑 ${t('codes_btn')}</button></td><td><span class="code">${esc(s.student_code)}</span></td><td>${AGES[lang][s.age_band]||''}</td><td>${ago(s.last_seen_at)}</td><td class="num">${starsOf(s.p)}</td><td><span class="meter"><i style="width:${a==null?0:Math.round(a*100)}%"></i></span>${pct(a)}</td><td class="num">${lvOf(s.p)}/${TOTAL_LV}</td><td>${s.p.flags?.ai?'✓':'—'}</td><td class="num">${(s.p.parts||[]).length}/6</td><td><button class="btn small" data-view="${s.id}">${t('view')}</button> <button class="btn small" data-del="${s.id}" aria-label="${t('del')} ${esc(s.alias)}">✕</button></td></tr>`}).join('')}</tbody></table></div>`}
 function stdView(){const rows=areaStats(students),solvedAvg=students.length?students.reduce((a,s)=>a+lvOf(s.p),0)/students.length:0,ai=students.filter(s=>s.p.flags?.ai).length;
  return `<div class="scroll"><table class="wrapt"><thead><tr><th>${t('std_area')}</th><th>${t('std_cc')}</th><th class="num">${t('std_students')}</th><th>${t('std_acc')}</th></tr></thead><tbody>${rows.map(({r,ok,tot,n})=>`<tr><td>${r.a[lang]}</td><td>${r.cc}</td><td class="num">${n}/${students.length}</td><td><span class="meter"><i style="width:${tot?Math.round(ok/tot*100):0}%"></i></span>${tot?Math.round(ok/tot*100)+'% ('+ok+'/'+tot+')':'—'}</td></tr>`).join('')}<tr><td>${t('std_code')}</td><td>—</td><td class="num">${students.filter(s=>lvOf(s.p)>0).length}/${students.length}</td><td>${solvedAvg.toFixed(1)}/${TOTAL_LV} ${t('levels')}</td></tr><tr><td>${t('std_ai')}</td><td>—</td><td class="num">${ai}/${students.length}</td><td>${ai} ${t('done')}</td></tr></tbody></table></div>`}
 function detail(s){const p=s.p,rows=areaStats([s]);modal(`<h2>${t('detail_h',esc(s.alias))}</h2><div class="kpis" style="margin-top:12px"><div class="kpi"><b>${starsOf(p)}</b><span>${t('th_stars')}</span></div><div class="kpi"><b>${pct(accOf(p))}</b><span>${t('th_acc')}</span></div><div class="kpi"><b>${lvOf(p)}/${TOTAL_LV}</b><span>${t('th_lv')}</span></div><div class="kpi"><b>${Math.round((p.stats?.secs||0)/60)} min</b><span>${t('time')}</span></div></div>
