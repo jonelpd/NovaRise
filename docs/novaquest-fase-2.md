@@ -1,4 +1,4 @@
-# NovaQuest · Fase 2: clases, panel docente y progreso sincronizado
+# Planeta Nova · Fase 2: clases, panel docente y progreso sincronizado
 
 Fecha: 3 de diciembre de 2026 · Estado: listo para activar (falta ejecutar el SQL en Supabase)
 
@@ -48,7 +48,7 @@ El servidor descarta cualquier campo que no esté en la lista: las pruebas compr
 
 ## Puesta en marcha (unos 15 minutos)
 
-1. **Región del proyecto.** En Supabase, abre Project Settings › General y comprueba la región del proyecto `spaafpqczvqahhwjxxrz`. Para datos escolares de la UE, lo recomendable es una región europea. Si no lo es, valora crear un proyecto nuevo en la UE solo para NovaQuest y cambiar la URL y la clave publicable en `novaquest/index.html` y `novaquest/docente.html`.
+1. **Región del proyecto.** En Supabase, abre Project Settings › General y comprueba la región del proyecto `spaafpqczvqahhwjxxrz`. Para datos escolares de la UE, lo recomendable es una región europea. Si no lo es, valora crear un proyecto nuevo en la UE solo para Planeta Nova y cambiar la URL y la clave publicable en `novaquest/index.html` y `novaquest/docente.html`.
 2. **Base de datos.** Abre SQL Editor, pega el contenido de `supabase/novaquest-fase2.sql` y pulsa Run. Se puede volver a ejecutar sin perder datos.
 3. **Acceso de docentes.** En Authentication › URL Configuration, añade a Redirect URLs `https://jonelpd.github.io/NovaRise/novaquest/docente.html`. Deja activada la confirmación por correo, en Authentication › Providers › Email.
 4. **Borrado automático (opcional).** Activa la extensión `pg_cron` en Database › Extensions y ejecuta:

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NovaQuest · Panel docente</title>
-<meta name="description" content="Panel docente de NovaQuest: crea clases, da códigos a tu alumnado y sigue su progreso en matemáticas y programación por estándares.">
+<title>Planeta Nova · Panel docente</title>
+<meta name="description" content="Panel docente de Planeta Nova: crea clases, da códigos a tu alumnado y sigue su progreso en matemáticas y programación por estándares.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2b59c3">
 <link rel="icon" href="icon-192.png">
@@ -12,10 +12,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: herramienta de aula clara y tranquila, con el sello de NovaQuest
+/* VOICE: herramienta de aula clara y tranquila, con el sello de Planeta Nova
    IDEA: el cuaderno de la profe: lista de clase, códigos y un informe por áreas
    PICTURE: la tabla de alumnado con su progreso es la imagen principal
-   COLOUR and TYPE: azul NovaQuest de fondo, fichas blancas, amarillo para la acción principal; Fredoka + Nunito
+   COLOUR and TYPE: azul Planeta Nova de fondo, fichas blancas, amarillo para la acción principal; Fredoka + Nunito
    LAYOUT: barra superior, columna de clases a la izquierda y detalle a la derecha; se apila bajo 900px */
 :root{color-scheme:light;--sky:#2b59c3;--sky2:#1f47a6;--card:#fff;--card2:#eef3ff;--ink:#1d2b53;--mute:#56658f;--line:#d3dcf5;--sun:#ffd23f;--coral:#ff5d73;--mint:#2fcf8b;--blue:#4c7dff;--fd:'Fredoka','Trebuchet MS',system-ui,sans-serif;--fb:'Nunito','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -104,7 +104,7 @@ td .code{font:700 16px var(--fd);letter-spacing:.08em;background:var(--card2);bo
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="./"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="16" fill="#ffd23f"/><path d="M20 4l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="#fff" opacity=".9"/></svg><span>NovaQuest<small data-t="panel"></small></span></a>
+    <a class="brand" href="./"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="16" fill="#ffd23f"/><path d="M20 4l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="#fff" opacity=".9"/></svg><span>Planeta Nova<small data-t="panel"></small></span></a>
     <div class="sp">
       <a class="pillb" href="./" data-t="open_game"></a>
       <button class="pillb" id="lang"></button>
@@ -162,9 +162,9 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang=(()=>{try{return localStorage.getItem('nq-panel-lang')||((navigator.language||'es').startsWith('es')?'es':'en')}catch(e){return 'es'}})();
 const T={
-es:{panel:'Panel docente',open_game:'Abrir el juego',logout:'Salir',pitch_h:'Tu clase en NovaQuest',pitch_p:'Crea una clase, entrega un código a cada alumno y sigue su progreso en matemáticas y programación, área por área.',pitch_1:'Sin correos ni contraseñas para el alumnado: solo un alias y un código.',pitch_2:'Informe por sentidos matemáticos (LOMLOE), Common Core y pensamiento computacional.',pitch_3:'Exporta a CSV e imprime tarjetas de acceso para el aula.',pitch_4:'Gratis, sin anuncios y con borrado automático de datos inactivos.',
+es:{panel:'Panel docente',open_game:'Abrir el juego',logout:'Salir',pitch_h:'Tu clase en Planeta Nova',pitch_p:'Crea una clase, entrega un código a cada alumno y sigue su progreso en matemáticas y programación, área por área.',pitch_1:'Sin correos ni contraseñas para el alumnado: solo un alias y un código.',pitch_2:'Informe por sentidos matemáticos (LOMLOE), Common Core y pensamiento computacional.',pitch_3:'Exporta a CSV e imprime tarjetas de acceso para el aula.',pitch_4:'Gratis, sin anuncios y con borrado automático de datos inactivos.',
  login:'Entrar',signup:'Crear cuenta',email:'Correo electrónico',password:'Contraseña',password_new:'Contraseña (mínimo 8 caracteres)',forgot:'He olvidado mi contraseña',enter:'Entrar',your_name:'Tu nombre',create:'Crear cuenta',
- terms:'He leído la <a href="privacidad.html" target="_blank" rel="noopener">información de privacidad</a> y confirmo que uso NovaQuest como docente o responsable educativo.',
+ terms:'He leído la <a href="privacidad.html" target="_blank" rel="noopener">información de privacidad</a> y confirmo que uso Planeta Nova como docente o responsable educativo.',
  checking:'Comprobando…',bad_login:'No se ha podido entrar. Revisa el correo y la contraseña.',signed:'¡Cuenta creada! Revisa tu correo para confirmarla y después entra.',reset_sent:'Si el correo existe, te hemos enviado un enlace para cambiar la contraseña.',need_email:'Escribe tu correo arriba y vuelve a pulsar.',
  classes:'Tus clases',new_class:'Nueva clase',game_lang:'Idioma del juego',create_class:'Crear clase',students_n:n=>`${n} alumnos`,archived:'Archivada',
  empty_h:'Crea tu primera clase',empty_p:'Ponle un nombre (por ejemplo «3.º A») y después añade a tu alumnado.',
@@ -177,12 +177,12 @@ es:{panel:'Panel docente',open_game:'Abrir el juego',logout:'Salir',pitch_h:'Tu 
  std_area:'Área',std_cc:'Common Core',std_students:'Alumnos que la han practicado',std_acc:'Aciertos de la clase',std_code:'Pensamiento computacional · Algoritmos y programación (CSTA)',std_ai:'Inteligencia artificial (CSTA 2026)',levels:'niveles',done:'completado',
  confirm_del_s:a=>`¿Borrar a «${a}» y todo su progreso? No se puede deshacer.`,confirm_del_c:n=>`¿Eliminar la clase «${n}», su alumnado y todo el progreso? No se puede deshacer.`,yes_del:'Sí, borrar',
  copied:'Copiado',profile_h:'Completa tu perfil',profile_p:'Solo una vez. Tu nombre aparece en este panel; el centro es opcional.',school:'Centro educativo (opcional)',
- card_h:'Tu acceso a NovaQuest',card_cls:'Código de clase',card_st:'Tu código',card_how:'Abre el juego, pulsa «Tengo un código de clase» y escribe los dos códigos.',
+ card_h:'Tu acceso a Planeta Nova',card_cls:'Código de clase',card_st:'Tu código',card_how:'Abre el juego, pulsa «Tengo un código de clase» y escribe los dos códigos.',
  detail_h:a=>`Progreso de ${a}`,review:'Preguntas falladas en cola de repaso',time:'Tiempo de juego',ach:'Logros',lang_btn:'EN',
- codes_btn:'Códigos',codes_h:a=>`Códigos de ${a}`,codes_st:a=>`Código de ${a}`,codes_s1:'Abre el juego:',codes_s2:'Pulsa «Tengo un código de clase».',codes_s3:'Escribe primero el código de clase (1) y después el del alumno (2).',codes_close:'Cerrar',codes_copy:'Copiar',codes_shr:'Compartir',codes_copied:'Códigos copiados',codes_share:(a,c,s,u)=>`NovaQuest · acceso de ${a}\n1. Abre el juego: ${u}\n2. Pulsa «Tengo un código de clase»\nCódigo de clase: ${c}\nCódigo de ${a}: ${s}`,note_codes:'Pulsa «🔑 Códigos» junto a cada alumno para ver sus dos códigos, o imprime las tarjetas. Si un código se pierde, borra al alumno y vuelve a añadirlo: tendrá un código nuevo.',err:'Algo ha fallado. Inténtalo de nuevo.',areas:'Áreas'},
-en:{panel:'Teacher dashboard',open_game:'Open the game',logout:'Log out',pitch_h:'Your class on NovaQuest',pitch_p:'Create a class, give each student a code and follow their progress in math and coding, area by area.',pitch_1:'No emails or passwords for students: just an alias and a code.',pitch_2:'Reports by math area (Spain’s LOMLOE), Common Core and computational thinking.',pitch_3:'Export to CSV and print access cards for the classroom.',pitch_4:'Free, no ads, and inactive data is deleted automatically.',
+ codes_btn:'Códigos',codes_h:a=>`Códigos de ${a}`,codes_st:a=>`Código de ${a}`,codes_s1:'Abre el juego:',codes_s2:'Pulsa «Tengo un código de clase».',codes_s3:'Escribe primero el código de clase (1) y después el del alumno (2).',codes_close:'Cerrar',codes_copy:'Copiar',codes_shr:'Compartir',codes_copied:'Códigos copiados',codes_share:(a,c,s,u)=>`Planeta Nova · acceso de ${a}\n1. Abre el juego: ${u}\n2. Pulsa «Tengo un código de clase»\nCódigo de clase: ${c}\nCódigo de ${a}: ${s}`,note_codes:'Pulsa «🔑 Códigos» junto a cada alumno para ver sus dos códigos, o imprime las tarjetas. Si un código se pierde, borra al alumno y vuelve a añadirlo: tendrá un código nuevo.',err:'Algo ha fallado. Inténtalo de nuevo.',areas:'Áreas'},
+en:{panel:'Teacher dashboard',open_game:'Open the game',logout:'Log out',pitch_h:'Your class on Planeta Nova',pitch_p:'Create a class, give each student a code and follow their progress in math and coding, area by area.',pitch_1:'No emails or passwords for students: just an alias and a code.',pitch_2:'Reports by math area (Spain’s LOMLOE), Common Core and computational thinking.',pitch_3:'Export to CSV and print access cards for the classroom.',pitch_4:'Free, no ads, and inactive data is deleted automatically.',
  login:'Log in',signup:'Create account',email:'Email',password:'Password',password_new:'Password (at least 8 characters)',forgot:'I forgot my password',enter:'Log in',your_name:'Your name',create:'Create account',
- terms:'I have read the <a href="privacidad.html" target="_blank" rel="noopener">privacy information</a> and confirm I use NovaQuest as a teacher or educator.',
+ terms:'I have read the <a href="privacidad.html" target="_blank" rel="noopener">privacy information</a> and confirm I use Planeta Nova as a teacher or educator.',
  checking:'Checking…',bad_login:'Could not log in. Check your email and password.',signed:'Account created! Check your email to confirm it, then log in.',reset_sent:'If that email exists, we have sent you a link to change your password.',need_email:'Type your email above and tap again.',
  classes:'Your classes',new_class:'New class',game_lang:'Game language',create_class:'Create class',students_n:n=>`${n} students`,archived:'Archived',
  empty_h:'Create your first class',empty_p:'Give it a name (for example “Grade 3A”) and then add your students.',
@@ -195,9 +195,9 @@ en:{panel:'Teacher dashboard',open_game:'Open the game',logout:'Log out',pitch_h
  std_area:'Area',std_cc:'Common Core',std_students:'Students who practised it',std_acc:'Class accuracy',std_code:'Computational thinking · Algorithms and programming (CSTA)',std_ai:'Artificial intelligence (CSTA 2026)',levels:'levels',done:'completed',
  confirm_del_s:a=>`Delete “${a}” and all their progress? This cannot be undone.`,confirm_del_c:n=>`Delete the class “${n}”, its students and all progress? This cannot be undone.`,yes_del:'Yes, delete',
  copied:'Copied',profile_h:'Complete your profile',profile_p:'Just once. Your name appears in this dashboard; the school is optional.',school:'School (optional)',
- card_h:'Your NovaQuest access',card_cls:'Class code',card_st:'Your code',card_how:'Open the game, tap “I have a class code” and type both codes.',
+ card_h:'Your Planeta Nova access',card_cls:'Class code',card_st:'Your code',card_how:'Open the game, tap “I have a class code” and type both codes.',
  detail_h:a=>`${a}’s progress`,review:'Missed questions in the review queue',time:'Play time',ach:'Achievements',lang_btn:'ES',
- codes_btn:'Codes',codes_h:a=>`${a}’s codes`,codes_st:a=>`${a}’s code`,codes_s1:'Open the game:',codes_s2:'Tap “I have a class code”.',codes_s3:'Type the class code (1) first, then the student code (2).',codes_close:'Close',codes_copy:'Copy',codes_shr:'Share',codes_copied:'Codes copied',codes_share:(a,c,s,u)=>`NovaQuest · ${a}’s access\n1. Open the game: ${u}\n2. Tap “I have a class code”\nClass code: ${c}\n${a}’s code: ${s}`,note_codes:'Tap “🔑 Codes” next to each student to see both codes, or print the cards. If a code is lost, delete the student and add them again: they will get a new code.',err:'Something went wrong. Please try again.',areas:'Areas'}};
+ codes_btn:'Codes',codes_h:a=>`${a}’s codes`,codes_st:a=>`${a}’s code`,codes_s1:'Open the game:',codes_s2:'Tap “I have a class code”.',codes_s3:'Type the class code (1) first, then the student code (2).',codes_close:'Close',codes_copy:'Copy',codes_shr:'Share',codes_copied:'Codes copied',codes_share:(a,c,s,u)=>`Planeta Nova · ${a}’s access\n1. Open the game: ${u}\n2. Tap “I have a class code”\nClass code: ${c}\n${a}’s code: ${s}`,note_codes:'Tap “🔑 Codes” next to each student to see both codes, or print the cards. If a code is lost, delete the student and add them again: they will get a new code.',err:'Something went wrong. Please try again.',areas:'Areas'}};
 const t=(k,...a)=>{const v=T[lang][k]??T.es[k];return typeof v==='function'?v(...a):v};
 const AGES={es:{'6-7':'6–7 años','8-9':'8–9 años','10-12':'10–12 años'},en:{'6-7':'Ages 6–7','8-9':'Ages 8–9','10-12':'Ages 10–12'}};
 const STD=[
@@ -210,7 +210,7 @@ const STD=[
 const TOTAL_LV=24;
 let user=null,classes=[],cur=null,students=[],view='students';
 
-function applyT(){document.documentElement.lang=lang;$$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#lang').textContent=t('lang_btn');$('#s-terms-l').innerHTML=t('terms');document.title='NovaQuest · '+t('panel')}
+function applyT(){document.documentElement.lang=lang;$$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#lang').textContent=t('lang_btn');$('#s-terms-l').innerHTML=t('terms');document.title='Planeta Nova · '+t('panel')}
 $('#lang').onclick=()=>{lang=lang==='es'?'en':'es';try{localStorage.setItem('nq-panel-lang',lang)}catch(e){}applyT();if(user){renderClasses();renderMain()}};
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
 function modal(h){$('#mcard').innerHTML=h;$('#modal').classList.add('on');const f=$('#mcard').querySelector('input,textarea,button');if(f)setTimeout(()=>f.focus(),40)}
@@ -282,7 +282,7 @@ function showCodes(s){if(!s)return;const txt=t('codes_share',s.alias,cur.code,s.
  <div class="mrow"><button class="btn" id="cd-x">${t('codes_close')}</button><button class="btn" id="cd-copy">${t('codes_copy')}</button>${navigator.share?`<button class="btn sun" id="cd-share">${t('codes_shr')}</button>`:''}</div>`);
  $('#cd-x').onclick=closeModal;
  $('#cd-copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast(t('codes_copied'))}catch{toast(t('err'))}};
- const sh=$('#cd-share');if(sh)sh.onclick=()=>navigator.share({title:'NovaQuest',text:txt}).catch(()=>{})}
+ const sh=$('#cd-share');if(sh)sh.onclick=()=>navigator.share({title:'Planeta Nova',text:txt}).catch(()=>{})}
 function printCards(){$('#print').innerHTML=students.map(s=>`<div class="pc"><h3>${t('card_h')}</h3><p><b>${esc(s.alias)}</b> · ${esc(cur.name)}</p><div class="k"><div><small>${t('card_cls')}</small><b>${esc(cur.code)}</b></div><div><small>${t('card_st')}</small><b>${esc(s.student_code)}</b></div></div><p>${t('card_how')}</p><p>${esc(GAME_URL)}</p></div>`).join('');setTimeout(()=>window.print(),50)}
 function exportCSV(){const head=[t('th_alias'),t('th_code'),t('th_age'),t('th_last'),t('th_stars'),t('th_acc'),t('th_lv'),...STD.map(r=>r.a[lang]),t('th_ai'),t('th_ship')];
  const rows=students.map(s=>{const per=areaStats([s]).map(({ok,tot})=>tot?Math.round(ok/tot*100)+'%':'');return [s.alias,s.student_code,s.age_band,s.last_seen_at||'',starsOf(s.p),pct(accOf(s.p)),lvOf(s.p),...per,s.p.flags?.ai?'1':'0',(s.p.parts||[]).length]});
