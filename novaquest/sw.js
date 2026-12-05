@@ -1,8 +1,8 @@
 /* Planeta Nova · service worker: permite jugar sin conexión / lets the game run offline
    Páginas: primero la red (siempre la versión más reciente) y, sin conexión, la copia guardada.
    Resto de archivos: primero la copia guardada (rápido). */
-const CACHE = 'novaquest-v8';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'novaquest-v9';
+const ASSETS = ['./', './index.html', './privacidad.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

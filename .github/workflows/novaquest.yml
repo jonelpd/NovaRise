@@ -2,9 +2,9 @@ name: NovaQuest - pruebas de la Fase 2
 on:
   push:
     branches: [main]
-    paths: ['novaquest/**', 'supabase/novaquest-fase2.sql', 'tests/novaquest-*', 'tests/fixtures/supabase-shim.sql', '.github/workflows/novaquest.yml']
+    paths: ['novaquest/**', 'supabase/novaquest-fase2.sql', 'tests/novaquest-*', 'tests/planeta-nova-*', 'tests/fixtures/supabase-shim.sql', '.github/workflows/novaquest.yml']
   pull_request:
-    paths: ['novaquest/**', 'supabase/novaquest-fase2.sql', 'tests/novaquest-*', 'tests/fixtures/supabase-shim.sql', '.github/workflows/novaquest.yml']
+    paths: ['novaquest/**', 'supabase/novaquest-fase2.sql', 'tests/novaquest-*', 'tests/planeta-nova-*', 'tests/fixtures/supabase-shim.sql', '.github/workflows/novaquest.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: '22'
       - name: Seguridad y privacidad (estático)
-        run: node --test tests/novaquest-phase2.test.cjs
+        run: node --test tests/novaquest-phase2.test.cjs tests/planeta-nova-levels.test.cjs
   base-de-datos:
     runs-on: ubuntu-latest
     services:

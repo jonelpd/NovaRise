@@ -5,12 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planeta Nova: Mates y Código · Math &amp; Code</title>
 <meta name="description" content="Planeta Nova (ES/EN) es un juego educativo de NovaRise Games para niños y niñas de 6 a 12 años: retos de matemáticas adaptativos y programación por bloques con el robot Nova. Educational math and block-coding game for kids aged 6–12.">
-<link rel="alternate" hreflang="es" href="?lang=es">
-<link rel="alternate" hreflang="en" href="?lang=en">
+<link rel="canonical" href="https://jonelpd.github.io/NovaRise/novaquest/">
+<link rel="alternate" hreflang="es" href="https://jonelpd.github.io/NovaRise/novaquest/?lang=es">
+<link rel="alternate" hreflang="en" href="https://jonelpd.github.io/NovaRise/novaquest/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://jonelpd.github.io/NovaRise/novaquest/">
 <meta name="keywords" content="juego educativo, matemáticas, programación por bloques, pensamiento computacional, primaria, niños 6 a 12 años, NovaRise Games">
 <meta property="og:title" content="Planeta Nova: Mates y Código · NovaRise Games">
 <meta property="og:description" content="Explora el Planeta Números y el Planeta Código con Nova, el robot explorador. Para 6 a 12 años.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://jonelpd.github.io/NovaRise/novaquest/">
+<meta property="og:image" content="https://jonelpd.github.io/NovaRise/novaquest/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","LearningResource"],"name":"Planeta Nova: Mates y Código","url":"https://jonelpd.github.io/NovaRise/novaquest/","image":"https://jonelpd.github.io/NovaRise/novaquest/og-image.png","description":"Juego educativo gratuito para niños y niñas de 6 a 12 años: matemáticas adaptativas, programación por bloques e iniciación a la inteligencia artificial, con panel docente.","inLanguage":["es","en"],"genre":["Educational","Puzzle"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"typicalAgeRange":"6-12","educationalLevel":"Primary school","teaches":["Matemáticas","Programación por bloques","Pensamiento computacional","Inteligencia artificial"],"publisher":{"@type":"Organization","name":"NovaRise Games"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <meta name="theme-color" content="#2b59c3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -32,6 +43,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background-im
 button{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 h1,h2,h3{font-family:var(--fd);line-height:1.05;margin:0;text-wrap:balance}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .app{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 max(3vw,12px) 24px}
 .scr{display:none;animation:in .35s ease both}.scr.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
@@ -83,9 +95,9 @@ input[type=text],input[type=number]{width:100%;font:700 20px var(--fb);padding:1
 .planet.num{background:linear-gradient(160deg,#ff8a3d,#ff5d73);box-shadow:0 8px 0 #b8344a}
 .planet.code{background:linear-gradient(160deg,#20b98a,#1a8fb8);box-shadow:0 8px 0 #116a7f}
 .planet svg.art{width:100%;height:auto;max-height:230px}
-.planet h2{font-size:clamp(28px,4vw,38px)}
-.planet p{margin:4px 0 12px;opacity:.95}
-.bar{height:14px;background:#0003;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .6s}
+.planet .pl-h{display:block;font:700 clamp(28px,4vw,38px)/1.15 var(--fd)}
+.planet .pl-p{display:block;margin:4px 0 12px;opacity:.95}
+.bar{display:block;height:14px;background:#0003;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .6s}
 .planet small{margin-top:6px;font-weight:800}
 .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
 .mini button{display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:14px 18px;background:var(--card);color:var(--ink);cursor:pointer;font:600 19px var(--fd);box-shadow:0 6px 0 var(--sky2);text-align:left;min-height:72px}
@@ -101,7 +113,7 @@ input[type=text],input[type=number]{width:100%;font:700 20px var(--fb);padding:1
 .tile .sym{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font:700 28px var(--fd);color:#fff}
 .tile h3{font-size:22px}.tile .meta{color:var(--mute);font-size:14px}
 .tile .rec{position:absolute;top:12px;right:12px;background:var(--sun);color:#3a2a00;font:700 12px var(--fb);padding:4px 9px;border-radius:99px}
-.tile.lock{opacity:.55;cursor:not-allowed}
+.tile.lock{cursor:not-allowed;background:var(--card2);box-shadow:0 5px 0 var(--line)}.tile.lock .stars,.tile.lock .sym{opacity:.45;filter:grayscale(1)}.tile.lock .num{color:var(--mute)}.tile.lock .meta{color:var(--mute)}
 .tile .num{font:700 40px var(--fd);color:var(--blue)}
 .st{display:flex;gap:2px}.st svg{width:24px;height:24px}
 /* math play */
@@ -125,7 +137,7 @@ input[type=text],input[type=number]{width:100%;font:700 20px var(--fb);padding:1
 .sv{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:460px}.sv svg{width:40px;height:40px}
 .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px}
 .opt{border:0;border-radius:20px;min-height:84px;font:700 clamp(28px,5vw,40px) var(--fd);color:#fff;cursor:pointer;box-shadow:0 6px 0 #0003;transition:transform .1s}
-.opt:nth-child(1){background:var(--blue)}.opt:nth-child(2){background:var(--orange)}.opt:nth-child(3){background:var(--mint)}.opt:nth-child(4){background:var(--coral)}
+.opt:nth-child(1){background:#436fe2}.opt:nth-child(2){background:var(--orange);color:#1d2b53}.opt:nth-child(3){background:var(--mint);color:#1d2b53}.opt:nth-child(4){background:#f0506a}.opt.txt:nth-child(4){color:#1d2b53;background:var(--coral)}
 .opt:active{transform:translateY(4px)}
 .opt.dim{opacity:.35}.opt.ok{outline:6px solid var(--mint);outline-offset:3px;animation:pop .4s}.opt.bad{animation:shake .4s}
 .opt .k{display:block;font:700 12px var(--fb);opacity:.75}
@@ -160,7 +172,7 @@ input[type=text],input[type=number]{width:100%;font:700 20px var(--fb);padding:1
 .legend span{display:flex;align-items:center;gap:5px}.legend svg{width:22px;height:22px}
 .pal{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .pb{display:flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:10px 14px;min-height:50px;font:600 17px var(--fd);cursor:grab;color:#fff;box-shadow:0 4px 0 #0003}
-.pb.F,.blk.F{background:var(--blue)}.pb.L,.pb.R,.blk.L,.blk.R{background:var(--orange);color:#3a2200}.pb.rep,.blk.rep{background:var(--coral)}
+.pb.F,.blk.F{background:#436fe2}.pb.L,.pb.R,.blk.L,.blk.R{background:var(--orange);color:#3a2200}.pb.rep,.blk.rep{background:#c9495a}
 .pb svg,.blk svg{width:22px;height:22px;flex:none}
 .where{font:600 14px var(--fb);color:var(--mute);margin-bottom:6px}
 .prog{min-height:220px;max-height:48vh;overflow:auto;background:var(--card2);border-radius:16px;padding:10px;border:3px dashed var(--line);display:flex;flex-direction:column;gap:6px}
@@ -190,6 +202,7 @@ input[type=text],input[type=number]{width:100%;font:700 20px var(--fb);padding:1
 .bigstars{display:flex;justify-content:center;gap:8px;margin:12px 0}.bigstars svg{width:64px;height:64px;animation:pop .5s both}
 .bigstars svg:nth-child(2){animation-delay:.15s;transform:translateY(-10px)}.bigstars svg:nth-child(3){animation-delay:.3s}
 .mrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.toast.top{top:18px;bottom:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card);color:var(--ink);padding:12px 20px;border-radius:16px;font:600 17px var(--fd);box-shadow:0 6px 0 var(--sky2),0 10px 30px #0004;z-index:60;display:flex;align-items:center;gap:10px;max-width:92vw;animation:in .3s}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:70}
 /* shop & achievements */
@@ -202,7 +215,7 @@ input[type=text],input[type=number]{width:100%;font:700 20px var(--fb);padding:1
 .it .bot{width:64px}.it .sw{width:54px;height:54px;border-radius:50%;box-shadow:inset 0 -6px 0 #0002}
 .it .pr{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--mute)}.it .pr svg{width:18px;height:18px}
 .badge{background:var(--card);color:var(--ink);border-radius:22px;padding:16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 0 var(--sky2)}
-.badge svg{width:58px;height:58px;flex:none}.badge.no{opacity:.6}.badge.no svg{filter:grayscale(1)}
+.badge svg{width:58px;height:58px;flex:none}.badge.no{background:var(--card2)}.badge.no svg{filter:grayscale(1);opacity:.5}
 .badge h3{font-size:19px}.badge p{margin:2px 0 0;font-size:14px;color:var(--mute)}
 /* parents */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
@@ -211,7 +224,7 @@ input[type=text],input[type=number]{width:100%;font:700 20px var(--fb);padding:1
 .obar .bar{background:var(--card2)}.obar .bar i{background:var(--blue)}.obar em{font-style:normal;text-align:right;color:var(--mute);white-space:nowrap}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
 .pgrid h3{font-size:20px;margin-bottom:6px}.pgrid ul{margin:0;padding-left:20px;color:var(--mute)}
-footer{position:relative;z-index:1;text-align:center;font-size:14px;opacity:.85;padding:10px 16px 26px}
+footer{position:relative;z-index:1;text-align:center;font-size:14px;padding:10px 16px 26px;color:#eef2ff}footer a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:860px){.codegrid,.shop{grid-template-columns:minmax(0,1fr)}.welcome{grid-template-columns:minmax(0,1fr);min-height:0}.wl-art{max-width:260px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.planets,.mini{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.brand small{display:none}.hello .bot{width:70px}.bubble{font-size:17px}.obar{grid-template-columns:90px minmax(0,1fr) 60px}.pdots i{width:11px;height:11px}.planet svg.art{max-height:170px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -345,7 +358,7 @@ footer{position:relative;z-index:1;text-align:center;font-size:14px;opacity:.85;
 .pseq i,.cdot{display:inline-block;width:36px;height:36px;border-radius:50%;border:3px solid #1d2b53;box-shadow:inset 0 -5px 0 #0002}
 .opt.txt{font-size:clamp(17px,2.4vw,23px);padding:6px;overflow-wrap:anywhere;line-height:1.1}
 .opt .cdot{width:48px;height:48px;border-color:#fff}
-.pb.until,.blk.until{background:#8a6cff}.pb.if,.blk.if{background:#1a8fb8}.pb.call,.blk.call{background:#1f9e6e}
+.pb.until,.blk.until{background:#7a60e2}.pb.if,.blk.if{background:#177fa3}.pb.call,.blk.call{background:#1a865d}
 .blk.until,.blk.if{flex-direction:column;align-items:stretch;padding:6px}
 .cond{border:0;border-radius:10px;background:#fff3;color:#fff;font:600 15px var(--fd);padding:6px 10px;cursor:pointer;min-height:36px}
 #fnwrap{margin-top:12px}
@@ -426,25 +439,28 @@ html.contrast .card,html.contrast .tile,html.contrast .mini button{outline:3px s
 html.contrast .opt{outline:3px solid #000}
 html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
 @media(max-width:600px){.spk{width:40px;height:40px;top:10px;right:10px}.qop{max-width:calc(100% - 96px)}}
+@media(max-width:700px){.top{flex-wrap:nowrap}.stats{flex-wrap:nowrap}#me-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.me{padding:3px}}
+@media(max-width:480px){.top{gap:6px}.brand>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.stats{gap:5px}.pill{padding:5px 9px 5px 6px;font-size:16px}.pill svg{width:20px;height:20px}.top .ico,.top .lng,.top .me{width:40px;height:40px;min-width:40px;min-height:40px;padding:0;justify-content:center}}
 @media(max-width:760px){.shipcard{grid-template-columns:minmax(0,1fr);text-align:center}.sc-art{max-width:200px;margin:auto}.plist{grid-template-columns:repeat(2,minmax(0,1fr));text-align:left}}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="top" id="top">
-    <button class="brand" data-go="hub" aria-label="Planeta Nova">
+    <h1 class="sr">Planeta Nova</h1><button class="brand" data-go="hub">
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="16" fill="#ffd23f"/><path d="M20 4l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="#fff" opacity=".9"/></svg>
       <span>Planeta Nova<small>NovaRise Games</small></span>
     </button>
     <div class="stats">
       <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="#ffd23f"/></svg><b id="t-stars">0</b></span>
       <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ff9f1c"/><circle cx="12" cy="12" r="6.5" fill="#ffd23f"/><path d="M12 8v8" stroke="#ff9f1c" stroke-width="2.4" stroke-linecap="round"/></svg><b id="t-coins">0</b></span>
-      <button class="lng" id="lng" aria-label="Idioma / Language"></button>
+      <button class="lng" id="lng"></button>
       <button class="ico" id="cfg" aria-label="Ajustes / Settings"><svg class="i" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm9 3.5l-2.2-.6a7 7 0 0 0-.7-1.7l1.1-2-1.8-1.8-2 1.1a7 7 0 0 0-1.7-.7L13 3h-2l-.6 2.3a7 7 0 0 0-1.7.7l-2-1.1L4.9 6.7 6 8.7a7 7 0 0 0-.7 1.7L3 11v2l2.3.6c.2.6.4 1.2.7 1.7l-1.1 2 1.8 1.8 2-1.1c.5.3 1.1.5 1.7.7L11 21h2l.6-2.3c.6-.2 1.2-.4 1.7-.7l2 1.1 1.8-1.8-1.1-2c.3-.5.5-1.1.7-1.7L21 13z" fill="#fff"/></svg></button>
       <button class="ico" id="snd" aria-label="Sound"></button>
       <button class="me" id="me"><span id="me-bot"></span><span id="me-name"></span></button>
     </div>
   </header>
+  <main id="main">
 
   <section class="scr" id="s-welcome">
     <div class="cover">
@@ -457,7 +473,7 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
       <div class="cv-in">
         <div class="cv-left">
           <span class="presents" data-i="presents"></span>
-          <h1 class="logo" aria-label="Planeta Nova"><span class="l1">Planeta</span>Nova<span class="hl" aria-hidden="true"><span class="l1">Planeta</span>Nova</span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#fff"/></svg></h1>
+          <h1 class="logo"><span class="l1">Planeta</span> Nova<span class="hl" aria-hidden="true"><span class="l1">Planeta</span> Nova</span><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#fff"/></svg></h1>
           <span class="tag" data-i="sub"></span>
           <div class="hero"><span id="wl-bot"></span><svg class="isle" viewBox="0 0 220 90" aria-hidden="true"><ellipse cx="110" cy="84" rx="70" ry="5" fill="#0002"/><path d="M14 26 Q110 4 206 26 L176 50 L150 74 L112 82 L70 72 L40 50Z" fill="#6a5a8e"/><path d="M40 50 L70 72 L112 82 L112 40 Z" fill="#574a78"/><path d="M150 74 L176 50 L206 26 L112 40 L112 82Z" fill="#7c6ca3"/><ellipse cx="110" cy="26" rx="96" ry="18" fill="#3ddc97"/><ellipse cx="110" cy="22" rx="88" ry="12" fill="#6af2bd"/><path d="M40 34l6-14 6 14zM168 34l5-12 5 12z" fill="#4cc9f0"/><path d="M46 20l3 6" stroke="#fff" stroke-width="2"/></svg></div>
         </div>
@@ -501,11 +517,11 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
     <div class="planets">
       <button class="planet num" data-go="mathmenu">
         <svg class="art" viewBox="0 0 300 200" aria-hidden="true"><defs><radialGradient id="pg1" cx=".35" cy=".3"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#ffad33"/></radialGradient></defs><ellipse cx="150" cy="104" rx="128" ry="26" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="10" transform="rotate(-10 150 104)"/><circle cx="150" cy="100" r="66" fill="url(#pg1)"/><circle cx="124" cy="78" r="12" fill="#f39a1e" opacity=".55"/><circle cx="176" cy="124" r="16" fill="#f39a1e" opacity=".5"/><circle cx="168" cy="70" r="7" fill="#f39a1e" opacity=".5"/><path d="M84 116 A128 26 -10 0 0 222 106" fill="none" stroke="#fff" stroke-width="10" transform="rotate(-10 150 104)" stroke-linecap="round"/><g font-family="Fredoka,sans-serif" font-weight="700" fill="#fff"><text x="34" y="52" font-size="38">+</text><text x="244" y="58" font-size="34">×</text><text x="252" y="176" font-size="30">½</text><text x="30" y="178" font-size="32">÷</text><text x="144" y="30" font-size="24">3</text></g><g transform="translate(232 92)"><circle r="17" fill="#fff"/><path d="M0 0V-10M0 0l7 4" stroke="#ff5d73" stroke-width="3.5" stroke-linecap="round"/></g></svg>
-        <div class="pl-info"><h2 data-i="pn_t"></h2><p data-i="pn_d"></p><div class="pl-row"><div class="bar"><i id="pb-math"></i></div><span class="pl-play" data-i="play_s"></span></div><small id="pt-math"></small></div>
+        <span class="pl-info"><span class="pl-h" data-i="pn_t"></span><span class="pl-p" data-i="pn_d"></span><span class="pl-row"><span class="bar"><i id="pb-math"></i></span><span class="pl-play" data-i="play_s"></span></span><small id="pt-math"></small></span>
       </button>
       <button class="planet code" data-go="codemenu">
         <svg class="art" viewBox="0 0 300 200" aria-hidden="true"><defs><radialGradient id="pg2" cx=".35" cy=".3"><stop offset="0" stop-color="#b7ffe0"/><stop offset="1" stop-color="#3ddc97"/></radialGradient></defs><circle cx="150" cy="100" r="66" fill="url(#pg2)"/><rect x="112" y="64" width="30" height="22" rx="6" fill="#4c7dff"/><rect x="148" y="90" width="38" height="22" rx="6" fill="#ff9f1c"/><rect x="118" y="118" width="30" height="20" rx="6" fill="#ff5d73"/><path d="M127 86v10h28" stroke="#1d2b53" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/><g fill="#fff"><rect x="30" y="40" width="44" height="26" rx="8"/><rect x="232" y="150" width="44" height="26" rx="8"/><rect x="236" y="36" width="34" height="22" rx="7" opacity=".8"/></g><path d="M44 53h16M246 163h16" stroke="#1a8fb8" stroke-width="5" stroke-linecap="round"/><circle cx="58" cy="160" r="9" fill="#ffd23f"/><path d="M58 146v-8M58 182v-8M44 160h-8M80 160h-8" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/></svg>
-        <div class="pl-info"><h2 data-i="pc_t"></h2><p data-i="pc_d"></p><div class="pl-row"><div class="bar"><i id="pb-code"></i></div><span class="pl-play" data-i="play_s"></span></div><small id="pt-code"></small></div>
+        <span class="pl-info"><span class="pl-h" data-i="pc_t"></span><span class="pl-p" data-i="pc_d"></span><span class="pl-row"><span class="bar"><i id="pb-code"></i></span><span class="pl-play" data-i="play_s"></span></span><small id="pt-code"></small></span>
       </button>
     </div>
     <div class="mini">
@@ -580,8 +596,9 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
     <div class="head"><button class="btn ghost" data-go="hub" data-i="back_map"></button><h2 data-i="ach_h"></h2><p data-i="ach_p"></p></div>
     <div class="grid" id="ach-grid"></div>
   </section>
+  </main>
 </div>
-<footer data-i="foot"></footer>
+<footer></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="mcard"></div></div>
 <canvas id="fx"></canvas>
 
@@ -601,7 +618,7 @@ es:{title:'Planeta Nova: Mates y Código',presents:'NovaRise Games presenta',pla
  back_map:'← Mapa',back_exit:'← Salir',back_lv:'← Niveles',mm_p:'Elige un reto de 10 preguntas. La dificultad se adapta a cómo juegas: cada 3 aciertos seguidos, ¡subes de nivel!',cm_p:'Ordena los bloques para que Nova recoja las gemas y llegue a la estrella. Usa los menos bloques posibles para ganar 3 estrellas.',
  shop_h:'Tienda espacial',shop_p:'Gana monedas acertando preguntas y superando niveles. Toca un objeto para comprarlo o ponértelo.',ach_h:'Tus logros',ach_p:'Cada logro te regala 10 monedas.',
  run:'▶ Ejecutar',stop:'■ Parar',undo:'Deshacer',clear:'Borrar todo',speed:'Velocidad',sp:['normal','rápida','lenta'],
- foot:'Planeta Nova · un juego de NovaRise Games · © 2026 · Sin anuncios ni registro: el progreso se guarda solo en este dispositivo.',
+ foot:'Planeta Nova · un juego de NovaRise Games · © 2026 · Sin anuncios y sin registro para jugar · <a href="privacidad.html">Privacidad</a>',
  ages:['6–7 años','8–9 años','10–12 años'],profile:'Perfil',prof_h:'Tu perfil',name:'Nombre',age:'Edad',age_note:'La edad ajusta la dificultad de las matemáticas.',cancel:'Cancelar',save:'Guardar',
  pt_math:(a,b)=>`${a} de ${b} estrellas`,pt_code:(a,b)=>`${a} de ${b} niveles superados`,ach_sub:(a,b)=>`${a} de ${b}`,
  hi_first:n=>`¡Hola, ${n}! Soy Nova. Empieza por el planeta que más te apetezca.`,
@@ -619,13 +636,13 @@ es:{title:'Planeta Nova: Mates y Código',presents:'NovaRise Games presenta',pla
  colors:'Colores',accs:'Accesorios',worn:'Puesto',wear:'Ponérmelo',short:k=>`Te faltan ${k} monedas. ¡Juega para ganar más!`,bought:'¡Comprado!',got:'Conseguido',unl:n=>`¡Logro desbloqueado: <b>${n}</b>! +10 monedas`,
  adult:'Zona para adultos',solve:'Para entrar, resuelve:',wrong:'Respuesta incorrecta.',enter:'Entrar',prog_of:n=>`Progreso de ${n}`,age_set:a=>`Edad configurada: ${a}. Puedes cambiarla tocando el perfil, arriba a la derecha.`,k_time:'Tiempo de juego',k_acc:(o,t)=>`Aciertos (${o} de ${t})`,k_code:'Niveles de código',k_ach:'Logros',by_op:'Aciertos por tipo de reto',no_data:'Todavía no hay respuestas registradas.',
  num_l:['Conteo, sumas, restas, tablas y divisiones exactas.','Fracciones (partes de una figura y de una cantidad) y lectura del reloj.','Dificultad adaptativa: sube con 3 aciertos seguidos y baja con 2 fallos.','Ayudas visuales y explicación tras cada error.'],code_l:['Pensamiento computacional: secuencias, orientación espacial y bucles anidados.','Depuración: probar, observar el error y corregir.','Eficiencia: más estrellas con programas más cortos.','Puertas mágicas que combinan cálculo y programación.'],
- privacy:'Privacidad: Planeta Nova no recoge datos personales ni muestra anuncios. El progreso se guarda solo en este navegador.',reset:'Borrar progreso',reset2:'¿Seguro? Pulsa otra vez para borrar todo',close:'Cerrar'},
+ privacy:'Privacidad: Planeta Nova no muestra anuncios ni pide datos personales. Si juegas sin clase, el progreso se guarda solo en este navegador. Si te unes a una clase con los códigos de tu profe, tu progreso también se guarda para que tu profe lo vea.',reset:'Borrar progreso',reset2:'¿Seguro? Pulsa otra vez para borrar todo',close:'Cerrar'},
 en:{title:'Planeta Nova: Math & Code',presents:'NovaRise Games presents',play:'▶ Let’s play!',play_s:'Play ▶',new_player:'I’m a different player',new_conf:n=>`${n}’s progress will be erased. Tap again to confirm`,wb:n=>`Welcome back, ${n}!`,hello:n=>`Hi, ${n}!`,age_s:['Explorers','Adventurers','Experts'],m_t:'Today’s mission',m_d:'Get 10 answers right and win 15 coins',m_done:'Mission complete! +15 coins',m_ok:'Daily mission complete! +15 coins',m_back:'Come back tomorrow for a new mission',levels_n:n=>`${n} levels`,sub:'Math & Code',wl_p:'Help Nova the explorer robot travel across two planets: solve math challenges and learn to code with blocks.',lbl_lang:'Language',lbl_name:"What's your name?",ph_name:'Type your name',lbl_age:'How old are you?',lbl_color:'Pick your robot’s color',go:'Start the adventure!',need_name:'Type your name to start',
  pn_t:'Number Planet',pn_d:'Operations, fractions, telling time and more',pc_t:'Code Planet',pc_d:'Program Nova with blocks and open magic doors',shop_t:'Shop',shop_d:'Customize your robot',ach_t:'Achievements',par_t:'Parents & teachers',par_d:'Progress and settings',
  back_map:'← Map',back_exit:'← Exit',back_lv:'← Levels',mm_p:'Pick a 10-question challenge. The difficulty adapts to how you play: every 3 correct answers in a row, you level up!',cm_p:'Arrange the blocks so Nova collects the gems and reaches the star. Use as few blocks as possible to earn 3 stars.',
  shop_h:'Space shop',shop_p:'Earn coins by answering questions and beating levels. Tap an item to buy it or put it on.',ach_h:'Your achievements',ach_p:'Every achievement gives you 10 coins.',
  run:'▶ Run',stop:'■ Stop',undo:'Undo',clear:'Clear all',speed:'Speed',sp:['normal','fast','slow'],
- foot:'Planeta Nova · a NovaRise Games title · © 2026 · No ads, no sign-up: progress is saved only on this device.',
+ foot:'Planeta Nova · a NovaRise Games title · © 2026 · No ads, no sign-up to play · <a href="privacidad.html#en">Privacy</a>',
  ages:['Ages 6–7','Ages 8–9','Ages 10–12'],profile:'Profile',prof_h:'Your profile',name:'Name',age:'Age',age_note:'Age sets the difficulty of the math challenges.',cancel:'Cancel',save:'Save',
  pt_math:(a,b)=>`${a} of ${b} stars`,pt_code:(a,b)=>`${a} of ${b} levels completed`,ach_sub:(a,b)=>`${a} of ${b}`,
  hi_first:n=>`Hi, ${n}! I'm Nova. Start with whichever planet you like.`,
@@ -643,7 +660,7 @@ en:{title:'Planeta Nova: Math & Code',presents:'NovaRise Games presents',play:'�
  colors:'Colors',accs:'Accessories',worn:'Wearing',wear:'Put on',short:k=>`You need ${k} more coins. Play to earn more!`,bought:'Bought!',got:'Unlocked',unl:n=>`Achievement unlocked: <b>${n}</b>! +10 coins`,
  adult:'Grown-ups only',solve:'To enter, solve:',wrong:'Wrong answer.',enter:'Enter',prog_of:n=>`${n}’s progress`,age_set:a=>`Age setting: ${a}. You can change it by tapping the profile, top right.`,k_time:'Play time',k_acc:(o,t)=>`Correct (${o} of ${t})`,k_code:'Code levels',k_ach:'Achievements',by_op:'Correct answers by challenge',no_data:'No answers recorded yet.',
  num_l:['Counting, addition, subtraction, times tables and exact division.','Fractions (parts of a shape and of a quantity) and reading an analog clock.','Adaptive difficulty: goes up after 3 correct in a row, down after 2 mistakes.','Visual aids and an explanation after every mistake.'],code_l:['Computational thinking: sequences, spatial orientation and nested loops.','Debugging: test, spot the mistake and fix it.','Efficiency: more stars for shorter programs.','Magic doors that combine arithmetic and coding.'],
- privacy:'Privacy: Planeta Nova collects no personal data and shows no ads. Progress is stored only in this browser.',reset:'Reset progress',reset2:'Sure? Tap again to erase everything',close:'Close'}};
+ privacy:'Privacy: Planeta Nova shows no ads and asks for no personal data. Without a class, progress is stored only in this browser. If you join a class with your teacher’s codes, your progress is also saved so your teacher can see it.',reset:'Reset progress',reset2:'Sure? Tap again to erase everything',close:'Close'}};
 const tr=(k,...a)=>{const v=I[S.lang]?.[k]??I.es[k];return typeof v==='function'?v(...a):v};
 const L2=o=>typeof o==='string'?o:(o[S.lang]||o.es);
 
@@ -688,9 +705,14 @@ const frac=(n,d)=>`<span class="fr"><b>${n}</b><b>${d}</b></span>`;
 const fmt=o=>{if(String(o).startsWith('dot:'))return `<span class="cdot" style="background:${PCOL[String(o).slice(4)]}"></span>`;const m=/^(\d+)\/(\d+)$/.exec(String(o));return m?frac(m[1],m[2]):esc(o)};
 
 /* ---------- utilidades UI ---------- */
-function toast(msg){const t=document.createElement('div');t.className='toast';t.innerHTML=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
-function modal(html,wide){const c=$('#mcard');c.className='card'+(wide?' wide':'');c.innerHTML=html;$('#modal').classList.add('on');const f=c.querySelector('input,button');if(f)setTimeout(()=>f.focus(),50)}
-function closeModal(){$('#modal').classList.remove('on')}
+function toast(msg){const t=document.createElement('div');t.className='toast'+($('#modal.on')?' top':'');t.setAttribute('role','status');t.innerHTML=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+let mPrev=null;
+function modal(html,wide){const c=$('#mcard'),m=$('#modal');if(!m.classList.contains('on'))mPrev=document.activeElement;c.className='card'+(wide?' wide':'');c.innerHTML=html;const h=c.querySelector('h2,h3');if(h){h.id='m-title';m.setAttribute('aria-labelledby','m-title');m.removeAttribute('aria-label')}else{m.removeAttribute('aria-labelledby');m.setAttribute('aria-label',tr('title'))}m.classList.add('on');const f=c.querySelector('input,button');if(f)setTimeout(()=>f.focus(),50)}
+function closeModal(){$('#modal').classList.remove('on');if(mPrev&&document.contains(mPrev))try{mPrev.focus()}catch(e){}mPrev=null}
+document.addEventListener('keydown',e=>{const m=$('#modal');if(!m.classList.contains('on'))return;
+ if(e.key==='Escape'&&!m.dataset.lock){e.preventDefault();closeModal();return}
+ if(/^[1-4]$/.test(e.key)&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){const o=m.querySelectorAll('#mcard .opts .opt')[+e.key-1];if(o){e.preventDefault();o.click();return}}
+ if(e.key==='Tab'){const f=[...m.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],anim=0;
 function confetti(n=140){if(motionOff())return;cv.width=innerWidth;cv.height=innerHeight;const cols=['#ffd23f','#ff5d73','#3ddc97','#4c7dff','#ff9f1c','#ffffff'];for(let i=0;i<n;i++)parts.push({x:innerWidth/2+rnd(-60,60),y:innerHeight*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*13-4,r:rnd(6,11),c:cols[i%6],a:Math.random()*6,va:(Math.random()-.5)*.3,life:110+rnd(0,70)});if(!anim)loop()}
 function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life-->0);for(const p of parts){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}anim=parts.length?requestAnimationFrame(loop):0}
@@ -700,22 +722,22 @@ const starsRow=(n,max=3)=>'<span class="st">'+Array.from({length:max},(_,i)=>STA
 const AGEK=['6-7','8-9','10-12'];
 const SVGI={line:'<svg viewBox="0 0 40 40"><path d="M4 26h32" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M8 20v12M20 20v12M32 20v12" stroke="#fff" stroke-width="3"/><path d="M26 6l-6 9-6-9z" fill="#ffd23f"/></svg>',tri:'<svg viewBox="0 0 40 40"><path d="M20 5L36 33H4z" fill="#fff"/><rect x="22" y="22" width="12" height="12" fill="#ffd23f" opacity=".9"/></svg>',bars:'<svg viewBox="0 0 40 40"><rect x="5" y="20" width="7" height="14" rx="2" fill="#fff"/><rect x="16" y="10" width="7" height="24" rx="2" fill="#ffd23f"/><rect x="27" y="15" width="7" height="19" rx="2" fill="#fff"/></svg>',book:'<svg viewBox="0 0 40 40"><path d="M4 8c6-2 12-1 16 3v23c-4-4-10-5-16-3zM36 8c-6-2-12-1-16 3v23c4-4 10-5 16-3z" fill="#fff"/><path d="M8 14h8M8 19h8M24 14h8M24 19h8" stroke="#2b8fd6" stroke-width="2"/></svg>',rev:'<svg viewBox="0 0 40 40"><path d="M20 6a14 14 0 1 1-13 9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M3 9l5 7 6-5z" fill="#fff"/><path d="M20 13v8l5 4" stroke="#ffd23f" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>'};
 const OPS=[
- {id:'contar',g:'num',n:{es:'Contar',en:'Counting'},sym:'123',c:'#3ddc97',d:{es:'Cuenta estrellas',en:'Count the stars'}},
+ {id:'contar',g:'num',n:{es:'Contar',en:'Counting'},sym:'123',c:'#2ea772',d:{es:'Cuenta estrellas',en:'Count the stars'}},
  {id:'suma',g:'num',n:{es:'Sumas',en:'Addition'},sym:'+',c:'#4c7dff',d:{es:'Juntar cantidades',en:'Put amounts together'}},
  {id:'resta',g:'num',n:{es:'Restas',en:'Subtraction'},sym:'−',c:'#ff9f1c',d:{es:'Quitar y comparar',en:'Take away and compare'}},
  {id:'multi',g:'num',n:{es:'Multiplicar',en:'Multiplication'},sym:'×',c:'#ff5d73',d:{es:'Las tablas',en:'Times tables'}},
  {id:'divi',g:'num',n:{es:'Dividir',en:'Division'},sym:'÷',c:'#8a6cff',d:{es:'Repartir en partes iguales',en:'Share into equal parts'}},
- {id:'comparar',g:'num',n:{es:'Comparar',en:'Comparing'},sym:'&lt;&gt;',c:'#20b98a',d:{es:'Mayor, menor o igual',en:'Greater, less or equal'}},
+ {id:'comparar',g:'num',n:{es:'Comparar',en:'Comparing'},sym:'&lt;&gt;',c:'#1da87d',d:{es:'Mayor, menor o igual',en:'Greater, less or equal'}},
  {id:'recta',g:'num',n:{es:'Recta numérica',en:'Number line'},sym:SVGI.line,c:'#2b8fd6',d:{es:'Sitúa los números',en:'Place the numbers'}},
  {id:'frac',g:'num',n:{es:'Fracciones',en:'Fractions'},sym:'½',c:'#e8487a',d:{es:'Partes de un todo',en:'Parts of a whole'}},
  {id:'escondido',g:'alg',n:{es:'Número escondido',en:'Hidden number'},sym:'?',c:'#1a8fb8',d:{es:'Descubre el número que falta',en:'Find the missing number'}},
- {id:'patrones',g:'alg',n:{es:'Patrones y series',en:'Patterns'},sym:'2·4·?',c:'#ff7a45',d:{es:'¿Qué viene después?',en:'What comes next?'}},
+ {id:'patrones',g:'alg',n:{es:'Patrones y series',en:'Patterns'},sym:'2·4·?',c:'#ea703f',d:{es:'¿Qué viene después?',en:'What comes next?'}},
  {id:'clock',g:'med',n:{es:'La hora',en:'Telling time'},sym:MINICLOCK,c:'#2b8fd6',d:{es:'Lee el reloj de agujas',en:'Read the analog clock'}},
- {id:'dinero',g:'med',n:{es:'Dinero',en:'Money'},sym:()=>S.lang==='es'?'€':'$',c:'#20b98a',d:{es:'Cuenta monedas y billetes',en:'Count coins and bills'}},
+ {id:'dinero',g:'med',n:{es:'Dinero',en:'Money'},sym:()=>S.lang==='es'?'€':'$',c:'#1da87d',d:{es:'Cuenta monedas y billetes',en:'Count coins and bills'}},
  {id:'geometria',g:'esp',n:{es:'Geometría',en:'Shapes'},sym:SVGI.tri,c:'#ff9f1c',d:{es:'Figuras, lados, perímetro y área',en:'Shapes, sides, perimeter and area'}},
  {id:'graficos',g:'est',n:{es:'Gráficos',en:'Graphs'},sym:SVGI.bars,c:'#8a6cff',d:{es:'Lee gráficos de barras',en:'Read bar charts'}},
  {id:'problemas',g:'mix',n:{es:'Problemas',en:'Word problems'},sym:SVGI.book,c:'#2b8fd6',d:{es:'Matemáticas en historias',en:'Math in stories'}},
- {id:'mezcla',g:'mix',n:{es:'Gran mezcla',en:'Big mix'},sym:'★',c:'#e0a800',d:{es:'Un poco de todo',en:'A bit of everything'}},
+ {id:'mezcla',g:'mix',n:{es:'Gran mezcla',en:'Big mix'},sym:'★',c:'#bc8d00',d:{es:'Un poco de todo',en:'A bit of everything'}},
  {id:'repaso',g:'mix',n:{es:'Repaso',en:'Review'},sym:SVGI.rev,c:'#ff5d73',d:{es:'Tus fallos vuelven',en:'Your mistakes come back'}}];
 const opName=id=>{const o=OPS.find(o=>o.id===id);return o?L2(o.n):id};
 const REC={'6-7':['contar','suma','resta','patrones','geometria','clock'],'8-9':['suma','multi','recta','frac','dinero','problemas'],'10-12':['multi','divi','frac','geometria','graficos','problemas']};
@@ -776,7 +798,7 @@ function medal(c){return `<svg viewBox="0 0 48 48"><path d="M15 2h8l4 14h-8zM33 
 function checkAch(){scheduleSync(2500);const got=[];for(const a of ACH){if(!S.ach.includes(a.id)&&a.t()){S.ach.push(a.id);S.coins+=10;got.push(a)}}save();updTop();got.forEach((a,i)=>setTimeout(()=>{toast(medal(a.c).replace('<svg','<svg width="34" height="34"')+`<span>${tr('unl',L2(a.n))}</span>`);SFX.coin()},500+i*1400))}
 
 /* ---------- idioma ---------- */
-function applyLang(){document.documentElement.lang=S.lang;document.title=tr('title');$$('[data-i]').forEach(el=>el.textContent=tr(el.dataset.i));$('#in-name').placeholder=tr('ph_name');$('#lng').textContent=S.lang==='es'?'EN':'ES';$$('#lang-chips [data-lang]').forEach(b=>b.classList.toggle('sel',b.dataset.lang===S.lang));$('#speed').textContent=`${tr('speed')}: ${tr('sp')[sp]}`;$('#run').textContent=C.running?tr('stop'):tr('run')}
+function applyLang(){document.documentElement.lang=S.lang;document.title=tr('title');$$('[data-i]').forEach(el=>el.textContent=tr(el.dataset.i));$('#in-name').placeholder=tr('ph_name');$('#lng').textContent=S.lang==='es'?'EN':'ES';$('#lng').setAttribute('aria-label',S.lang==='es'?'EN · English':'ES · Español');$('footer').innerHTML=tr('foot');$$('#lang-chips [data-lang]').forEach(b=>b.classList.toggle('sel',b.dataset.lang===S.lang));$('#speed').textContent=`${tr('speed')}: ${tr('sp')[sp]}`;$('#run').textContent=C.running?tr('stop'):tr('run')}
 function setLang(l){S.lang=l;save();applyLang();renderWelcome();if(cur==='code'&&!C.running){refreshCode()}else if(cur&&cur!=='math')go(cur);updTop()}
 $('#lng').onclick=()=>{SFX.click();setLang(S.lang==='es'?'en':'es')};
 $('#lang-chips').onclick=e=>{const b=e.target.closest('[data-lang]');if(b){SFX.click();setLang(b.dataset.lang)}};
@@ -1313,7 +1335,7 @@ function stdRows(){const st=S.stats.byOp;const rows=STD.map(r=>{let ok=0,t=0;r.o
  rows.push([tr('std_code'),'—',tr('levels_lbl',LV.length),solved()+'/'+LV.length+' '+tr('lv_solved')]);rows.push([tr('std_ai'),'—',tr('ai_t'),S.flags.ai?'✓':'—']);return rows}
 function stdCSV(){const h=[tr('std_area'),tr('std_cc'),tr('std_act'),tr('std_ok')];return [h,...stdRows()].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')}
 function stdHTML(){return `<h3>${tr('std_h')}</h3><div class="scroll"><table class="stdt"><thead><tr><th>${tr('std_area')}</th><th>${tr('std_cc')}</th><th>${tr('std_act')}</th><th>${tr('std_ok')}</th></tr></thead><tbody>${stdRows().map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="mrow" style="justify-content:flex-start"><button class="btn" id="std-cp">${tr('std_csv')}</button><button class="btn" id="std-dl">${tr('std_dl')}</button></div>
- <h3>${tr('sync_h')}</h3><p>${tr('sync_p')}</p><input type="text" id="sync-out" readonly><div class="mrow" style="justify-content:flex-start"><button class="btn" id="sync-cp">${tr('ws_copy')}</button></div><input type="text" id="sync-in" placeholder="${tr('sync_in')}"><div class="mrow" style="justify-content:flex-start"><button class="btn" id="sync-ld">${tr('sync_load')}</button></div>`}
+ <h3>${tr('sync_h')}</h3><p>${tr('sync_p')}</p><input type="text" id="sync-out" readonly aria-label="${tr('sync_h')}"><div class="mrow" style="justify-content:flex-start"><button class="btn" id="sync-cp">${tr('ws_copy')}</button></div><input type="text" id="sync-in" placeholder="${tr('sync_in')}"><div class="mrow" style="justify-content:flex-start"><button class="btn" id="sync-ld">${tr('sync_load')}</button></div>`}
 function copyText(t,okMsg){try{navigator.clipboard.writeText(t).then(()=>toast(okMsg),()=>toast(okMsg))}catch(e){toast(okMsg)}}
 function bindStd(){const code='NQP-'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('#sync-out').value=code;
  $('#std-cp').onclick=()=>copyText(stdCSV(),tr('std_copied'));
