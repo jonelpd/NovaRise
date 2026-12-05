@@ -544,6 +544,41 @@ html.contrast .opt{outline:3px solid #000}
  .qx-hint{display:none}
 }
 
+/* ===== Arena de duelo ===== */
+.arena{--ac:#7b61ff;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:8px;height:196px;max-width:760px;margin:0 auto 14px;padding:12px 26px 16px;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 18% 22%,#ffffff30 0 3px,transparent 4px),radial-gradient(circle at 72% 14%,#ffffff40 0 2px,transparent 3px),radial-gradient(circle at 88% 40%,#ffffff30 0 2px,transparent 3px),linear-gradient(180deg,color-mix(in srgb,var(--ac) 35%,#0b1a4a) 0%,var(--ac) 100%);box-shadow:0 8px 0 var(--sky2),0 18px 40px #0004}
+.arena::after{content:'';position:absolute;left:-10%;right:-10%;bottom:-46px;height:90px;border-radius:50%;background:color-mix(in srgb,var(--ac) 45%,#0b1a4a);opacity:.85}
+.fighter{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.fighter .who{width:116px;height:116px;animation:bob 2.6s ease-in-out infinite}
+.fighter.f-foe .who{animation-delay:-1.3s}
+.fighter .who svg{width:100%;height:100%;overflow:visible}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.hp{width:min(170px,100%);height:14px;border-radius:9px;background:#0b1a4a8c;border:2px solid #fff;overflow:hidden}
+.hp i{display:block;height:100%;border-radius:6px;background:linear-gradient(#6ff5b4,#1fb36b);transition:width .5s ease}
+.hp.foe i{background:linear-gradient(#ffa0b4,#e8487a)}
+.nm{font:700 15px var(--fd);color:#fff;text-shadow:0 2px 0 #0005;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs{position:relative;z-index:1;align-self:center;font:700 30px var(--fd);color:var(--sun);text-shadow:0 3px 0 #0006;transform:rotate(-8deg)}
+.who.atk{animation:lungeR .5s ease}
+.f-foe .who.atk{animation:lungeL .5s ease}
+@keyframes lungeR{40%{transform:translateX(46px) scale(1.08)}}
+@keyframes lungeL{40%{transform:translateX(-46px) scale(1.08)}}
+.who.hit{animation:hitme .5s}
+@keyframes hitme{15%,55%{transform:translateX(-9px);filter:brightness(1.9)}35%,75%{transform:translateX(9px)}}
+.f-foe .who.ko{animation:ko 1s forwards}
+@keyframes ko{60%{transform:rotate(-20deg) translateY(6px)}to{transform:rotate(-28deg) translateY(26px) scale(.55);opacity:.3}}
+.arena.won .vs{color:#fff}
+.arena.won .vs::after{content:' KO!';color:var(--sun)}
+.bolt{position:absolute;z-index:2;top:46%;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#ffd23f 45%,#ff9f1c 70%,transparent 72%);box-shadow:0 0 22px 6px #ffd23f99}
+.bolt.r{animation:boltR .5s linear forwards}
+.bolt.l{background:radial-gradient(circle,#fff 0 22%,#c7b8ff 45%,#7b61ff 70%,transparent 72%);box-shadow:0 0 22px 6px #9b8cff99;animation:boltL .5s linear forwards}
+@keyframes boltR{from{left:22%;transform:scale(.5)}to{left:72%;transform:scale(1.2)}}
+@keyframes boltL{from{left:72%;transform:scale(.5)}to{left:22%;transform:scale(1.2)}}
+.dmg{position:absolute;z-index:3;right:16%;top:18%;font:700 30px var(--fd);color:#fff;text-shadow:0 3px 0 #c9495a,0 0 12px #0006;animation:dmg 1s ease-out forwards;pointer-events:none}
+.dmg small{display:block;font-size:16px;color:var(--sun);text-align:center}
+.dmg.cheer{color:var(--sun);text-shadow:0 3px 0 #0005}
+@keyframes dmg{from{transform:translateY(10px) scale(.6);opacity:0}25%{transform:translateY(0) scale(1.15);opacity:1}to{transform:translateY(-42px);opacity:0}}
+@media(max-width:600px){.arena{height:150px;padding:8px 14px 12px;margin-bottom:10px;border-radius:22px}.fighter .who{width:82px;height:82px}.hp{height:11px}.nm{font-size:13px}.vs{font-size:22px}.dmg{font-size:24px}}
+
+.foe-res{font:700 18px var(--fd);margin:-4px 0 6px;color:var(--ink)}
 html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
 @media(max-width:600px){.spk{width:40px;height:40px;top:10px;right:10px}.qop{max-width:calc(100% - 96px)}}
 @media(max-width:700px){.top{flex-wrap:nowrap}.stats{flex-wrap:nowrap}#me-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.me{padding:3px}}
@@ -645,6 +680,7 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 
   <section class="scr" id="s-math">
     <div class="playbar"><button class="btn ghost" data-go="mathmenu" data-i="back_exit"></button><div class="pdots" id="m-dots"></div><div class="streak" id="m-streak"></div></div>
+    <div class="arena" id="arena" aria-hidden="true"></div>
     <div class="card qcard">
       <button class="spk" id="m-spk" aria-label="Escuchar / Listen"></button>
       <span class="qop" id="m-op"></span>
@@ -730,7 +766,7 @@ es:{title:'Planeta Nova: Mates y Código',slogan:'Aprende, programa y conquista 
  pt_math:(a,b)=>`${a} de ${b} estrellas`,pt_code:(a,b)=>`${a} de ${b} niveles superados`,ach_sub:(a,b)=>`${a} de ${b}`,
  hi_first:n=>`¡Hola, ${n}! Soy Nova. Empieza por el planeta que más te apetezca.`,
  tips:(n,s)=>[`¡Hola, ${n}! ¿Qué planeta exploramos hoy?`,`${n}, los mejores programadores se equivocan mucho: ¡así es como se aprende!`,'Truco: multiplicar es sumar el mismo número varias veces.','En el Planeta Código hay puertas mágicas que solo se abren con matemáticas.','Gana monedas y cambia el look de tu robot en la tienda.',`¡Llevas ${s} estrellas, ${n}! ¿Vamos a por más?`,'¿Sabías que media hora son 30 minutos? ¡Pruébalo en «La hora»!'],
- qx_new:'¡Nuevo!',qx_lock:n=>`Supera el nivel ${n} para desbloquearlo`,qx_blocks:'Bloques de este nivel',qx_best:'Tu mejor resultado',qx_opt:n=>`Usa ${n} bloques o menos para ganar 3 estrellas`,qx_play:'¡Jugar!',qx_rev:'Vuelve a practicar las preguntas que fallaste. ¡Cada repaso las hace más fáciles!',qx_diff:'Dificultad',qx_10q:'10 preguntas · ¡a por las 3 estrellas!',qx_locked:'bloqueado',qx_of:(a,b)=>`Nivel ${a} de ${b}`,qx_topic:(a,b)=>`Tema ${a} de ${b}`,qx_done:n=>`${n} superados`,qx_prev:'Anterior',qx_next:'Siguiente',qx_levels:'Niveles',qx_topics:'Temas',qx_hint:'Usa las flechas, desliza la tarjeta o toca un círculo del camino',recm:'Recomendado',lvl:'Nivel',qn:(i,o)=>`Pregunta ${i} de 10 · ${o}`,lvlup:(l,o)=>`¡Subes al nivel ${l} en ${o}!`,praise:['¡Genial!','¡Muy bien!','¡Fantástico!','¡Eres una estrella!','¡Bravo!','¡Correcto!','¡Increíble!'],coin1:'moneda',coinN:'monedas',fast:'¡Rápido!',streakN:n=>`¡Racha de ${n}!`,almost:'Casi…',next:'Siguiente →',
+ crit:'¡Crítico!',foe_ko:n=>`¡Has vencido a ${n}! +3 monedas`,foe_won:n=>`¡Has vencido a ${n}!`,foe_run:n=>`¡${n} se ha escapado! La próxima vez lo vences.`,qx_new:'¡Nuevo!',qx_lock:n=>`Supera el nivel ${n} para desbloquearlo`,qx_blocks:'Bloques de este nivel',qx_best:'Tu mejor resultado',qx_opt:n=>`Usa ${n} bloques o menos para ganar 3 estrellas`,qx_play:'¡Jugar!',qx_rev:'Vuelve a practicar las preguntas que fallaste. ¡Cada repaso las hace más fáciles!',qx_diff:'Dificultad',qx_10q:'10 preguntas · ¡a por las 3 estrellas!',qx_locked:'bloqueado',qx_of:(a,b)=>`Nivel ${a} de ${b}`,qx_topic:(a,b)=>`Tema ${a} de ${b}`,qx_done:n=>`${n} superados`,qx_prev:'Anterior',qx_next:'Siguiente',qx_levels:'Niveles',qx_topics:'Temas',qx_hint:'Usa las flechas, desliza la tarjeta o toca un círculo del camino',recm:'Recomendado',lvl:'Nivel',qn:(i,o)=>`Pregunta ${i} de 10 · ${o}`,lvlup:(l,o)=>`¡Subes al nivel ${l} en ${o}!`,praise:['¡Genial!','¡Muy bien!','¡Fantástico!','¡Eres una estrella!','¡Bravo!','¡Correcto!','¡Increíble!'],coin1:'moneda',coinN:'monedas',fast:'¡Rápido!',streakN:n=>`¡Racha de ${n}!`,almost:'Casi…',next:'Siguiente →',
  r3:'¡Eres una superestrella!',r2:'¡Muy buen trabajo!',r1:'¡Bien! Sigue practicando y conseguirás más estrellas.',r0:'Cada intento te hace más fuerte. ¡Prueba otra vez!',r_ok:n=>`<b>${n} de 10</b> respuestas correctas`,r_coins:c=>`<b>+${c}</b> monedas`,r_bonus:' (¡incluye 5 de bonus por partida perfecta!)',r_rec:'¡Nuevo récord!',r_menu:'Elegir otro reto',r_again:'Jugar otra vez',
  q_count:'¿Cuántas estrellas hay?',e_count:n=>`Hay ${n} estrellas. Truco: señala cada una mientras cuentas.`,e_add:(a,b)=>`${a} + ${b} = ${a+b}. Truco: empieza por el número mayor y cuenta hacia delante.`,e_sub:(a,b)=>`${a} − ${b} = ${a-b}. Compruébalo: ${a-b} + ${b} = ${a}.`,e_mul:(a,b)=>`${a} × ${b} son ${b} grupos de ${a}: ${Array(b).fill(a).join(' + ')} = ${a*b}.`,e_div:(d,r)=>`Piensa en la tabla del ${d}: ${d} × ${r} = ${d*r}. Por eso ${d*r} ÷ ${d} = ${r}.`,e_hm:(a,b)=>`${a} × ${b} = ${a*b}, así que el número escondido es ${b}.`,e_ha:(a,b)=>`Haz la resta: ${a+b} − ${a} = ${b}.`,e_hs:(c,b)=>`Haz la suma: ${c} + ${b} = ${b+c}.`,e_cmp:s=>`${s}. La parte abierta del símbolo mira hacia el número mayor.`,
  q_frac:'¿Qué fracción está coloreada?',e_frac:(n,d)=>`La figura tiene ${d} partes iguales y ${n} están coloreadas.`,of:'de',e_fof:(n,d,x)=>`Divide ${x} entre ${d}: ${x/d}. Después multiplica por ${n}: ${x/d*n}.`,q_clock:'¿Qué hora marca el reloj?',e_clock:s=>`La aguja corta (azul) marca la hora y la larga (roja) los minutos: son las ${s}.`,
@@ -754,7 +790,7 @@ en:{title:'Planeta Nova: Math & Code',slogan:'Learn, code and conquer the univer
  pt_math:(a,b)=>`${a} of ${b} stars`,pt_code:(a,b)=>`${a} of ${b} levels completed`,ach_sub:(a,b)=>`${a} of ${b}`,
  hi_first:n=>`Hi, ${n}! I'm Nova. Start with whichever planet you like.`,
  tips:(n,s)=>[`Hi, ${n}! Which planet shall we explore today?`,`${n}, the best programmers make lots of mistakes: that's how you learn!`,'Tip: multiplying means adding the same number several times.','On Code Planet there are magic doors that only open with math.','Earn coins and change your robot’s look in the shop.',`You have ${s} stars, ${n}! Shall we get more?`,'Did you know half an hour is 30 minutes? Try “Telling time”!'],
- qx_new:'New!',qx_lock:n=>`Beat level ${n} to unlock it`,qx_blocks:'Blocks in this level',qx_best:'Your best result',qx_opt:n=>`Use ${n} blocks or fewer to earn 3 stars`,qx_play:'Play!',qx_rev:'Practice again the questions you missed. Every review makes them easier!',qx_diff:'Difficulty',qx_10q:'10 questions · go for 3 stars!',qx_locked:'locked',qx_of:(a,b)=>`Level ${a} of ${b}`,qx_topic:(a,b)=>`Topic ${a} of ${b}`,qx_done:n=>`${n} completed`,qx_prev:'Previous',qx_next:'Next',qx_levels:'Levels',qx_topics:'Topics',qx_hint:'Use the arrows, swipe the card or tap a circle on the path',recm:'Recommended',lvl:'Level',qn:(i,o)=>`Question ${i} of 10 · ${o}`,lvlup:(l,o)=>`You reached level ${l} in ${o}!`,praise:['Great!','Well done!','Fantastic!','You’re a star!','Bravo!','Correct!','Amazing!'],coin1:'coin',coinN:'coins',fast:'Speedy!',streakN:n=>`${n} in a row!`,almost:'Almost…',next:'Next →',
+ crit:'Critical!',foe_ko:n=>`You beat ${n}! +3 coins`,foe_won:n=>`You beat ${n}!`,foe_run:n=>`${n} got away! You’ll beat it next time.`,qx_new:'New!',qx_lock:n=>`Beat level ${n} to unlock it`,qx_blocks:'Blocks in this level',qx_best:'Your best result',qx_opt:n=>`Use ${n} blocks or fewer to earn 3 stars`,qx_play:'Play!',qx_rev:'Practice again the questions you missed. Every review makes them easier!',qx_diff:'Difficulty',qx_10q:'10 questions · go for 3 stars!',qx_locked:'locked',qx_of:(a,b)=>`Level ${a} of ${b}`,qx_topic:(a,b)=>`Topic ${a} of ${b}`,qx_done:n=>`${n} completed`,qx_prev:'Previous',qx_next:'Next',qx_levels:'Levels',qx_topics:'Topics',qx_hint:'Use the arrows, swipe the card or tap a circle on the path',recm:'Recommended',lvl:'Level',qn:(i,o)=>`Question ${i} of 10 · ${o}`,lvlup:(l,o)=>`You reached level ${l} in ${o}!`,praise:['Great!','Well done!','Fantastic!','You’re a star!','Bravo!','Correct!','Amazing!'],coin1:'coin',coinN:'coins',fast:'Speedy!',streakN:n=>`${n} in a row!`,almost:'Almost…',next:'Next →',
  r3:'You’re a superstar!',r2:'Great job!',r1:'Good! Keep practicing to earn more stars.',r0:'Every try makes you stronger. Have another go!',r_ok:n=>`<b>${n} of 10</b> correct answers`,r_coins:c=>`<b>+${c}</b> coins`,r_bonus:' (includes a 5-coin perfect-game bonus!)',r_rec:'New record!',r_menu:'Pick another challenge',r_again:'Play again',
  q_count:'How many stars are there?',e_count:n=>`There are ${n} stars. Tip: point at each one as you count.`,e_add:(a,b)=>`${a} + ${b} = ${a+b}. Tip: start from the bigger number and count on.`,e_sub:(a,b)=>`${a} − ${b} = ${a-b}. Check it: ${a-b} + ${b} = ${a}.`,e_mul:(a,b)=>`${a} × ${b} means ${b} groups of ${a}: ${Array(b).fill(a).join(' + ')} = ${a*b}.`,e_div:(d,r)=>`Think of the ${d} times table: ${d} × ${r} = ${d*r}. So ${d*r} ÷ ${d} = ${r}.`,e_hm:(a,b)=>`${a} × ${b} = ${a*b}, so the hidden number is ${b}.`,e_ha:(a,b)=>`Subtract: ${a+b} − ${a} = ${b}.`,e_hs:(c,b)=>`Add: ${c} + ${b} = ${b+c}.`,e_cmp:s=>`${s}. The open side of the symbol faces the bigger number.`,
  q_frac:'What fraction is shaded?',e_frac:(n,d)=>`The shape has ${d} equal parts and ${n} ${n===1?'is':'are'} shaded.`,of:'of',e_fof:(n,d,x)=>`Divide ${x} by ${d}: ${x/d}. Then multiply by ${n}: ${x/d*n}.`,q_clock:'What time does the clock show?',e_clock:s=>`The short (blue) hand shows the hour and the long (red) hand the minutes: it’s ${s}.`,
@@ -783,7 +819,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* ---------- sonido ---------- */
 let AC=null;
 function tone(f,d=.12,type='sine',t0=0,vol=.14){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
-const SFX={click:()=>tone(640,.06,'triangle',0,.08),ok:()=>{tone(660,.1,'triangle');tone(990,.18,'triangle',.09)},bad:()=>tone(200,.22,'sawtooth',0,.06),coin:()=>{tone(1200,.07,'square',0,.05);tone(1600,.14,'square',.06,.05)},win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.22,'triangle',i*.12)),step:()=>tone(420,.05,'sine',0,.05),bump:()=>tone(130,.25,'square',0,.07),door:()=>[392,523,659].forEach((f,i)=>tone(f,.15,'sine',i*.08))};
+const SFX={hit:()=>{tone(180,.08,'square',0,.06);tone(520,.12,'triangle',.05,.07)},click:()=>tone(640,.06,'triangle',0,.08),ok:()=>{tone(660,.1,'triangle');tone(990,.18,'triangle',.09)},bad:()=>tone(200,.22,'sawtooth',0,.06),coin:()=>{tone(1200,.07,'square',0,.05);tone(1600,.14,'square',.06,.05)},win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.22,'triangle',i*.12)),step:()=>tone(420,.05,'sine',0,.05),bump:()=>tone(130,.25,'square',0,.07),door:()=>[392,523,659].forEach((f,i)=>tone(f,.15,'sine',i*.08))};
 
 /* ---------- gráficos ---------- */
 const STAR=(c='#ffd23f',s='')=>`<svg viewBox="0 0 24 24" ${s}><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="${c}" stroke="#0002" stroke-width="1"/></svg>`;
@@ -798,11 +834,17 @@ const SND_ON='<svg class="i" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"
 const SND_OFF='<svg class="i" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
 const MINICLOCK='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/><path d="M20 20V10M20 20l7 4" stroke="#1d2b53" stroke-width="3.5" stroke-linecap="round"/></svg>';
 let uid=0;
-function bot(color=S.color,acc=S.acc){
+const FACE={
+ '':'<circle class="eye" cx="39" cy="38" r="5" fill="#7ef9ff"/><circle class="eye" cx="61" cy="38" r="5" fill="#7ef9ff"/><path d="M43 46q7 5 14 0" stroke="#7ef9ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ happy:'<path d="M33 40q6-9 12 0M55 40q6-9 12 0" stroke="#7ef9ff" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M41 44q9 10 18 0z" fill="#7ef9ff"/><circle cx="30" cy="47" r="3" fill="#ff8fa3" opacity=".8"/><circle cx="70" cy="47" r="3" fill="#ff8fa3" opacity=".8"/>',
+ sad:'<circle class="eye" cx="39" cy="39" r="4" fill="#7ef9ff"/><circle class="eye" cx="61" cy="39" r="4" fill="#7ef9ff"/><path d="M33 34l10-4M67 34l-10-4" stroke="#7ef9ff" stroke-width="2.4" stroke-linecap="round"/><path d="M66 45q2.5 4 0 6.5q-2.5-2.5 0-6.5z" fill="#7ef9ff"/><path d="M43 50q7-5 14 0" stroke="#7ef9ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ wow:'<circle class="eye" cx="39" cy="37" r="6.5" fill="#7ef9ff"/><circle class="eye" cx="61" cy="37" r="6.5" fill="#7ef9ff"/><circle cx="50" cy="48.5" r="3.6" fill="none" stroke="#7ef9ff" stroke-width="2.4"/>',
+ think:'<circle class="eye" cx="42" cy="35" r="4.5" fill="#7ef9ff"/><circle class="eye" cx="64" cy="35" r="4.5" fill="#7ef9ff"/><path d="M44 48h12" stroke="#7ef9ff" stroke-width="2.5" stroke-linecap="round"/>'};
+function bot(color=S.color,acc=S.acc,mood=''){
   const id='bg'+(uid++);
   const A={gorro:'<path d="M50 -10 L67 18 L33 18Z" fill="#ff5d73" stroke="#1d2b53" stroke-width="2"/><circle cx="50" cy="-10" r="5" fill="#ffd23f"/><path d="M38 11h24" stroke="#fff" stroke-width="3"/>',corona:'<path d="M30 18 L33 0 L42 10 L50 -4 L58 10 L67 0 L70 18Z" fill="#ffd23f" stroke="#c99400" stroke-width="2"/><circle cx="50" cy="8" r="3.2" fill="#ff5d73"/>',gafas:'<rect x="27" y="32" width="20" height="13" rx="6" fill="#111"/><rect x="53" y="32" width="20" height="13" rx="6" fill="#111"/><path d="M47 37h6" stroke="#111" stroke-width="3"/><path d="M30 35h7" stroke="#fff" stroke-width="2" opacity=".6"/>',pajarita:'<path d="M50 72 L37 64 L37 80Z M50 72 L63 64 L63 80Z" fill="#ff5d73" stroke="#1d2b53" stroke-width="2"/><circle cx="50" cy="72" r="4" fill="#c43a50"/>'};
   const ant=(acc==='gorro'||acc==='corona')?'':'<path d="M50 16V4" stroke="#33415c" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="3" r="5" fill="#ff5d73"/>';
-  return `<svg class="bot" viewBox="0 -14 100 124" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><ellipse cx="50" cy="105" rx="26" ry="5" fill="#000" opacity=".18"/>${ant}<rect x="13" y="70" width="13" height="20" rx="6.5" fill="${color}" stroke="#1d2b53" stroke-width="2.5"/><rect class="armr" x="74" y="70" width="13" height="20" rx="6.5" fill="${color}" stroke="#1d2b53" stroke-width="2.5"/><rect x="27" y="62" width="46" height="38" rx="13" fill="${color}" stroke="#1d2b53" stroke-width="2.5"/><circle cx="50" cy="84" r="6" fill="#fff" opacity=".75"/><rect x="15" y="13" width="70" height="52" rx="21" fill="${color}" stroke="#1d2b53" stroke-width="2.5"/><rect x="15" y="13" width="70" height="52" rx="21" fill="url(#${id})"/><rect x="24" y="24" width="52" height="31" rx="14" fill="#1d2b53"/><circle class="eye" cx="39" cy="38" r="5" fill="#7ef9ff"/><circle class="eye" cx="61" cy="38" r="5" fill="#7ef9ff"/><path d="M43 46q7 5 14 0" stroke="#7ef9ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>${A[acc]||''}</svg>`;
+  return `<svg class="bot" viewBox="0 -14 100 124" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><ellipse cx="50" cy="105" rx="26" ry="5" fill="#000" opacity=".18"/>${ant}<rect x="13" y="70" width="13" height="20" rx="6.5" fill="${color}" stroke="#1d2b53" stroke-width="2.5"/><rect class="armr" x="74" y="70" width="13" height="20" rx="6.5" fill="${color}" stroke="#1d2b53" stroke-width="2.5"/><rect x="27" y="62" width="46" height="38" rx="13" fill="${color}" stroke="#1d2b53" stroke-width="2.5"/><circle cx="50" cy="84" r="6" fill="#fff" opacity=".75"/><rect x="15" y="13" width="70" height="52" rx="21" fill="${color}" stroke="#1d2b53" stroke-width="2.5"/><rect x="15" y="13" width="70" height="52" rx="21" fill="url(#${id})"/><rect x="24" y="24" width="52" height="31" rx="14" fill="#1d2b53"/>${FACE[mood]||FACE['']}${A[acc]||''}</svg>`;
 }
 function pie(n,d){let s='<svg class="pie" viewBox="0 0 100 100">';for(let i=0;i<d;i++){const a0=i/d*2*Math.PI-Math.PI/2,a1=(i+1)/d*2*Math.PI-Math.PI/2,p=v=>(50+44*Math.cos(v)).toFixed(2)+' '+(50+44*Math.sin(v)).toFixed(2);s+=`<path d="M50 50 L${p(a0)} A44 44 0 ${a1-a0>Math.PI?1:0} 1 ${p(a1)}Z" fill="${i<n?'#ff5d73':'#e6ecfa'}" stroke="#fff" stroke-width="2.5"/>`}return s+'<circle cx="50" cy="50" r="44" fill="none" stroke="#1d2b53" stroke-width="2.5"/></svg>'}
 function fbar(n,d){const w=300/d;let s='<svg class="fbar" viewBox="-4 -4 308 68">';for(let i=0;i<d;i++)s+=`<rect x="${(i*w).toFixed(2)}" y="0" width="${w.toFixed(2)}" height="60" fill="${i<n?'#4c7dff':'#e6ecfa'}" stroke="#1d2b53" stroke-width="2.5"/>`;return s+'</svg>'}
@@ -1057,15 +1099,40 @@ function gen(op0){
   if(av<=10&&b<=10&&String(av)===a)q.vis=dots(av,'#4c7dff')+'<b class="op">?</b>'+dots(b,'#ff9f1c')}
  if(!q.opts){const s=new Set([q.ans]),sp=Math.max(3,Math.round(q.ans*.15));let g=0;while(s.size<4&&g++<300){let v=q.ans+rnd(-sp,sp);if(op==='multi'&&Math.random()<.4)v=q.ans+(Math.random()<.5?1:-1)*rnd(2,T);if(v>=0&&v!==q.ans)s.add(v)}let k=1;while(s.size<4)s.add(q.ans+k++);q.opts=shuffle([...s])}
  return q}
+/* ===== Duelos de mates: Nova contra una criatura por área ===== */
+const FE='<g class="fe">',FEE='</g>';
+const FOES={
+ num:{n:{es:'Numerón',en:'Numeron'},c:'#7b61ff',svg:`<path d="M40 20l7 15M80 20l-7 15" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/><path d="M60 30c26 0 42 20 42 44s-16 32-42 32-42-8-42-32 16-44 42-44z" fill="#7b61ff" stroke="#1d2b53" stroke-width="3"/><ellipse cx="60" cy="88" rx="24" ry="14" fill="#b3a6ff"/><text x="60" y="94" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#1d2b53">123</text>${FE}<circle cx="47" cy="58" r="10" fill="#fff" stroke="#1d2b53" stroke-width="2.5"/><circle cx="73" cy="58" r="10" fill="#fff" stroke="#1d2b53" stroke-width="2.5"/><circle cx="49" cy="60" r="4.5" fill="#1d2b53"/><circle cx="71" cy="60" r="4.5" fill="#1d2b53"/>${FEE}<path d="M52 72q8 6 16 0" stroke="#1d2b53" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M57 73.6l2.5 4.5 2.5-4.5z" fill="#fff"/>`},
+ alg:{n:{es:'Patronix',en:'Patronix'},c:'#9b6bff',svg:`<polygon points="60,16 99,39 99,84 60,107 21,84 21,39" fill="#a77bff" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round"/><polygon points="60,16 99,39 60,60 21,39" fill="#d4c2ff" opacity=".75"/><circle cx="38" cy="88" r="4" fill="#ffd23f"/><circle cx="50" cy="95" r="4" fill="#4cc9f0"/><circle cx="70" cy="95" r="4" fill="#ffd23f"/><circle cx="82" cy="88" r="4" fill="#4cc9f0"/>${FE}<circle cx="48" cy="64" r="9" fill="#fff" stroke="#1d2b53" stroke-width="2.5"/><circle cx="72" cy="64" r="9" fill="#fff" stroke="#1d2b53" stroke-width="2.5"/><circle cx="50" cy="66" r="4" fill="#1d2b53"/><circle cx="70" cy="66" r="4" fill="#1d2b53"/>${FEE}<circle cx="60" cy="79" r="3.6" fill="#1d2b53"/>`},
+ med:{n:{es:'Tictac',en:'Ticktock'},c:'#ff7a45',svg:`<circle cx="36" cy="26" r="10" fill="#ffd23f" stroke="#1d2b53" stroke-width="3"/><circle cx="84" cy="26" r="10" fill="#ffd23f" stroke="#1d2b53" stroke-width="3"/><path d="M28 60l-12 10M92 60l12 10" stroke="#1d2b53" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="64" r="40" fill="#ff7a45" stroke="#1d2b53" stroke-width="3"/><circle cx="60" cy="76" r="23" fill="#fff" stroke="#1d2b53" stroke-width="2.5"/><path d="M60 76V61M60 76l10 5" stroke="#1d2b53" stroke-width="3.5" stroke-linecap="round"/>${FE}<circle cx="45" cy="45" r="8" fill="#fff" stroke="#1d2b53" stroke-width="2.5"/><circle cx="75" cy="45" r="8" fill="#fff" stroke="#1d2b53" stroke-width="2.5"/><circle cx="46" cy="47" r="3.6" fill="#1d2b53"/><circle cx="74" cy="47" r="3.6" fill="#1d2b53"/>${FEE}<path d="M46 102l-4 8M74 102l4 8" stroke="#1d2b53" stroke-width="5" stroke-linecap="round"/>`},
+ esp:{n:{es:'Geomo',en:'Geomo'},c:'#1a8fb8',svg:`<path d="M60 12L107 102H13z" fill="#1fb5c9" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round"/><path d="M60 12L83 56H37z" fill="#9cf0f8" opacity=".6"/>${FE}<circle cx="49" cy="72" r="9" fill="#fff" stroke="#1d2b53" stroke-width="2.5"/><circle cx="71" cy="72" r="9" fill="#fff" stroke="#1d2b53" stroke-width="2.5"/><circle cx="50" cy="74" r="4" fill="#1d2b53"/><circle cx="70" cy="74" r="4" fill="#1d2b53"/>${FEE}<path d="M52 88q8 6 16 0" stroke="#1d2b53" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="31" y="84" width="7" height="7" rx="2" fill="#ff8fa3"/><rect x="82" y="84" width="7" height="7" rx="2" fill="#ff8fa3"/>`},
+ est:{n:{es:'Grafín',en:'Graphy'},c:'#1da87d',svg:`<rect x="16" y="60" width="26" height="46" rx="7" fill="#7be0b4" stroke="#1d2b53" stroke-width="3"/><rect x="47" y="24" width="26" height="82" rx="7" fill="#2fcf8b" stroke="#1d2b53" stroke-width="3"/><rect x="78" y="44" width="26" height="62" rx="7" fill="#b6f0d6" stroke="#1d2b53" stroke-width="3"/>${FE}<circle cx="55" cy="46" r="6.5" fill="#fff" stroke="#1d2b53" stroke-width="2.2"/><circle cx="66" cy="46" r="6.5" fill="#fff" stroke="#1d2b53" stroke-width="2.2"/><circle cx="56" cy="47.5" r="3" fill="#1d2b53"/><circle cx="65" cy="47.5" r="3" fill="#1d2b53"/>${FEE}<path d="M54 60q6 5 12 0" stroke="#1d2b53" stroke-width="2.8" fill="none" stroke-linecap="round"/>`},
+ mix:{n:{es:'Caos',en:'Chaos'},c:'#e8487a',svg:`<path d="M60 10l14 27 29 4-21 21 5 29-27-14-27 14 5-29-21-21 29-4z" fill="#ff5d9e" stroke="#1d2b53" stroke-width="3" stroke-linejoin="round"/>${FE}<circle cx="50" cy="56" r="8.5" fill="#fff" stroke="#1d2b53" stroke-width="2.5"/><circle cx="70" cy="56" r="8.5" fill="#fff" stroke="#1d2b53" stroke-width="2.5"/><circle cx="51" cy="58" r="3.8" fill="#1d2b53"/><circle cx="69" cy="58" r="3.8" fill="#1d2b53"/>${FEE}<path d="M49 70q11 10 22 0z" fill="#1d2b53"/><path d="M53 71h14" stroke="#fff" stroke-width="2.4"/>`}};
+const foeSVG=f=>`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="34" ry="6" fill="#000" opacity=".2"/>${f.svg}</svg>`;
+const foeOf=op=>{const o=OPS.find(x=>x.id===op);return FOES[o&&o.g]||FOES.mix};
+function arenaStart(){const f=foeOf(M.op);M.foe=f;M.hp=100;M.me=100;M.ko=false;M.hit=Math.ceil(100/Math.max(1,Math.ceil(M.total*.7)));
+ const a=$('#arena');a.style.setProperty('--ac',f.c);a.classList.remove('won');
+ a.innerHTML=`<div class="fighter f-me"><div class="hp"><i id="hp-me" style="width:100%"></i></div><div class="who" id="ar-me">${bot(S.color,S.acc,'think')}</div><span class="nm">${esc(S.name||'Nova')}</span></div><div class="vs">VS</div><div class="fighter f-foe"><div class="hp foe"><i id="hp-foe" style="width:100%"></i></div><div class="who" id="ar-foe">${foeSVG(f)}</div><span class="nm">${esc(L2(f.n))}</span></div>`}
+function meMood(m){const w=$('#ar-me');if(w)w.innerHTML=bot(S.color,S.acc,m)}
+function fx(cls,html,ms=1000){const a=$('#arena');if(!a||motionOff())return;const e=document.createElement('span');e.className=cls;e.innerHTML=html||'';a.appendChild(e);setTimeout(()=>e.remove(),ms)}
+function pulseCls(el,c,ms=600){if(!el||motionOff())return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),ms)}
+function arenaHit(ok,crit){if(!M.foe)return;const me=$('#ar-me'),foe=$('#ar-foe');
+ if(ok){meMood('happy');if(M.ko){fx('dmg cheer','★',900);return}
+  const d=M.hit+(crit?Math.round(M.hit*.5):0);M.hp=Math.max(0,M.hp-d);pulseCls(me,'atk',500);fx('bolt r','',520);
+  setTimeout(()=>{pulseCls(foe,'hit',520);fx('dmg',`−${d}${crit?` <small>${tr('crit')}</small>`:''}`,1000);$('#hp-foe').style.width=M.hp+'%';SFX.hit();
+   if(M.hp<=0&&!M.ko){M.ko=true;S.coins+=3;M.earned+=3;updTop();setTimeout(()=>{foe&&foe.classList.add('ko');$('#arena').classList.add('won');toast(tr('foe_ko',L2(M.foe.n)));confetti(60);SFX.win()},350)}},motionOff()?0:330)}
+ else{meMood('sad');pulseCls(foe,'atk',500);fx('bolt l','',520);M.me=Math.max(10,M.me-12);
+  setTimeout(()=>{pulseCls(me,'hit',520);$('#hp-me').style.width=M.me+'%'},motionOff()?0:330)}}
+
 let M={};
 function startMath(op){{const k=MATH_ORDER().findIndex(o=>o.id===op);if(k>=0)QX.math=k}M={op,i:0,ok:0,streak:0,up:0,down:0,res:[],earned:0,total:10};
  if(op==='repaso'){M.items=dueReview().slice(0,10);M.total=M.items.length;if(!M.total){toast(tr('rev_none'));return}}
- S.stats.games++;go('math');nextQ()}
+ S.stats.games++;go('math');arenaStart();nextQ()}
 const SPK='<svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 function nextQ(){
  if(M.i>=M.total)return endMath();
  if(M.op==='repaso'){M.q=Object.assign({},M.items[M.i].q);M.q.opts=shuffle([...M.q.opts])}else M.q=gen(M.op);
- M.locked=false;M.t0=Date.now();
+ M.locked=false;M.t0=Date.now();if(M.i>0&&!M.ko)meMood('think');
  $('#m-dots').innerHTML=Array.from({length:M.total},(_,i)=>`<i class="${M.res[i]===true?'ok':M.res[i]===false?'bad':i===M.i?'cur':''}"></i>`).join('');
  $('#m-streak').innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3-1-5 1-8z" fill="#ff9f1c"/></svg> ${M.streak}`;
  $('#m-op').textContent=tr('qn',M.i+1,M.total,(M.op==='repaso'?tr('rev_t')+' · ':'')+opName(M.q.op));
@@ -1088,12 +1155,12 @@ function answer(b){
  $$('#m-opts .opt').forEach(x=>{if(x!==b&&x.dataset.v!==String(q.ans))x.classList.add('dim')});
  if(ok){
   M.ok++;M.streak++;M.down=0;S.stats.bestStreak=Math.max(S.stats.bestStreak,M.streak);b.classList.add('ok');SFX.ok();
-  const fast=Date.now()-M.t0<6000&&!S.calm,c=1+(fast?1:0)+(M.streak%5===0?3:0);M.earned+=c;S.coins+=c;
+  const fast=Date.now()-M.t0<6000&&!S.calm,c=1+(fast?1:0)+(M.streak%5===0?3:0);M.earned+=c;S.coins+=c;arenaHit(true,fast||M.streak%3===0);
   const P=tr('praise'),pr=P[rnd(0,P.length-1)];$('#m-fb').className='fb good';$('#m-fb').innerHTML=`${pr} +${c} ${c>1?tr('coinN'):tr('coin1')}${fast?' · '+tr('fast'):''}${M.streak%5===0?' · '+tr('streakN',M.streak):''}`;say(pr);
   if(M.op!=='repaso'&&++M.up>=3){M.up=0;const l=S.mathLvl[q.op]||1;if(l<5){S.mathLvl[q.op]=l+1;toast(tr('lvlup',l+1,opName(q.op)))}}
   M.res[M.i]=true;M.i++;save();updTop();setTimeout(nextQ,1300);
  }else{
-  M.streak=0;M.up=0;b.classList.add('bad');SFX.bad();
+  M.streak=0;M.up=0;b.classList.add('bad');SFX.bad();arenaHit(false);
   if(M.op!=='repaso'&&++M.down>=2){M.down=0;const l=S.mathLvl[q.op]||1;if(l>1)S.mathLvl[q.op]=l-1}
   $('#m-fb').className='fb no';$('#m-fb').innerHTML=`${tr('almost')} ${q.exp}<br><button class="btn sun" id="m-next">${tr('next')}</button>`;say(tr('almost')+' '+q.exp);
   $('#m-next').onclick=()=>{SFX.click();nextQ()};M.res[M.i]=false;M.i++;save();
@@ -1106,7 +1173,7 @@ function endMath(){
  if(rv)S.flags.review=true;
  save();updTop();if(s>=2||rv&&pct>=.7){SFX.win();confetti()}
  const title=rv?tr('rev_done'):tr('r'+s);
- modal(`${bot()}<h2>${title}</h2>${rv?'':`<div class="bigstars">${[0,1,2].map(i=>STAR(i<s?'#ffd23f':'#c9d2ea')).join('')}</div>`}<p>${tr('r_ok',M.ok,M.total)} · ${tr('r_coins',M.earned)}${bonus?tr('r_bonus'):''}${s>prev&&prev?'<br>'+tr('r_rec'):''}</p><div class="mrow"><button class="btn" id="r-menu">${tr('r_menu')}</button>${rv?'':`<button class="btn sun" id="r-again">${tr('r_again')}</button>`}</div>`);
+ modal(`${bot(S.color,S.acc,s>=2||M.ko?'happy':s===0&&!rv?'sad':'')}<h2>${title}</h2>${M.foe?`<p class="foe-res">${M.ko?tr('foe_won',L2(M.foe.n)):tr('foe_run',L2(M.foe.n))}</p>`:''}${rv?'':`<div class="bigstars">${[0,1,2].map(i=>STAR(i<s?'#ffd23f':'#c9d2ea')).join('')}</div>`}<p>${tr('r_ok',M.ok,M.total)} · ${tr('r_coins',M.earned)}${bonus?tr('r_bonus'):''}${s>prev&&prev?'<br>'+tr('r_rec'):''}</p><div class="mrow"><button class="btn" id="r-menu">${tr('r_menu')}</button>${rv?'':`<button class="btn sun" id="r-again">${tr('r_again')}</button>`}</div>`);
  say(title);
  $('#mcard .bot').style.width='110px';
  $('#r-menu').onclick=()=>{closeModal();go('mathmenu')};if(!rv)$('#r-again').onclick=()=>{closeModal();startMath(M.op)};
@@ -1209,7 +1276,7 @@ function setCell(x,y){const el=$(`[data-xy="${x},${y}"]`);if(el)el.innerHTML=(C.
 function placeRb(now){const rb=$('#rb');rb.classList.toggle('nt',!!now);rb.style.transform=`translate(${C.x*C.cell}px,${C.y*C.cell}px)`;$('#rbdir').style.transform=`rotate(${C.d*90}deg)`;if(now)void rb.offsetWidth}
 function fit(){if(cur!=='code')return;const g=LVC().map,w=$('#bw').clientWidth-24,maxH=Math.max(240,innerHeight-330);C.cell=Math.max(30,Math.min(104,Math.floor(w/g[0].length),Math.floor(maxH/g.length)));$('#board').style.setProperty('--c',C.cell+'px');placeRb(true)}
 const ro=new ResizeObserver(()=>fit());ro.observe($('#bw'));
-function msg(t,kind=''){const m=$('#c-msg');m.className='mission '+kind;m.innerHTML=bot()+`<span>${t}</span><button class="spk mini" aria-label="${tr('listen')}">${SPK}</button>`;m.dataset.t=t;say(t)}
+function msg(t,kind=''){const m=$('#c-msg');m.className='mission '+kind;m.innerHTML=bot(S.color,S.acc,kind==='yes'?'happy':kind==='no'?'sad':'')+`<span>${t}</span><button class="spk mini" aria-label="${tr('listen')}">${SPK}</button>`;m.dataset.t=t;say(t)}
 $('#c-msg').addEventListener('click',e=>{if(e.target.closest('.spk'))say($('#c-msg').dataset.t,true)});
 const cnt=l=>l.reduce((s,b)=>s+1+(b.body?cnt(b.body):0),0);
 const total=()=>cnt(C.prog)+cnt(C.fn);
