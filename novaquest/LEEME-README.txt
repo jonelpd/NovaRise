@@ -12,13 +12,17 @@ Juego educativo gratuito para niños y niñas de 6 a 12 años, en español e ing
 - Planeta Código: 30 niveles de programación por bloques (secuencias, bucles, puertas con
   preguntas, sensores, funciones, bucles dobles y depuración), con 5 jefes, un Laboratorio de IA y un taller
   para crear y compartir mapas propios.
-- Motivación: duelos contra criaturas y jefes con escudo, 9 mascotas que evolucionan, eventos
+- Planeta Enigma: retos de lógica con series de figuras, «¿cuál no encaja?», balanzas,
+  balanzas encadenadas, sudokus de 4×4 y 6×6, «¿quién es quién?», símbolos secretos y la
+  torre de Hanói, con la Esfinge como jefa final y el Búho como mascota.
+- Motivación: duelos contra criaturas y jefes con escudo, 10 mascotas que evolucionan, eventos
   semanales, estrellas, monedas, tienda para el robot, 20 logros, misión diaria y la historia
   de la nave de Nova.
 - Accesibilidad: voz que lee en voz alta, letra de fácil lectura, alto contraste, menos
   movimiento, modo sin prisa y atajos de teclado (1–4 para responder).
 - Panel docente gratuito: clases con código, tareas con fecha límite, informe semanal para
-  familias, duelo de clase en el proyector, progreso por alumno y por estándares, tarjetas
+  familias, duelo de clase en el proyector, progreso por alumno y por estándares
+  (también razonamiento lógico), tarjetas
   imprimibles y exportación a CSV.
 
 CONTENIDO DEL KIT
